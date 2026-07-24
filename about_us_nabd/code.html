@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+
+<html class="scroll-smooth" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>About Us | NABD Family Health Care</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "background": "#f8f9ff",
+                        "tertiary": "#00222d",
+                        "on-background": "#001c37",
+                        "surface-variant": "#d2e4ff",
+                        "tertiary-fixed-dim": "#85d1ef",
+                        "on-secondary-container": "#004a6c",
+                        "on-tertiary-fixed": "#001f29",
+                        "outline": "#737780",
+                        "on-surface-variant": "#43474f",
+                        "inverse-primary": "#a6c8fd",
+                        "on-secondary-fixed-variant": "#004b6f",
+                        "on-error": "#ffffff",
+                        "tertiary-fixed": "#b9eaff",
+                        "primary-fixed": "#d4e3ff",
+                        "on-secondary-fixed": "#001e2f",
+                        "surface-container-low": "#eff4ff",
+                        "surface-container-highest": "#d2e4ff",
+                        "primary": "#002040",
+                        "surface-container-lowest": "#ffffff",
+                        "secondary-fixed": "#c9e6ff",
+                        "surface-dim": "#c4dcff",
+                        "on-primary-container": "#7c9fd1",
+                        "on-surface": "#001c37",
+                        "surface-container-high": "#dce9ff",
+                        "surface-bright": "#f8f9ff",
+                        "on-tertiary": "#ffffff",
+                        "tertiary-container": "#003949",
+                        "primary-container": "#083561",
+                        "on-primary-fixed-variant": "#224875",
+                        "surface-tint": "#3d608e",
+                        "inverse-surface": "#18324e",
+                        "primary-fixed-dim": "#a6c8fd",
+                        "outline-variant": "#c3c6d0",
+                        "on-tertiary-container": "#59a6c3",
+                        "secondary-fixed-dim": "#8aceff",
+                        "on-primary": "#ffffff",
+                        "surface": "#f8f9ff",
+                        "on-secondary": "#ffffff",
+                        "on-error-container": "#93000a",
+                        "on-primary-fixed": "#001c39",
+                        "inverse-on-surface": "#eaf1ff",
+                        "on-tertiary-fixed-variant": "#004d62",
+                        "surface-container": "#e5eeff",
+                        "error-container": "#ffdad6",
+                        "secondary": "#006491",
+                        "error": "#ba1a1a",
+                        "secondary-container": "#52bdfe"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "margin-desktop": "64px",
+                        "xs": "4px",
+                        "md": "24px",
+                        "gutter": "24px",
+                        "margin-mobile": "16px",
+                        "xl": "80px",
+                        "lg": "48px",
+                        "sm": "12px",
+                        "base": "8px"
+                    },
+                    "fontFamily": {
+                        "headline-xl": ["Lora"],
+                        "label-md": ["Plus Jakarta Sans"],
+                        "headline-md": ["Lora"],
+                        "headline-lg": ["Lora"],
+                        "label-sm": ["Plus Jakarta Sans"],
+                        "body-lg": ["Lora"],
+                        "body-md": ["Lora"]
+                    },
+                    "fontSize": {
+                        "headline-xl": ["48px", {"lineHeight": "1.2", "fontWeight": "600"}],
+                        "label-md": ["14px", {"lineHeight": "1.2", "letterSpacing": "0.02em", "fontWeight": "600"}],
+                        "headline-md": ["24px", {"lineHeight": "1.4", "fontWeight": "500"}],
+                        "headline-lg": ["32px", {"lineHeight": "1.3", "fontWeight": "600"}],
+                        "label-sm": ["12px", {"lineHeight": "1.1", "letterSpacing": "0.05em", "fontWeight": "700"}],
+                        "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                        "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            font-family: 'Lora', serif;
+            background-color: #f8f9ff;
+            color: #001c37;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .shield-clip {
+            clip-path: polygon(50% 0%, 100% 15%, 100% 75%, 50% 100%, 0% 75%, 0% 15%);
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(115, 119, 128, 0.1);
+        }
+        .text-gradient {
+            background: linear-gradient(135deg, #002040 0%, #006491 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-surface">
+<!-- Top Navigation Bar -->
+<header class="bg-background fixed top-0 w-full z-50 shadow-sm border-b border-outline-variant/10">
+<nav class="flex justify-between items-center px-margin-desktop h-20 w-full max-w-[1280px] mx-auto">
+<a href="../home_nabd/code.html" class="flex items-center gap-base">
+<span class="font-headline-lg text-headline-lg font-bold text-primary">NABD</span>
+</a>
+<div class="hidden md:flex items-center gap-lg">
+<a class="font-label-md text-label-md text-on-surface-variant hover:text-primary transition-colors" href="../home_nabd/code.html">Home</a>
+<a class="font-label-md text-label-md text-on-surface-variant hover:text-primary transition-colors" href="../find_hospitals_nabd/code.html">Hospitals</a>
+<a class="font-label-md text-label-md text-on-surface-variant hover:text-primary transition-colors" href="../community_nabd/code.html">Community</a>
+<a class="font-label-md text-label-md text-primary border-b-2 border-primary pb-1" href="../about_us_nabd/code.html">About Us</a>
+<a class="font-label-md text-label-md text-on-surface-variant hover:text-primary transition-colors" href="../contact_us_nabd/code.html">Contact</a>
+</div>
+<div class="flex items-center gap-md">
+<a href="../sign_in_nabd/code.html" class="font-label-md text-label-md text-primary hover:text-secondary-fixed transition-colors flex items-center">Sign In</a>
+<a href="../contact_us_nabd/code.html" class="bg-primary text-on-primary px-lg py-sm rounded-lg font-label-md text-label-md scale-95 active:scale-90 transition-transform flex items-center">Emergency</a>
+</div>
+</nav>
+</header>
+<main class="pt-20">
+<!-- Hero Section -->
+<section class="relative overflow-hidden bg-surface-container-low py-xl">
+
+<div class="max-w-[1280px] mx-auto px-margin-desktop grid grid-cols-1 md:grid-cols-2 gap-xl items-center relative z-10">
+<div class="space-y-md">
+<span class="inline-block px-md py-xs bg-secondary-container text-on-secondary-container rounded-full font-label-sm text-label-sm uppercase tracking-widest">Our Heritage</span>
+<h1 class="font-headline-xl text-headline-xl text-primary leading-tight">Elevating Global Standards of Care for Families.</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-lg">NABD was born from a singular vision: to create a transparent, verified, and compassionate bridge between world-class hospital systems and the families who need them most.</p>
+</div>
+<div class="relative h-[500px] rounded-xl overflow-hidden shadow-xl">
+<img class="w-full h-full object-cover" data-alt="A serene, professional architectural shot of a modern healthcare facility featuring expansive glass windows, warm interior lighting, and lush greenery in the surrounding landscaping. The building reflects a sophisticated minimalist corporate style with clean lines and premium materials under a soft blue daylight sky. The mood is calm, trustworthy, and technologically advanced, echoing the NABD brand identity." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA1XASovwdIkqcOQ50VrRBVBxU9CmXQaP4B2fkkw7thlteoS50tMzywNezTplCAyYlhr7QsnAD6xb5fEEOfIR4n2Ia4EoXGlHuzQhL2mBvGSyVBRJ4cV73eFk_le8QLkPRu4qSrbSXfuxzo2GinAJjc_OeudwaB7bKjJJV5R7KMhDOCeZycoln7Qm6m1TAJfRgJDjqPDg_Kr0cSEVaCT4lUT4GJ5CoMSqg2Uei2DC686ogX3yetEpB-G8umt8QfEjDHR7ueZ3pmCeUy"/>
+<div class="absolute inset-0 bg-gradient-to-t from-primary/40 to-transparent"></div>
+</div>
+</div>
+</section>
+<!-- Mission & Vision: Bento Grid Style -->
+<section class="py-xl max-w-[1280px] mx-auto px-margin-desktop">
+<div class="grid grid-cols-1 md:grid-cols-3 gap-gutter">
+<div class="md:col-span-2 glass-card p-xl rounded-xl flex flex-col justify-between border-primary/10">
+<div>
+<span class="material-symbols-outlined text-primary text-4xl mb-md">visibility</span>
+<h2 class="font-headline-lg text-headline-lg text-primary mb-md">Our Vision: Healthcare without Shadows</h2>
+<p class="font-body-md text-body-md text-on-surface-variant leading-relaxed">We envision a world where every medical decision is powered by verified data and human empathy. Transparency is not just a policy for us; it is the core architecture of how we evaluate hospitals and patient outcomes.</p>
+</div>
+</div>
+<div class="bg-primary p-xl rounded-xl text-on-primary flex flex-col justify-center">
+<h3 class="font-headline-md text-headline-md mb-md">The Mission</h3>
+<p class="font-body-md text-body-md opacity-90 italic">"To democratize access to elite medical expertise by providing families with an uncompromised view into clinical excellence and community outcomes."</p>
+</div>
+<div class="bg-secondary-container p-xl rounded-xl">
+<span class="material-symbols-outlined text-on-secondary-container text-4xl mb-md">verified_user</span>
+<h3 class="font-headline-md text-headline-md text-on-secondary-container mb-sm">Verified Data</h3>
+<p class="font-label-md text-label-md text-on-secondary-container/80">Every metric on NABD is audited against international clinical standards to ensure accuracy and trust.</p>
+</div>
+<div class="md:col-span-2 relative rounded-xl overflow-hidden group">
+<img class="w-full h-64 object-cover transition-transform duration-700 group-hover:scale-110" data-alt="A macro close-up of a doctor's hand gently resting on an elderly patient's hand in a brightly lit, high-end hospital room. The lighting is soft and warm, emphasizing the compassionate human connection within a clinical setting. The background is softly blurred, showing modern medical equipment with a clean, high-key blue and white color palette consistent with the Shield of Care visual identity." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBJwChoo1uZgtemORzdBWx2NlYkwHszop_R05nQNWgahDt_D2BZAtCSwSwuoAgUoSdjMmjN65VDy4k5YOF8_mhcBO-lSOEwzpX3DNkrIOv1vpWPSjve51xq6uscfkt1LYUnJLcxysqFWlJ0oYyKEFubrRDAsY-Tr-E8PYn-Z9zgjAIFqbj834K9RHUUDNC2iDcSB7k8diGA-Ay3UgAehyYKoHTPAq7nC6iINY747XjyqjFuGkdIBOX_-aEa9K2j9PCFu4Pnzyq4chUw"/>
+<div class="absolute inset-0 bg-primary/20 group-hover:bg-primary/10 transition-colors"></div>
+<div class="absolute bottom-md left-md">
+<span class="font-label-sm text-label-sm text-white uppercase bg-primary/80 px-md py-xs rounded-full">Patient Focus</span>
+</div>
+</div>
+</div>
+</section>
+<!-- History: Editorial Layout -->
+<section class="bg-tertiary text-on-tertiary py-xl overflow-hidden relative">
+<div class="max-w-[1280px] mx-auto px-margin-desktop grid grid-cols-1 md:grid-cols-2 gap-xl items-center">
+<div class="relative">
+<div class="absolute -left-20 -top-20 w-64 h-64 border-4 border-secondary/20 rounded-full"></div>
+<h2 class="font-headline-xl text-headline-xl mb-lg">The NABD Story</h2>
+<div class="space-y-md border-l-2 border-secondary/30 pl-md">
+<div>
+<span class="font-label-sm text-label-sm text-secondary tracking-widest uppercase">2018: The Spark</span>
+<p class="font-body-md text-body-md mt-xs">Founded by a group of surgeons and data scientists, NABD began as a small research project to map surgical success rates across family care networks.</p>
+</div>
+<div>
+<span class="font-label-sm text-label-sm text-secondary tracking-widest uppercase">2021: Global Expansion</span>
+<p class="font-body-md text-body-md mt-xs">Successfully partnered with over 500 accredited hospitals across three continents, standardizing how patient satisfaction is measured.</p>
+</div>
+<div>
+<span class="font-label-sm text-label-sm text-secondary tracking-widest uppercase">Today: A Legacy of Trust</span>
+<p class="font-body-md text-body-md mt-xs">Now the world's most trusted hospital network platform, serving millions of families with 24/7 emergency coordination and verified insights.</p>
+</div>
+</div>
+</div>
+<div class="flex justify-center">
+<div class="w-80 h-96 bg-surface/5 shield-clip flex items-center justify-center border border-white/10 group overflow-hidden">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="A portrait of a diverse medical leadership team in a modern corporate boardroom. They are dressed in professional attire and white coats, looking confident and approachable. The lighting is editorial-grade, highlighting a premium and professional atmosphere with deep blues and neutral tones. The composition reflects institutional authority and collaborative medical excellence." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDObZ_odXyhkl1lbt65W2Jtak1r3l_wUc1rCD3S6rSUP7dCb4EzO1AO_tPh201bz9eo2uJ3YBqI_vtqKMasHH9AlBhvLvpN8y-xtYJ020F7czJhc1iMZmumfX0zR3vyBDlXPQ9MamoeWeL_0qi6GJTl2U02rKnX_OZ-KfYalJh3YLu54TIq0FqTZEyPuC4XC9fhMRGgfUavJEpEZ1LuzMDVI1ZHZVft65T6I9cle2RcRxp1iIo18u2BxOwzo0XsA-lSSgXmZe1OvftB"/>
+</div>
+</div>
+</div>
+</section>
+<!-- Leadership Section -->
+<section class="py-xl max-w-[1280px] mx-auto px-margin-desktop">
+<div class="text-center mb-xl">
+<span class="font-label-sm text-label-sm text-secondary uppercase tracking-widest">Our Leadership</span>
+<h2 class="font-headline-lg text-headline-lg text-primary mt-sm">Guided by Medical Excellence</h2>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter">
+<!-- Leader 1 -->
+<div class="group">
+<div class="h-80 rounded-xl overflow-hidden mb-md shadow-md">
+<img class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-500" data-alt="A professional headshot of a female physician executive with a warm, confident smile, wearing a dark blazer over clinical scrubs. She is in a minimalist, high-end office setting with soft natural light. The aesthetic is clean and corporate, reflecting the deep blue and airy white color palette of the NABD hospital network." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBGNCdhV4GIWObtF-TS5dt23A564hDIBOU7caVY2889P2Pqk7kfzIMzWdHsLEULZXB_gTl5SzDZmhDFeEl7MAIivq0ktEs5C6KpM5722c3hLkDrMjsSYJXEGKK58BUqhAm2ZUT5i4VM7JLxTDUH4TXSLJBqdLWhlWDb3VTqazaYsh2P72TpCXlYHUhokVuJNa2xYZS8pwoIlXrj8OmTjpKInSXgspy-dhNIH2tV1JsTfKSHlzGg_LpvnbWrWABNuPmYAdVznccLAqrr"/>
+</div>
+<h4 class="font-headline-md text-headline-md text-primary">Dr. Elena Thorne</h4>
+<p class="font-label-sm text-label-sm text-on-surface-variant uppercase mt-xs">Chief Medical Officer</p>
+</div>
+<!-- Leader 2 -->
+<div class="group">
+<div class="h-80 rounded-xl overflow-hidden mb-md shadow-md">
+<img class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-500" data-alt="A professional headshot of a male healthcare technology expert, looking visionary and focused. He wears a tailored blue suit in a modern architectural lobby with blurred glass elements in the background. The lighting is crisp and cool-toned, aligning with the medical precision and institutional authority of the brand." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDO4-XlmPMZNoZIHPihK_O3XocpZ73EuI_HPLMXbmvqcuXWCa_BNGr-XYuD9YPH7glaOfhcJSK9FLg91b_z6thOyc0kp0HHjCmKLYgE06dvulOOI84Jexsy6Tg1Teh9W6O51J9KWgQCP4JpZHXjTrhC4BGnIThT7L1tVFy_2U_rWGF2feED-oj6vPwDpqdtGlpWllqkmAR66SWq5zLB0ENN9Z6JRKxZXdXtirOmAp0tgNNZV6-hm3gcIiIdcNKDDU8JBFdXA5B5_47W"/>
+</div>
+<h4 class="font-headline-md text-headline-md text-primary">Marcus Vance</h4>
+<p class="font-label-sm text-label-sm text-on-surface-variant uppercase mt-xs">Head of Data Integrity</p>
+</div>
+<!-- Leader 3 -->
+<div class="group">
+<div class="h-80 rounded-xl overflow-hidden mb-md shadow-md">
+<img class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-500" data-alt="A professional headshot of a female hospital administrator, appearing approachable and highly competent. She stands in a sun-drenched corridor of a premium medical facility. The image uses soft-edged geometry and a minimalist corporate approach, featuring primary dark accents and light blue background tones." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDoUeeIm0E4N7tmU0hTEaId3Ym9Nn6trFFxeGQcP1lN9JSeKNapI0AlgWfnQ8DmvVbbrTM0O2r_G3j8E7iCu3Dgyo5B_hNtWKh6Pdc3t0ZGgcYZ2mZtWOzuftbZ4McxMVXqReItbvk0IaEg2b35v3TIRpWWWtwmunNB3dqiHFGX3BsASJFLe_BLJVcA7Ixq_fkkvDooGiXWq3lZFc4AtliNUpfUGfd2H1iRPaP-CtclIkoAlquh9jsTsutWvFEsNbKfBMAV8gCoyxMs"/>
+</div>
+<h4 class="font-headline-md text-headline-md text-primary">Sarah Jenkins</h4>
+<p class="font-label-sm text-label-sm text-on-surface-variant uppercase mt-xs">Community Relations</p>
+</div>
+<!-- Leader 4 -->
+<div class="group">
+<div class="h-80 rounded-xl overflow-hidden mb-md shadow-md">
+<img class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-500" data-alt="A professional headshot of a male surgical department head in modern blue scrubs, leaning against a clean white clinical wall. His expression is calm and reassuring, lit by ambient clinical lighting that minimizes shadows. The photo evokes a sense of high-stakes medical excellence and premium hospitality." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBsiVrgXMWwYRxn94qkkqBmnIyM-PF2trUOIBvAQN3-GZ1x0Bkd_ITvAa1Kir37dzN1agjuntuCaUgvXcTOf5_BJJ2a9lycK6xPnPlTnT8pZ1lbfHTRnaI9PzcxJ52QTPdOtqAxgLtnhWtQIr0LE3xGLKOLLF8ImeacW52tme96Bmxx6rkKUOHHngwdpq9TjXjozlJtMo2soNXvFjkEhbv1GX2jWKcTxKBhhMazDCd5VOSwFfXcoXbGjGAL_L7061lgOax8A2X_Wh40"/>
+</div>
+<h4 class="font-headline-md text-headline-md text-primary">Dr. Julian Wu</h4>
+<p class="font-label-sm text-label-sm text-on-surface-variant uppercase mt-xs">Surgical Standards</p>
+</div>
+</div>
+</section>
+<!-- CTA Section -->
+<section class="py-xl bg-surface-container-high">
+<div class="max-w-[800px] mx-auto text-center px-margin-mobile">
+<h2 class="font-headline-xl text-headline-xl text-primary mb-md">Partnering for Healthier Futures.</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant mb-lg leading-relaxed">Whether you are a medical provider seeking verification or a family looking for trusted care, NABD is here to guide you with precision and warmth.</p>
+<div class="flex flex-col sm:flex-row gap-md justify-center">
+<button class="bg-primary text-on-primary px-xl py-md rounded-lg font-label-md text-label-md hover:shadow-lg transition-shadow">Find a Hospital</button>
+<button class="border-2 border-primary text-primary px-xl py-md rounded-lg font-label-md text-label-md hover:bg-primary/5 transition-colors">Partner With Us</button>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="bg-tertiary text-on-tertiary py-xl px-margin-desktop">
+<div class="max-w-[1280px] mx-auto grid grid-cols-1 md:grid-cols-4 gap-gutter">
+<div class="md:col-span-1">
+<span class="font-headline-md text-headline-md text-on-tertiary block mb-md">NABD</span>
+<p class="font-body-md text-body-md text-on-tertiary/60">Institutional authority in family healthcare and verified clinical excellence.</p>
+</div>
+<div>
+<h5 class="font-label-sm text-label-sm text-on-tertiary uppercase mb-md">Legal</h5>
+<ul class="space-y-sm">
+<li><a class="font-body-md text-body-md text-on-tertiary/80 hover:text-white transition-colors" href="#">Privacy Policy</a></li>
+<li><a class="font-body-md text-body-md text-on-tertiary/80 hover:text-white transition-colors" href="#">Terms of Service</a></li>
+</ul>
+</div>
+<div>
+<h5 class="font-label-sm text-label-sm text-on-tertiary uppercase mb-md">Network</h5>
+<ul class="space-y-sm">
+<li><a class="font-body-md text-body-md text-on-tertiary/80 hover:text-white transition-colors" href="#">Hospital Partners</a></li>
+<li><a class="font-body-md text-body-md text-on-tertiary/80 hover:text-white transition-colors" href="#">Careers</a></li>
+</ul>
+</div>
+<div>
+<h5 class="font-label-sm text-label-sm text-on-tertiary uppercase mb-md">Copyright</h5>
+<p class="font-label-sm text-label-sm text-on-tertiary/80">© 2024 NABD Hospital Network. All rights reserved.</p>
+</div>
+</div>
+</footer>
+<script>
+        // Simple scroll observer for reveal effects
+        const observerOptions = {
+            threshold: 0.1
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('opacity-100', 'translate-y-0');
+                    entry.target.classList.remove('opacity-0', 'translate-y-10');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('section > div').forEach(el => {
+            el.classList.add('transition-all', 'duration-1000', 'opacity-0', 'translate-y-10');
+            observer.observe(el);
+        });
+    </script>
+</body></html>

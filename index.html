@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>NABD Platform - UI Prototype Testing Hub</title>
+    <link href="https://fonts.googleapis.com/css2?family=Lora:wght@500;600;700&family=Plus_Jakarta_Sans:wght@400;600;700&display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: "#002040",
+                        secondary: "#006491",
+                        background: "#ECF8FA",
+                        surface: "#F8F9FF"
+                    },
+                    fontFamily: {
+                        headline: ["Lora", "serif"],
+                        body: ["Plus Jakarta Sans", "sans-serif"]
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-[#001c37] text-white font-body min-h-screen flex flex-col justify-between">
+    <!-- Navigation Header -->
+    <header class="border-b border-white/10 bg-[#002040]/80 backdrop-blur-md sticky top-0 z-50">
+        <div class="max-w-[1280px] mx-auto px-6 h-20 flex justify-between items-center">
+            <div class="flex items-center gap-3">
+                <span class="material-symbols-outlined text-cyan-400 text-3xl">favorite</span>
+                <span class="font-headline text-2xl font-bold tracking-tight text-white">NABD UI Testing Hub</span>
+            </div>
+            <a href="./welcome_nabd/code.html" class="bg-cyan-500 text-slate-950 font-bold px-6 py-2.5 rounded-xl hover:bg-cyan-400 transition-all flex items-center gap-2 shadow-lg shadow-cyan-500/20">
+                <span>Start Full Experience</span>
+                <span class="material-symbols-outlined text-xl">play_circle</span>
+            </a>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="max-w-[1280px] mx-auto px-6 py-12 flex-1 w-full">
+        <!-- Hero Title -->
+        <div class="text-center max-w-3xl mx-auto mb-12">
+            <span class="px-4 py-1.5 bg-cyan-500/10 text-cyan-400 border border-cyan-500/20 rounded-full text-xs font-bold uppercase tracking-widest inline-block mb-4">Complete Interlinked UI Suite</span>
+            <h1 class="font-headline text-4xl md:text-5xl font-bold mb-4 leading-tight">Explore the NABD Healthcare Platform</h1>
+            <p class="text-slate-300 text-lg">Click any screen below to jump directly into that view. All top navigation bars, buttons, CTAs, and sidebar links are now fully linked together!</p>
+        </div>
+
+        <!-- Screens Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            
+            <!-- Screen 1: Welcome -->
+            <a href="./welcome_nabd/code.html" class="group bg-slate-900/60 border border-white/10 rounded-2xl overflow-hidden hover:border-cyan-500/50 hover:shadow-xl hover:shadow-cyan-500/10 transition-all">
+                <div class="h-48 overflow-hidden relative">
+                    <img src="./welcome_nabd/screen.png" alt="Welcome Screen" class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500"/>
+                    <span class="absolute top-3 right-3 bg-cyan-500 text-slate-950 font-bold text-xs px-2.5 py-1 rounded-full">Step 1</span>
+                </div>
+                <div class="p-6">
+                    <h3 class="font-headline text-xl font-bold text-white group-hover:text-cyan-400 transition-colors mb-2">1. Welcome Onboarding</h3>
+                    <p class="text-slate-400 text-sm">Landing onboarding hero page with interactive bento visual cards, parallax effects, and healthcare excellence stats.</p>
+                </div>
+            </a>
+
+            <!-- Screen 2: Home -->
+            <a href="./home_nabd/code.html" class="group bg-slate-900/60 border border-white/10 rounded-2xl overflow-hidden hover:border-cyan-500/50 hover:shadow-xl hover:shadow-cyan-500/10 transition-all">
+                <div class="h-48 overflow-hidden relative">
+                    <img src="./home_nabd/screen.png" alt="Home Screen" class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500"/>
+                    <span class="absolute top-3 right-3 bg-slate-800 text-slate-300 text-xs px-2.5 py-1 rounded-full border border-white/10">Step 2</span>
+                </div>
+                <div class="p-6">
+                    <h3 class="font-headline text-xl font-bold text-white group-hover:text-cyan-400 transition-colors mb-2">2. Main Home Portal</h3>
+                    <p class="text-slate-400 text-sm">Core platform dashboard featuring prominent hospital search, emergency bento grid, and multi-specialty horizontal scroll.</p>
+                </div>
+            </a>
+
+            <!-- Screen 3: Find Hospitals -->
+            <a href="./find_hospitals_nabd/code.html" class="group bg-slate-900/60 border border-white/10 rounded-2xl overflow-hidden hover:border-cyan-500/50 hover:shadow-xl hover:shadow-cyan-500/10 transition-all">
+                <div class="h-48 overflow-hidden relative">
+                    <img src="./find_hospitals_nabd/screen.png" alt="Find Hospitals Screen" class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500"/>
+                </div>
+                <div class="p-6">
+                    <h3 class="font-headline text-xl font-bold text-white group-hover:text-cyan-400 transition-colors mb-2">3. Find Hospitals Directory</h3>
+                    <p class="text-slate-400 text-sm">Interactive directory with sidebar filters (distance slider, rating checkboxes, specialty tags, emergency call).</p>
+                </div>
+            </a>
+
+            <!-- Screen 4: Hospital Details -->
+            <a href="./hospital_details_nabd/code.html" class="group bg-slate-900/60 border border-white/10 rounded-2xl overflow-hidden hover:border-cyan-500/50 hover:shadow-xl hover:shadow-cyan-500/10 transition-all">
+                <div class="h-48 overflow-hidden relative">
+                    <img src="./hospital_details_nabd/screen.png" alt="Hospital Details Screen" class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500"/>
+                </div>
+                <div class="p-6">
+                    <h3 class="font-headline text-xl font-bold text-white group-hover:text-cyan-400 transition-colors mb-2">4. Hospital Profile & Booking</h3>
+                    <p class="text-slate-400 text-sm">Detailed facility overview, Level 1 trauma classification, specialized departments, amenities, and appointment request.</p>
+                </div>
+            </a>
+
+            <!-- Screen 5: Community Feed -->
+            <a href="./community_nabd/code.html" class="group bg-slate-900/60 border border-white/10 rounded-2xl overflow-hidden hover:border-cyan-500/50 hover:shadow-xl hover:shadow-cyan-500/10 transition-all">
+                <div class="h-48 overflow-hidden relative">
+                    <img src="./community_nabd/screen.png" alt="Community Screen" class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500"/>
+                </div>
+                <div class="p-6">
+                    <h3 class="font-headline text-xl font-bold text-white group-hover:text-cyan-400 transition-colors mb-2">5. Care Community Feed</h3>
+                    <p class="text-slate-400 text-sm">Social healthcare feed for sharing healing journeys, post creation, story filtering, and verified doctor interactions.</p>
+                </div>
+            </a>
+
+            <!-- Screen 6: My Account -->
+            <a href="./my_account_nabd/code.html" class="group bg-slate-900/60 border border-white/10 rounded-2xl overflow-hidden hover:border-cyan-500/50 hover:shadow-xl hover:shadow-cyan-500/10 transition-all">
+                <div class="h-48 overflow-hidden relative">
+                    <img src="./my_account_nabd/screen.png" alt="My Account Screen" class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500"/>
+                </div>
+                <div class="p-6">
+                    <h3 class="font-headline text-xl font-bold text-white group-hover:text-cyan-400 transition-colors mb-2">6. Patient Portal & Account</h3>
+                    <p class="text-slate-400 text-sm">Dashboard showing upcoming appointments, care stats summary, booking history, and profile management.</p>
+                </div>
+            </a>
+
+            <!-- Screen 7: Sign In / Register -->
+            <a href="./sign_in_nabd/code.html" class="group bg-slate-900/60 border border-white/10 rounded-2xl overflow-hidden hover:border-cyan-500/50 hover:shadow-xl hover:shadow-cyan-500/10 transition-all">
+                <div class="h-48 overflow-hidden relative">
+                    <img src="./sign_in_nabd/screen.png" alt="Sign In Screen" class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500"/>
+                </div>
+                <div class="p-6">
+                    <h3 class="font-headline text-xl font-bold text-white group-hover:text-cyan-400 transition-colors mb-2">7. Sign In & Authentication</h3>
+                    <p class="text-slate-400 text-sm">Split-screen authentication screen with bank-grade security stats, login/registration tabs, and guest mode.</p>
+                </div>
+            </a>
+
+            <!-- Screen 8: Contact Us -->
+            <a href="./contact_us_nabd/code.html" class="group bg-slate-900/60 border border-white/10 rounded-2xl overflow-hidden hover:border-cyan-500/50 hover:shadow-xl hover:shadow-cyan-500/10 transition-all">
+                <div class="h-48 overflow-hidden relative">
+                    <img src="./contact_us_nabd/screen.png" alt="Contact Us Screen" class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500"/>
+                </div>
+                <div class="p-6">
+                    <h3 class="font-headline text-xl font-bold text-white group-hover:text-cyan-400 transition-colors mb-2">8. Contact & Emergency Support</h3>
+                    <p class="text-slate-400 text-sm">Support inquiry form, operating hours, HQ physical address, directions map, and FAQ accordion.</p>
+                </div>
+            </a>
+
+            <!-- Screen 9: About Us -->
+            <a href="./about_us_nabd/code.html" class="group bg-slate-900/60 border border-white/10 rounded-2xl overflow-hidden hover:border-cyan-500/50 hover:shadow-xl hover:shadow-cyan-500/10 transition-all">
+                <div class="h-48 overflow-hidden relative">
+                    <img src="./about_us_nabd/screen.png" alt="About Us Screen" class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500"/>
+                </div>
+                <div class="p-6">
+                    <h3 class="font-headline text-xl font-bold text-white group-hover:text-cyan-400 transition-colors mb-2">9. About NABD Heritage</h3>
+                    <p class="text-slate-400 text-sm">Brand mission vision statement, verified clinical data guarantees, historical timeline (2018–Present), and leadership.</p>
+                </div>
+            </a>
+
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-white/10 bg-[#001428] text-slate-400 py-8 text-center text-sm">
+        <p>© 2024 NABD Hospital Guide & Family Health Platform. Built with Serene Institutional Health Design Tokens.</p>
+    </footer>
+</body>
+</html>

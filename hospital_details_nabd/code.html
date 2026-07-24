@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+
+<html class="scroll-smooth" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>NABD Hospital Details | Premium Medical Excellence</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .fill-icon {
+            font-variation-settings: 'FILL' 1;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(0, 32, 64, 0.05);
+        }
+        .shadow-soft {
+            box-shadow: 0px 4px 20px rgba(8, 53, 97, 0.08);
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "background": "#f8f9ff",
+                      "tertiary": "#00222d",
+                      "on-background": "#001c37",
+                      "surface-variant": "#d2e4ff",
+                      "tertiary-fixed-dim": "#85d1ef",
+                      "on-secondary-container": "#004a6c",
+                      "on-tertiary-fixed": "#001f29",
+                      "outline": "#737780",
+                      "on-surface-variant": "#43474f",
+                      "inverse-primary": "#a6c8fd",
+                      "on-secondary-fixed-variant": "#004b6f",
+                      "on-error": "#ffffff",
+                      "tertiary-fixed": "#b9eaff",
+                      "primary-fixed": "#d4e3ff",
+                      "on-secondary-fixed": "#001e2f",
+                      "surface-container-low": "#eff4ff",
+                      "surface-container-highest": "#d2e4ff",
+                      "primary": "#002040",
+                      "surface-container-lowest": "#ffffff",
+                      "secondary-fixed": "#c9e6ff",
+                      "surface-dim": "#c4dcff",
+                      "on-primary-container": "#7c9fd1",
+                      "on-surface": "#001c37",
+                      "surface-container-high": "#dce9ff",
+                      "surface-bright": "#f8f9ff",
+                      "on-tertiary": "#ffffff",
+                      "tertiary-container": "#003949",
+                      "primary-container": "#083561",
+                      "on-primary-fixed-variant": "#224875",
+                      "surface-tint": "#3d608e",
+                      "inverse-surface": "#18324e",
+                      "primary-fixed-dim": "#a6c8fd",
+                      "outline-variant": "#c3c6d0",
+                      "on-tertiary-container": "#59a6c3",
+                      "secondary-fixed-dim": "#8aceff",
+                      "on-primary": "#ffffff",
+                      "surface": "#f8f9ff",
+                      "on-secondary": "#ffffff",
+                      "on-error-container": "#93000a",
+                      "on-primary-fixed": "#001c39",
+                      "inverse-on-surface": "#eaf1ff",
+                      "on-tertiary-fixed-variant": "#004d62",
+                      "surface-container": "#e5eeff",
+                      "error-container": "#ffdad6",
+                      "secondary": "#006491",
+                      "error": "#ba1a1a",
+                      "secondary-container": "#52bdfe"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "margin-desktop": "64px",
+                      "xs": "4px",
+                      "md": "24px",
+                      "gutter": "24px",
+                      "margin-mobile": "16px",
+                      "xl": "80px",
+                      "lg": "48px",
+                      "sm": "12px",
+                      "base": "8px"
+              },
+              "fontFamily": {
+                      "headline-xl": ["Lora"],
+                      "label-md": ["Plus Jakarta Sans"],
+                      "headline-md": ["Lora"],
+                      "headline-lg": ["Lora"],
+                      "label-sm": ["Plus Jakarta Sans"],
+                      "body-lg": ["Lora"],
+                      "body-md": ["Lora"]
+              },
+              "fontSize": {
+                      "headline-xl": ["48px", {"lineHeight": "1.2", "fontWeight": "600"}],
+                      "label-md": ["14px", {"lineHeight": "1.2", "letterSpacing": "0.02em", "fontWeight": "600"}],
+                      "headline-md": ["24px", {"lineHeight": "1.4", "fontWeight": "500"}],
+                      "headline-lg": ["32px", {"lineHeight": "1.3", "fontWeight": "600"}],
+                      "label-sm": ["12px", {"lineHeight": "1.1", "letterSpacing": "0.05em", "fontWeight": "700"}],
+                      "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                      "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}]
+              }
+            },
+          },
+        }
+      </script>
+</head>
+<body class="bg-background text-on-background font-body-md">
+<!-- TopNavBar -->
+<header class="bg-background sticky top-0 z-50 border-b border-outline-variant/10 shadow-sm w-full">
+<nav class="flex justify-between items-center px-margin-desktop h-20 w-full max-w-[1280px] mx-auto">
+<a href="../home_nabd/code.html" class="flex items-center gap-base">
+<span class="font-headline-lg text-headline-lg font-bold text-primary">NABD</span>
+</a>
+<div class="hidden md:flex gap-lg items-center">
+<a class="text-on-surface-variant hover:text-primary transition-colors font-label-md text-label-md" href="../home_nabd/code.html">Home</a>
+<a class="text-primary border-b-2 border-primary pb-1 font-label-md text-label-md" href="../find_hospitals_nabd/code.html">Hospitals</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors font-label-md text-label-md" href="../community_nabd/code.html">Community</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors font-label-md text-label-md" href="../about_us_nabd/code.html">About Us</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors font-label-md text-label-md" href="../contact_us_nabd/code.html">Contact</a>
+</div>
+<div class="flex items-center gap-md">
+<a href="../sign_in_nabd/code.html" class="text-primary font-label-md text-label-md hover:underline decoration-2 flex items-center">Sign In</a>
+<a href="../contact_us_nabd/code.html" class="bg-primary text-on-primary px-lg py-sm rounded-lg font-label-md text-label-md hover:opacity-90 transition-transform active:scale-95 flex items-center">Emergency</a>
+</div>
+</nav>
+</header>
+<main class="max-w-[1280px] mx-auto px-margin-desktop py-lg">
+<!-- Hospital Banner & Header Cluster -->
+<section class="grid grid-cols-1 lg:grid-cols-12 gap-gutter mb-xl">
+<!-- Hero Banner -->
+<div class="lg:col-span-12 relative h-[450px] rounded-xl overflow-hidden shadow-soft">
+<div class="absolute inset-0 bg-gradient-to-t from-primary/60 to-transparent z-10"></div>
+<img class="w-full h-full object-cover" data-alt="A grand, architectural photograph of a modern medical center at dusk. The building features sleek glass facades, warm interior lighting, and a prominent entrance canopy. The landscaping is pristine with manicured lawns and subtle accent lighting, creating a calm, authoritative presence. The photography style is editorial, high-end, and evokes institutional trust." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD8LJJn6oqR1cepgtvsg-4-5O29ySwGrHv6Yr8Q0uMoJK-fusJ6xUeSQO3QUezeDQo0qfPc3s0cucpgIX6drNuOQ3qoHMzJxZvkHFizASN_dLAZsu7hXs393K76eeCbhLkI0J4kl06viPxjwcmxGyPJP2uX1wvVjRZCFHT9UDEX3aNUplWtyuH4c1ymQ0-K_48Wq1DUlkdyWQq4gcSkduPn-WlA688nHtIWFiXpkRs7izKa3Z_Uj9c4CNwgNFntM2H3JW-pZ9xhBbG7"/>
+<div class="absolute bottom-0 left-0 p-lg z-20 text-white">
+<div class="flex items-center gap-base mb-xs">
+<span class="bg-secondary-container text-on-secondary-container px-base py-xs rounded-full font-label-sm text-label-sm">LEVEL 1 TRAUMA CENTER</span>
+</div>
+<h1 class="font-headline-xl text-headline-xl mb-base">NABD Central General Hospital</h1>
+<div class="flex flex-wrap items-center gap-md font-label-md text-label-md text-white/90">
+<div class="flex items-center gap-xs">
+<span class="material-symbols-outlined fill-icon text-secondary-fixed">star</span>
+<span>4.9 (1,240 Reviews)</span>
+</div>
+<div class="flex items-center gap-xs">
+<span class="material-symbols-outlined">location_on</span>
+<span>822 Medical Plaza Drive, Central District</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Bento Layout Content -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter items-start">
+<!-- Left Column: Info & Details -->
+<div class="lg:col-span-8 space-y-xl">
+<!-- About Section -->
+<section>
+<div class="flex items-center gap-sm mb-md">
+<div class="w-10 h-1 border-t-2 border-primary"></div>
+<h2 class="font-headline-lg text-headline-lg">About the Institution</h2>
+</div>
+<p class="font-body-lg text-body-lg text-on-surface-variant leading-relaxed">
+                        NABD Central General represents the pinnacle of medical excellence in the region, offering a holistic environment where advanced technology meets compassionate, family-centered care. Founded on the principles of integrity and clinical precision, our facility spans over 400,000 square feet of specialized wings, designed to provide a serene atmosphere conducive to healing and recovery.
+                    </p>
+</section>
+<!-- Departments Bento Grid -->
+<section>
+<div class="flex items-center gap-sm mb-md">
+<div class="w-10 h-1 border-t-2 border-primary"></div>
+<h2 class="font-headline-lg text-headline-lg">Specialized Departments</h2>
+</div>
+<div class="grid grid-cols-2 md:grid-cols-4 gap-md">
+<!-- Dept Card -->
+<div class="p-md bg-surface-container-low rounded-xl flex flex-col gap-sm hover:bg-surface-container-high transition-colors cursor-pointer group border border-outline-variant/10">
+<span class="material-symbols-outlined text-primary text-[32px] group-hover:scale-110 transition-transform">cardiology</span>
+<span class="font-label-md text-label-md text-primary">Cardiology</span>
+</div>
+<div class="p-md bg-surface-container-low rounded-xl flex flex-col gap-sm hover:bg-surface-container-high transition-colors cursor-pointer group border border-outline-variant/10">
+<span class="material-symbols-outlined text-primary text-[32px] group-hover:scale-110 transition-transform">radiology</span>
+<span class="font-label-md text-label-md text-primary">Radiology</span>
+</div>
+<div class="p-md bg-surface-container-low rounded-xl flex flex-col gap-sm hover:bg-surface-container-high transition-colors cursor-pointer group border border-outline-variant/10">
+<span class="material-symbols-outlined text-primary text-[32px] group-hover:scale-110 transition-transform">neurology</span>
+<span class="font-label-md text-label-md text-primary">Neurology</span>
+</div>
+<div class="p-md bg-surface-container-low rounded-xl flex flex-col gap-sm hover:bg-surface-container-high transition-colors cursor-pointer group border border-outline-variant/10">
+<span class="material-symbols-outlined text-primary text-[32px] group-hover:scale-110 transition-transform">pediatrics</span>
+<span class="font-label-md text-label-md text-primary">Pediatrics</span>
+</div>
+</div>
+</section>
+<!-- Services Offered -->
+<section class="grid grid-cols-1 md:grid-cols-2 gap-lg bg-surface-container-lowest p-lg rounded-xl shadow-soft">
+<div class="space-y-md">
+<h3 class="font-headline-md text-headline-md">Medical Services</h3>
+<ul class="space-y-sm">
+<li class="flex items-start gap-sm">
+<span class="material-symbols-outlined text-secondary mt-1">check_circle</span>
+<span class="text-on-surface-variant">24/7 Advanced Emergency Response Units</span>
+</li>
+<li class="flex items-start gap-sm">
+<span class="material-symbols-outlined text-secondary mt-1">check_circle</span>
+<span class="text-on-surface-variant">Non-Invasive Diagnostic Imaging Center</span>
+</li>
+<li class="flex items-start gap-sm">
+<span class="material-symbols-outlined text-secondary mt-1">check_circle</span>
+<span class="text-on-surface-variant">Robotic-Assisted Surgical Suites</span>
+</li>
+</ul>
+</div>
+<div class="space-y-md">
+<h3 class="font-headline-md text-headline-md">Patient Amenities</h3>
+<ul class="space-y-sm">
+<li class="flex items-start gap-sm">
+<span class="material-symbols-outlined text-secondary mt-1">check_circle</span>
+<span class="text-on-surface-variant">Private Executive Healing Suites</span>
+</li>
+<li class="flex items-start gap-sm">
+<span class="material-symbols-outlined text-secondary mt-1">check_circle</span>
+<span class="text-on-surface-variant">Gourmet Nutrition &amp; Dietary Service</span>
+</li>
+<li class="flex items-start gap-sm">
+<span class="material-symbols-outlined text-secondary mt-1">check_circle</span>
+<span class="text-on-surface-variant">Concierge Family Support Services</span>
+</li>
+</ul>
+</div>
+</section>
+<!-- Reviews Section -->
+<section id="reviews">
+<div class="flex items-center justify-between mb-md">
+<div class="flex items-center gap-sm">
+<div class="w-10 h-1 border-t-2 border-primary"></div>
+<h2 class="font-headline-lg text-headline-lg">Patient Experiences</h2>
+</div>
+<button class="border border-primary text-primary px-lg py-sm rounded-lg font-label-md text-label-md hover:bg-primary/5 transition-colors" onclick="alert('Login Required to Write a Review')">Write Review</button>
+</div>
+<div class="space-y-md">
+<!-- Review Card -->
+<div class="p-lg bg-white rounded-xl shadow-soft border border-outline-variant/10">
+<div class="flex justify-between items-start mb-sm">
+<div>
+<h4 class="font-label-md text-label-md text-primary">Alexandra S.</h4>
+<div class="flex text-secondary-container">
+<span class="material-symbols-outlined fill-icon text-sm">star</span>
+<span class="material-symbols-outlined fill-icon text-sm">star</span>
+<span class="material-symbols-outlined fill-icon text-sm">star</span>
+<span class="material-symbols-outlined fill-icon text-sm">star</span>
+<span class="material-symbols-outlined fill-icon text-sm">star</span>
+</div>
+</div>
+<span class="text-on-surface-variant/60 font-label-sm text-label-sm">2 weeks ago</span>
+</div>
+<p class="text-on-surface-variant italic">"The care my mother received at the cardiac wing was world-class. The facilities feel more like a premium hotel than a hospital, which helped immensely with her stress levels during recovery."</p>
+</div>
+<!-- Review Card -->
+<div class="p-lg bg-white rounded-xl shadow-soft border border-outline-variant/10">
+<div class="flex justify-between items-start mb-sm">
+<div>
+<h4 class="font-label-md text-label-md text-primary">James M.</h4>
+<div class="flex text-secondary-container">
+<span class="material-symbols-outlined fill-icon text-sm">star</span>
+<span class="material-symbols-outlined fill-icon text-sm">star</span>
+<span class="material-symbols-outlined fill-icon text-sm">star</span>
+<span class="material-symbols-outlined fill-icon text-sm">star</span>
+<span class="material-symbols-outlined text-sm">star</span>
+</div>
+</div>
+<span class="text-on-surface-variant/60 font-label-sm text-label-sm">1 month ago</span>
+</div>
+<p class="text-on-surface-variant italic">"Extremely efficient emergency services. We were triaged and seen within minutes. The staff was professional and highly communicative throughout the procedure."</p>
+</div>
+</div>
+</section>
+</div>
+<!-- Right Column: Sidebar Sticky -->
+<div class="lg:col-span-4 sticky top-24 space-y-lg">
+<!-- Appointment Card -->
+<div class="bg-primary-container p-lg rounded-xl text-white shadow-lg">
+<h3 class="font-headline-md text-headline-md mb-md">Book Appointment</h3>
+<p class="font-label-sm text-label-sm text-on-primary-container mb-lg uppercase tracking-wider">SECURE ONLINE BOOKING</p>
+<div class="space-y-md mb-lg">
+<div class="p-md bg-white/10 rounded-lg flex items-center gap-sm">
+<span class="material-symbols-outlined">schedule</span>
+<span class="font-label-md text-label-md">Next available: Today, 2:30 PM</span>
+</div>
+<div class="p-md bg-white/10 rounded-lg flex items-center gap-sm">
+<span class="material-symbols-outlined">payments</span>
+<span class="font-label-md text-label-md">Most insurances accepted</span>
+</div>
+</div>
+<a href="../sign_in_nabd/code.html" class="w-full bg-secondary-container text-on-secondary-container font-label-md text-label-md py-md rounded-lg shadow-md hover:scale-[1.02] active:scale-95 transition-all font-bold block text-center">
+                        Request Appointment
+                    </a>
+<p class="mt-sm text-center font-label-sm text-label-sm text-on-primary-container/80 italic">Registration required for secure access</p>
+</div>
+<!-- Map Section -->
+<div class="bg-white rounded-xl shadow-soft overflow-hidden border border-outline-variant/10">
+<div class="p-md border-b border-outline-variant/10">
+<h3 class="font-label-md text-label-md text-primary">Location &amp; Parking</h3>
+</div>
+<div class="h-64 bg-surface-container-high relative flex items-center justify-center overflow-hidden">
+<!-- Map Placeholder Image -->
+<div class="absolute inset-0 bg-cover bg-center opacity-70" data-alt="A clean, minimalist digital map of a city medical district. The map uses a light-mode aesthetic with soft greys and blues. A primary blue pin marker indicates the hospital's central location. Surrounding streets are clearly labeled in a modern sans-serif font, showing green spaces and nearby parking facilities. The style is functional and matches a high-end corporate UI." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAof4mbj6aUqapz_3mHYIDgB3hoFdRK9got5Oy0xkvl30UZdGGNMnFYJG7xeBUlDmy5A5KbDuPEl-rTBCPUV4Bl1m2UxohFJfF2YSMmHMgGss2yMuzFLIMvk6a8qhM5m5Rv0l09ncerONa87W08alX2ko3h7ugRDlz1mWZUpoL0QlTegpPTFZ3psRDgYDJ8rhDgFa4RoatOpBxGDSsiWwrrRSleNGZ9BqHO_QMmmgnLUL86OSLW622Rw8oQ3nZJu1hSLeZHUcxvw2HF')"></div>
+<div class="relative z-10 p-md glass-card rounded-lg flex flex-col items-center">
+<span class="material-symbols-outlined text-primary text-[32px]">location_on</span>
+<span class="font-label-sm text-label-sm text-primary">Open in Google Maps</span>
+</div>
+</div>
+<div class="p-md">
+<p class="font-label-sm text-label-sm text-on-surface-variant flex items-center gap-base">
+<span class="material-symbols-outlined text-sm">local_parking</span>
+                            Valet and multi-level garage available
+                        </p>
+</div>
+</div>
+<!-- Contact Fast Info -->
+<div class="bg-surface-container-low p-lg rounded-xl border border-outline-variant/10">
+<h3 class="font-label-md text-label-md text-primary mb-md">Direct Contact</h3>
+<div class="space-y-sm">
+<div class="flex items-center gap-md">
+<div class="w-8 h-8 rounded-full bg-primary/10 flex items-center justify-center">
+<span class="material-symbols-outlined text-primary text-sm">call</span>
+</div>
+<span class="font-label-md text-label-md">+1 (555) 012-3456</span>
+</div>
+<div class="flex items-center gap-md">
+<div class="w-8 h-8 rounded-full bg-primary/10 flex items-center justify-center">
+<span class="material-symbols-outlined text-primary text-sm">emergency</span>
+</div>
+<span class="font-label-md text-label-md text-error">911 (Emergency Hotline)</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Footer -->
+<footer class="bg-tertiary text-on-tertiary mt-xl">
+<div class="w-full py-xl px-margin-desktop grid grid-cols-1 md:grid-cols-4 gap-gutter max-w-[1280px] mx-auto">
+<div class="space-y-md">
+<span class="font-headline-md text-headline-md text-on-tertiary font-bold">NABD</span>
+<p class="font-body-md text-body-md opacity-80 leading-relaxed">Pioneering medical excellence through family-centered innovation and surgical precision.</p>
+</div>
+<div class="flex flex-col gap-sm">
+<h4 class="font-label-md text-label-md text-tertiary-fixed-dim uppercase mb-xs">Quick Links</h4>
+<a class="font-label-sm text-label-sm text-on-tertiary/80 hover:text-white transition-colors" href="#">Privacy Policy</a>
+<a class="font-label-sm text-label-sm text-on-tertiary/80 hover:text-white transition-colors" href="#">Terms of Service</a>
+<a class="font-label-sm text-label-sm text-on-tertiary/80 hover:text-white transition-colors" href="#">Hospital Partners</a>
+<a class="font-label-sm text-label-sm text-on-tertiary/80 hover:text-white transition-colors" href="#">Careers</a>
+</div>
+<div class="flex flex-col gap-sm">
+<h4 class="font-label-md text-label-md text-tertiary-fixed-dim uppercase mb-xs">Specialties</h4>
+<span class="font-label-sm text-label-sm text-on-tertiary/80">Cardiac Care Center</span>
+<span class="font-label-sm text-label-sm text-on-tertiary/80">Neuroscience Institute</span>
+<span class="font-label-sm text-label-sm text-on-tertiary/80">Diagnostic Imaging</span>
+<span class="font-label-sm text-label-sm text-on-tertiary/80">Women's Health</span>
+</div>
+<div class="flex flex-col gap-sm">
+<h4 class="font-label-md text-label-md text-tertiary-fixed-dim uppercase mb-xs">Accreditations</h4>
+<div class="flex gap-md opacity-60">
+<span class="material-symbols-outlined text-[40px]">award_star</span>
+<span class="material-symbols-outlined text-[40px]">verified_user</span>
+</div>
+<p class="font-label-sm text-label-sm text-on-tertiary/60 mt-sm">© 2024 NABD Hospital Network. All rights reserved.</p>
+</div>
+</div>
+</footer>
+<script>
+        // Smooth scroll implementation
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+
+        // Sticky header transition
+        window.addEventListener('scroll', () => {
+            const header = document.querySelector('header');
+            if (window.scrollY > 20) {
+                header.classList.add('shadow-md');
+            } else {
+                header.classList.remove('shadow-md');
+            }
+        });
+    </script>
+</body></html>

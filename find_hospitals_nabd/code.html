@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+
+<html class="scroll-smooth" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Find Hospitals - NABD Healthcare</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@400;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "background": "#f8f9ff",
+                        "tertiary": "#00222d",
+                        "on-background": "#001c37",
+                        "surface-variant": "#d2e4ff",
+                        "tertiary-fixed-dim": "#85d1ef",
+                        "on-secondary-container": "#004a6c",
+                        "on-tertiary-fixed": "#001f29",
+                        "outline": "#737780",
+                        "on-surface-variant": "#43474f",
+                        "inverse-primary": "#a6c8fd",
+                        "on-secondary-fixed-variant": "#004b6f",
+                        "on-error": "#ffffff",
+                        "tertiary-fixed": "#b9eaff",
+                        "primary-fixed": "#d4e3ff",
+                        "on-secondary-fixed": "#001e2f",
+                        "surface-container-low": "#eff4ff",
+                        "surface-container-highest": "#d2e4ff",
+                        "primary": "#002040",
+                        "surface-container-lowest": "#ffffff",
+                        "secondary-fixed": "#c9e6ff",
+                        "surface-dim": "#c4dcff",
+                        "on-primary-container": "#7c9fd1",
+                        "on-surface": "#001c37",
+                        "surface-container-high": "#dce9ff",
+                        "surface-bright": "#f8f9ff",
+                        "on-tertiary": "#ffffff",
+                        "tertiary-container": "#003949",
+                        "primary-container": "#083561",
+                        "on-primary-fixed-variant": "#224875",
+                        "surface-tint": "#3d608e",
+                        "inverse-surface": "#18324e",
+                        "primary-fixed-dim": "#a6c8fd",
+                        "outline-variant": "#c3c6d0",
+                        "on-tertiary-container": "#59a6c3",
+                        "secondary-fixed-dim": "#8aceff",
+                        "on-primary": "#ffffff",
+                        "surface": "#f8f9ff",
+                        "on-secondary": "#ffffff",
+                        "on-error-container": "#93000a",
+                        "on-primary-fixed": "#001c39",
+                        "inverse-on-surface": "#eaf1ff",
+                        "on-tertiary-fixed-variant": "#004d62",
+                        "surface-container": "#e5eeff",
+                        "error-container": "#ffdad6",
+                        "secondary": "#006491",
+                        "error": "#ba1a1a",
+                        "secondary-container": "#52bdfe"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "margin-desktop": "64px",
+                        "xs": "4px",
+                        "md": "24px",
+                        "gutter": "24px",
+                        "margin-mobile": "16px",
+                        "xl": "80px",
+                        "lg": "48px",
+                        "sm": "12px",
+                        "base": "8px"
+                    },
+                    "fontFamily": {
+                        "headline-xl": ["Lora"],
+                        "label-md": ["Plus Jakarta Sans"],
+                        "headline-md": ["Lora"],
+                        "headline-lg": ["Lora"],
+                        "label-sm": ["Plus Jakarta Sans"],
+                        "body-lg": ["Lora"],
+                        "body-md": ["Lora"]
+                    },
+                    "fontSize": {
+                        "headline-xl": ["48px", {"lineHeight": "1.2", "fontWeight": "600"}],
+                        "label-md": ["14px", {"lineHeight": "1.2", "letterSpacing": "0.02em", "fontWeight": "600"}],
+                        "headline-md": ["24px", {"lineHeight": "1.4", "fontWeight": "500"}],
+                        "headline-lg": ["32px", {"lineHeight": "1.3", "fontWeight": "600"}],
+                        "label-sm": ["12px", {"lineHeight": "1.1", "letterSpacing": "0.05em", "fontWeight": "700"}],
+                        "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                        "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .custom-scrollbar::-webkit-scrollbar { width: 6px; }
+        .custom-scrollbar::-webkit-scrollbar-track { background: transparent; }
+        .custom-scrollbar::-webkit-scrollbar-thumb { background: #dce9ff; border-radius: 10px; }
+        
+        .hospital-card-shadow {
+            box-shadow: 0px 4px 20px rgba(8, 53, 97, 0.08);
+        }
+
+        .filter-transition {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .active-nav-link {
+            position: relative;
+        }
+        .active-nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background-color: currentColor;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body-md selection:bg-surface-variant selection:text-primary">
+<!-- TopNavBar -->
+<nav class="bg-background fixed top-0 w-full z-50 border-b border-outline-variant/10 shadow-sm">
+<div class="flex justify-between items-center px-margin-desktop h-20 w-full max-w-[1280px] mx-auto">
+<a href="../home_nabd/code.html" class="flex items-center gap-base">
+<span class="font-headline-lg text-headline-lg font-bold text-primary">NABD</span>
+</a>
+<div class="hidden md:flex items-center gap-lg">
+<a class="font-label-md text-label-md text-on-surface-variant hover:text-primary transition-colors" href="../home_nabd/code.html">Home</a>
+<a class="font-label-md text-label-md text-primary border-b-2 border-primary pb-1 transition-colors" href="../find_hospitals_nabd/code.html">Hospitals</a>
+<a class="font-label-md text-label-md text-on-surface-variant hover:text-primary transition-colors" href="../community_nabd/code.html">Community</a>
+<a class="font-label-md text-label-md text-on-surface-variant hover:text-primary transition-colors" href="../about_us_nabd/code.html">About Us</a>
+<a class="font-label-md text-label-md text-on-surface-variant hover:text-primary transition-colors" href="../contact_us_nabd/code.html">Contact</a>
+</div>
+<div class="flex items-center gap-md">
+<a href="../sign_in_nabd/code.html" class="font-label-md text-label-md text-primary hover:text-primary-container transition-colors flex items-center">Sign In</a>
+<a href="../contact_us_nabd/code.html" class="bg-error text-white px-6 py-2.5 rounded-lg font-label-md text-label-md scale-95 active:scale-90 transition-transform flex items-center">Emergency</a>
+</div>
+</div>
+</nav>
+<!-- Sidebar & Content Wrapper -->
+<div class="flex max-w-[1280px] mx-auto pt-20 min-h-screen">
+<!-- SideNavBar (Filter Panel) -->
+<aside class="hidden md:flex flex-col w-72 shrink-0 h-[calc(100vh-80px)] sticky top-20 border-r border-outline-variant/10 bg-surface overflow-y-auto custom-scrollbar p-6 pt-xl">
+<div class="mb-lg">
+<h3 class="font-headline-md text-headline-md text-primary mb-md">Filters</h3>
+<!-- Search Bar within filters for mobile logic, but main search is on top area -->
+<div class="space-y-xl">
+<!-- Rating Filter -->
+<section>
+<label class="font-label-md text-label-md text-on-surface mb-base block">Rating</label>
+<div class="space-y-base">
+<label class="flex items-center gap-base cursor-pointer group">
+<input class="rounded border-outline-variant text-primary focus:ring-primary w-5 h-5" type="checkbox"/>
+<span class="font-body-md text-on-surface-variant group-hover:text-primary transition-colors">4.5+ Stars</span>
+</label>
+<label class="flex items-center gap-base cursor-pointer group">
+<input class="rounded border-outline-variant text-primary focus:ring-primary w-5 h-5" type="checkbox"/>
+<span class="font-body-md text-on-surface-variant group-hover:text-primary transition-colors">4.0+ Stars</span>
+</label>
+<label class="flex items-center gap-base cursor-pointer group">
+<input class="rounded border-outline-variant text-primary focus:ring-primary w-5 h-5" type="checkbox"/>
+<span class="font-body-md text-on-surface-variant group-hover:text-primary transition-colors">3.5+ Stars</span>
+</label>
+</div>
+</section>
+<!-- Distance Filter -->
+<section>
+<label class="font-label-md text-label-md text-on-surface mb-base block">Distance</label>
+<input class="w-full h-2 bg-surface-container-high rounded-lg appearance-none cursor-pointer accent-primary" max="50" min="1" type="range" value="10"/>
+<div class="flex justify-between mt-xs font-label-sm text-label-sm text-on-surface-variant">
+<span>1 km</span>
+<span>50 km</span>
+</div>
+</section>
+<!-- Specialties -->
+<section>
+<label class="font-label-md text-label-md text-on-surface mb-base block">Specialties</label>
+<div class="flex flex-wrap gap-xs">
+<button class="bg-surface-container-high text-on-primary-fixed-variant px-3 py-1.5 rounded-full font-label-sm text-label-sm hover:bg-secondary-container transition-colors">Emergency</button>
+<button class="bg-secondary-container text-on-secondary-container px-3 py-1.5 rounded-full font-label-sm text-label-sm">Cardiology</button>
+<button class="bg-surface-container-high text-on-primary-fixed-variant px-3 py-1.5 rounded-full font-label-sm text-label-sm hover:bg-secondary-container transition-colors">Pediatrics</button>
+<button class="bg-surface-container-high text-on-primary-fixed-variant px-3 py-1.5 rounded-full font-label-sm text-label-sm hover:bg-secondary-container transition-colors">Orthopedic</button>
+</div>
+</section>
+<!-- Facilities -->
+<section>
+<label class="font-label-md text-label-md text-on-surface mb-base block">Facilities</label>
+<div class="space-y-base">
+<label class="flex items-center gap-base cursor-pointer group">
+<input checked="" class="rounded border-outline-variant text-primary focus:ring-primary w-5 h-5" type="checkbox"/>
+<span class="font-body-md text-on-surface-variant group-hover:text-primary transition-colors">24/7 Pharmacy</span>
+</label>
+<label class="flex items-center gap-base cursor-pointer group">
+<input class="rounded border-outline-variant text-primary focus:ring-primary w-5 h-5" type="checkbox"/>
+<span class="font-body-md text-on-surface-variant group-hover:text-primary transition-colors">Intensive Care</span>
+</label>
+<label class="flex items-center gap-base cursor-pointer group">
+<input class="rounded border-outline-variant text-primary focus:ring-primary w-5 h-5" type="checkbox"/>
+<span class="font-body-md text-on-surface-variant group-hover:text-primary transition-colors">Parking Available</span>
+</label>
+</div>
+</section>
+</div>
+</div>
+<a href="../contact_us_nabd/code.html" class="mt-auto mb-md bg-primary text-white w-full py-3 rounded-xl font-label-md text-label-md hover:bg-primary-container transition-colors flex items-center justify-center gap-base">
+<span class="material-symbols-outlined text-[20px]">phone_in_talk</span>
+                Emergency Call
+            </a>
+</aside>
+<!-- Main Content Area -->
+<main class="flex-1 min-w-0 px-margin-mobile md:px-gutter pt-xl pb-xl">
+<!-- Hero Search Section -->
+<div class="max-w-4xl mx-auto mb-xl">
+<header class="mb-lg">
+<h1 class="font-headline-xl text-headline-xl text-primary mb-xs">Find Your Care</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant">Locate high-quality hospital services near your location.</p>
+</header>
+<div class="relative hospital-card-shadow rounded-2xl bg-white p-2 flex items-center border border-outline-variant/10">
+<div class="pl-4 flex items-center text-on-surface-variant">
+<span class="material-symbols-outlined">search</span>
+</div>
+<input class="w-full border-none focus:ring-0 font-body-md text-on-surface px-4 py-4 rounded-xl" placeholder="Search hospitals, symptoms, or specialties..." type="text"/>
+<button class="bg-primary text-white px-8 py-4 rounded-xl font-label-md text-label-md hover:bg-primary-container transition-all">Search</button>
+</div>
+</div>
+<!-- Hospitals Grid -->
+<div class="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-3 gap-gutter">
+<!-- Hospital Card 1 -->
+<div class="bg-white rounded-xl overflow-hidden hospital-card-shadow border border-outline-variant/5 group flex flex-col">
+<div class="relative h-48 w-full overflow-hidden">
+<div class="absolute top-4 right-4 z-10 bg-white/90 backdrop-blur-sm text-primary px-3 py-1 rounded-full flex items-center gap-1">
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="font-label-sm text-label-sm">4.8</span>
+</div>
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="A modern, high-end hospital building exterior with large glass panels and clean architectural lines. The scene is set during a bright, sunny day with soft shadows, highlighting the clinical excellence and welcoming nature of the facility. The color palette consists of deep blues and white tones consistent with a professional healthcare environment. In the background, lush greenery surrounds the entrance for a calm atmosphere." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAMEfX8-LIJe4L3JuiMLqDbkLeGjhiSp3WrDNZmORKHDpl1fgZhZCgpQHM6DeDPuWya0jkMF9Agc_AJHwy5f3ctH2H8EmblHMNw9BrI_6Boduen81NdATMUq72WAl-_DXjJFNAmTKSxciJbwFWc5uHzmJYzr-UnVpNnzwCQa3MnTavg7qyj6OAeu9aPeLdExJB443pZ8LOLkEA4UyHNCQOqkNc6VVuJqoWotRE80_ClqPAWO6xr3tvi8B05pQhJBWmf9L6yVZX0wmCS"/>
+</div>
+<div class="p-md flex-1 flex flex-col">
+<div class="flex justify-between items-start mb-base">
+<div>
+<h4 class="font-headline-md text-headline-md text-primary">St. Jude Medical Center</h4>
+<p class="font-label-sm text-label-sm text-on-secondary-fixed-variant uppercase tracking-wider mt-xs">Specialized Trauma Center</p>
+</div>
+</div>
+<div class="space-y-xs mb-lg">
+<div class="flex items-center gap-xs text-on-surface-variant">
+<span class="material-symbols-outlined text-[18px]">location_on</span>
+<span class="font-body-md text-body-md">124 Healthcare Ave, City Central</span>
+</div>
+<div class="flex items-center gap-xs text-on-surface-variant">
+<span class="material-symbols-outlined text-[18px]">near_me</span>
+<span class="font-body-md text-body-md">2.4 km away</span>
+</div>
+</div>
+<a href="../hospital_details_nabd/code.html" class="w-full bg-primary text-white py-3 rounded-lg font-label-md text-label-md hover:bg-primary-container transition-colors mt-auto block text-center">View Details</a>
+</div>
+</div>
+<!-- Hospital Card 2 -->
+<div class="bg-white rounded-xl overflow-hidden hospital-card-shadow border border-outline-variant/5 group flex flex-col">
+<div class="relative h-48 w-full overflow-hidden">
+<div class="absolute top-4 right-4 z-10 bg-white/90 backdrop-blur-sm text-primary px-3 py-1 rounded-full flex items-center gap-1">
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="font-label-sm text-label-sm">4.6</span>
+</div>
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="The bright and airy interior reception area of a premium private hospital. The space features minimalist furniture, large windows allowing natural light to flood the pristine white floors, and a professional reception desk. The aesthetic is clean, corporate, and calming, using a subtle palette of secondary blue-grays and warm white lighting to evoke a sense of trust and hospitality." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD3Kvatm4JQjAvDWbl7tbIuX7-6IFtA1bumNc7774yDyucwrdJn9-vaM3mYM_ZEhln79RtrnTachMmObK5iIWLEDYrXO9bYay6wu80DYSn9D03Aoda01nU6kcOPh4YlkQirVApb9a1mHyRd2ytdx_99GlxYHOomaib9O1dpHhj4wVRSa8VEcE0mNO9S3KP5o4M3HTBSAk6aIC_ZVgbXyf14yHPjJPDm_i1JnBf0IssNNjuMH9GlnKdpICpRPO6dYthSfhpR3Ux13tGC"/>
+</div>
+<div class="p-md flex-1 flex flex-col">
+<div class="flex justify-between items-start mb-base">
+<div>
+<h4 class="font-headline-md text-headline-md text-primary">City General Hospital</h4>
+<p class="font-label-sm text-label-sm text-on-secondary-fixed-variant uppercase tracking-wider mt-xs">General Medicine &amp; Surgery</p>
+</div>
+</div>
+<div class="space-y-xs mb-lg">
+<div class="flex items-center gap-xs text-on-surface-variant">
+<span class="material-symbols-outlined text-[18px]">location_on</span>
+<span class="font-body-md text-body-md">88 Metro Way, North District</span>
+</div>
+<div class="flex items-center gap-xs text-on-surface-variant">
+<span class="material-symbols-outlined text-[18px]">near_me</span>
+<span class="font-body-md text-body-md">4.1 km away</span>
+</div>
+</div>
+<a href="../hospital_details_nabd/code.html" class="w-full bg-primary text-white py-3 rounded-lg font-label-md text-label-md hover:bg-primary-container transition-colors mt-auto block text-center">View Details</a>
+</div>
+</div>
+<!-- Hospital Card 3 -->
+<div class="bg-white rounded-xl overflow-hidden hospital-card-shadow border border-outline-variant/5 group flex flex-col">
+<div class="relative h-48 w-full overflow-hidden">
+<div class="absolute top-4 right-4 z-10 bg-white/90 backdrop-blur-sm text-primary px-3 py-1 rounded-full flex items-center gap-1">
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="font-label-sm text-label-sm">4.9</span>
+</div>
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="A wide-angle shot of a futuristic pediatric hospital wing, designed with soft curves and light blue accents. The environment is impeccably clean and organized, with state-of-the-art medical equipment visible through glass partitions. The lighting is diffused and warm, creating a comforting atmosphere for families and children. The visual style is premium minimalist, emphasizing medical excellence." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBd8F5AT6mLxOM0CExPhTFA03bUjpyZ4wTxZm9FVlLac7pVcLAcnHnLoRPG66Ez2FWr9tI4ldTD7EKl_o1YoLJLm0y2mFr1dknCXWkh_M3mcvjaP9csk7tTEl6wuxnfxO5RJvTh4syerRoeOqKOs5azRPfZluzvGokCFhB4NG_gi88cPdScMBbbHDz69vmWIYrHTf4cjmUaU0UyNMKI24q1-A2VKDrwrDMMyM-JRtD0wTlYk3e57dh0fckvx7isJAQgcnfqgAERaZp6"/>
+</div>
+<div class="p-md flex-1 flex flex-col">
+<div class="flex justify-between items-start mb-base">
+<div>
+<h4 class="font-headline-md text-headline-md text-primary">Wellness Pediatric</h4>
+<p class="font-label-sm text-label-sm text-on-secondary-fixed-variant uppercase tracking-wider mt-xs">Children's Specialized Hospital</p>
+</div>
+</div>
+<div class="space-y-xs mb-lg">
+<div class="flex items-center gap-xs text-on-surface-variant">
+<span class="material-symbols-outlined text-[18px]">location_on</span>
+<span class="font-body-md text-body-md">25 Park Lane, East Valley</span>
+</div>
+<div class="flex items-center gap-xs text-on-surface-variant">
+<span class="material-symbols-outlined text-[18px]">near_me</span>
+<span class="font-body-md text-body-md">5.7 km away</span>
+</div>
+</div>
+<a href="../hospital_details_nabd/code.html" class="w-full bg-primary text-white py-3 rounded-lg font-label-md text-label-md hover:bg-primary-container transition-colors mt-auto block text-center">View Details</a>
+</div>
+</div>
+<!-- Hospital Card 4 -->
+<div class="bg-white rounded-xl overflow-hidden hospital-card-shadow border border-outline-variant/5 group flex flex-col">
+<div class="relative h-48 w-full overflow-hidden">
+<div class="absolute top-4 right-4 z-10 bg-white/90 backdrop-blur-sm text-primary px-3 py-1 rounded-full flex items-center gap-1">
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="font-label-sm text-label-sm">4.5</span>
+</div>
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="An aerial view of a large hospital campus with multiple interconnected buildings, a dedicated emergency helicopter pad, and organized parking facilities. The architecture is modern and functional, showcasing a grand scale of healthcare service. The lighting is early morning, casting soft, long shadows and giving the entire campus a fresh, reliable appearance in tones of slate blue and white." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBJkuXXp-HCknlhqr--AA1tpkdv7bI9iYRen211QphXw-Ok5yIHzDm6zT6ug46yrRWnGhR6ap5TA0xdx1saPXSLeRVA1wBvSxpsDf7-KDwIVax965FsY-RtUIDgLYo1cTGclNY8vVCDEUOOBsv9h95_9z8cVwlGkS4eMDDjKqFNlqTzZGu1j5gTLIvAd6V1VxmzNcVGZ8cWLd1caAvJqDJA4EVFsfy2aE0l5n44xG-cfMNZpWB9eVsEqHIEi_rep_S_PgAli5hcSRGx"/>
+</div>
+<div class="p-md flex-1 flex flex-col">
+<div class="flex justify-between items-start mb-base">
+<div>
+<h4 class="font-headline-md text-headline-md text-primary">Summit Cardiac Institute</h4>
+<p class="font-label-sm text-label-sm text-on-secondary-fixed-variant uppercase tracking-wider mt-xs">Cardiac &amp; Vascular Excellence</p>
+</div>
+</div>
+<div class="space-y-xs mb-lg">
+<div class="flex items-center gap-xs text-on-surface-variant">
+<span class="material-symbols-outlined text-[18px]">location_on</span>
+<span class="font-body-md text-body-md">500 Hillview Dr, South Ridge</span>
+</div>
+<div class="flex items-center gap-xs text-on-surface-variant">
+<span class="material-symbols-outlined text-[18px]">near_me</span>
+<span class="font-body-md text-body-md">8.2 km away</span>
+</div>
+</div>
+<a href="../hospital_details_nabd/code.html" class="w-full bg-primary text-white py-3 rounded-lg font-label-md text-label-md hover:bg-primary-container transition-colors mt-auto block text-center">View Details</a>
+</div>
+</div>
+<!-- Hospital Card 5 -->
+<div class="bg-white rounded-xl overflow-hidden hospital-card-shadow border border-outline-variant/5 group flex flex-col">
+<div class="relative h-48 w-full overflow-hidden">
+<div class="absolute top-4 right-4 z-10 bg-white/90 backdrop-blur-sm text-primary px-3 py-1 rounded-full flex items-center gap-1">
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="font-label-sm text-label-sm">4.7</span>
+</div>
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="The exterior of a specialized ophthalmology clinic with a sleek, minimalist design. The building features large, semi-transparent frosted glass elements that represent clarity and precision. The surrounding landscape is manicured and serene. The overall mood is high-end corporate healthcare, presented in a crisp light-mode aesthetic with primary blue accents." src="https://lh3.googleusercontent.com/aida-public/AB6AXuALq5f0KLjom6ED7I1qxOadm1tFgbII07XXt0Ij4dMZQ_gxREHh093CIO4VoFjJw_eQ9gwAuVMg6hB5MSroN5rXaNGcKEMjSWleP9lTFz2pZVuKg1bRcfE9R_2BFRC7gQlJ_VG-WH2JPkDMsIOcfh5n1pBjsiMLJVUoIth6I4Gz29MnRn8M5fKOffq859JFwwfGxbWjqnWUWJg4IKSPSLcOebQv7RaTc-TJ-juM11kMC9zObAlk-s8R4lezyseNlMz8U5LCttFsOFrX"/>
+</div>
+<div class="p-md flex-1 flex flex-col">
+<div class="flex justify-between items-start mb-base">
+<div>
+<h4 class="font-headline-md text-headline-md text-primary">Vision Specialty Center</h4>
+<p class="font-label-sm text-label-sm text-on-secondary-fixed-variant uppercase tracking-wider mt-xs">Advanced Ophthalmology</p>
+</div>
+</div>
+<div class="space-y-xs mb-lg">
+<div class="flex items-center gap-xs text-on-surface-variant">
+<span class="material-symbols-outlined text-[18px]">location_on</span>
+<span class="font-body-md text-body-md">12 Vision Blvd, Westside</span>
+</div>
+<div class="flex items-center gap-xs text-on-surface-variant">
+<span class="material-symbols-outlined text-[18px]">near_me</span>
+<span class="font-body-md text-body-md">10.5 km away</span>
+</div>
+</div>
+<a href="../hospital_details_nabd/code.html" class="w-full bg-primary text-white py-3 rounded-lg font-label-md text-label-md hover:bg-primary-container transition-colors mt-auto block text-center">View Details</a>
+</div>
+</div>
+<!-- Empty State / Add More Card -->
+<div class="bg-surface-container-low border-2 border-dashed border-outline-variant/20 rounded-xl flex flex-col items-center justify-center p-xl text-center">
+<span class="material-symbols-outlined text-outline-variant text-[48px] mb-md">local_hospital</span>
+<h4 class="font-headline-md text-headline-md text-outline-variant mb-xs">Can't find what you're looking for?</h4>
+<p class="font-body-md text-body-md text-on-surface-variant mb-lg max-w-xs mx-auto">Try broadening your search or adjusting the distance filters.</p>
+<button class="text-primary font-label-md text-label-md flex items-center gap-xs hover:gap-md transition-all">
+                        Reset Filters <span class="material-symbols-outlined text-[18px]">refresh</span>
+</button>
+</div>
+</div>
+<!-- Pagination -->
+<div class="mt-xl flex justify-center items-center gap-base">
+<button class="w-10 h-10 rounded-lg border border-outline-variant/20 flex items-center justify-center text-on-surface-variant hover:bg-surface-container transition-colors">
+<span class="material-symbols-outlined">chevron_left</span>
+</button>
+<button class="w-10 h-10 rounded-lg bg-primary text-white flex items-center justify-center font-label-md text-label-md">1</button>
+<button class="w-10 h-10 rounded-lg border border-outline-variant/20 flex items-center justify-center text-on-surface-variant hover:bg-surface-container transition-colors font-label-md text-label-md">2</button>
+<button class="w-10 h-10 rounded-lg border border-outline-variant/20 flex items-center justify-center text-on-surface-variant hover:bg-surface-container transition-colors font-label-md text-label-md">3</button>
+<span class="text-outline-variant">...</span>
+<button class="w-10 h-10 rounded-lg border border-outline-variant/20 flex items-center justify-center text-on-surface-variant hover:bg-surface-container transition-colors font-label-md text-label-md">8</button>
+<button class="w-10 h-10 rounded-lg border border-outline-variant/20 flex items-center justify-center text-on-surface-variant hover:bg-surface-container transition-colors">
+<span class="material-symbols-outlined">chevron_right</span>
+</button>
+</div>
+</main>
+</div>
+<!-- Footer -->
+<footer class="w-full py-xl px-margin-desktop grid grid-cols-1 md:grid-cols-4 gap-gutter bg-tertiary text-on-tertiary mt-xl">
+<div class="md:col-span-1">
+<span class="font-headline-md text-headline-md text-on-tertiary font-bold block mb-md">NABD</span>
+<p class="font-body-md text-body-md text-on-tertiary/80 mb-lg">Institutional authority, medical excellence, and family-centered care for every generation.</p>
+<div class="flex gap-md">
+<a class="text-on-tertiary/60 hover:text-white transition-colors" href="#"><span class="material-symbols-outlined">public</span></a>
+<a class="text-on-tertiary/60 hover:text-white transition-colors" href="#"><span class="material-symbols-outlined">alternate_email</span></a>
+<a class="text-on-tertiary/60 hover:text-white transition-colors" href="#"><span class="material-symbols-outlined">share</span></a>
+</div>
+</div>
+<div class="flex flex-col gap-base">
+<h5 class="font-label-md text-label-md text-white mb-xs">Quick Links</h5>
+<a class="font-label-sm text-label-sm text-on-tertiary/80 hover:text-white transition-colors" href="#">Hospitals Near Me</a>
+<a class="font-label-sm text-label-sm text-on-tertiary/80 hover:text-white transition-colors" href="#">Emergency Services</a>
+<a class="font-label-sm text-label-sm text-on-tertiary/80 hover:text-white transition-colors" href="#">Specialist Clinics</a>
+<a class="font-label-sm text-label-sm text-on-tertiary/80 hover:text-white transition-colors" href="#">Community Support</a>
+</div>
+<div class="flex flex-col gap-base">
+<h5 class="font-label-md text-label-md text-white mb-xs">Legal</h5>
+<a class="font-label-sm text-label-sm text-on-tertiary/80 hover:text-white transition-colors" href="#">Privacy Policy</a>
+<a class="font-label-sm text-label-sm text-on-tertiary/80 hover:text-white transition-colors" href="#">Terms of Service</a>
+<a class="font-label-sm text-label-sm text-on-tertiary/80 hover:text-white transition-colors" href="#">Patient Rights</a>
+<a class="font-label-sm text-label-sm text-on-tertiary/80 hover:text-white transition-colors" href="#">Cookie Policy</a>
+</div>
+<div class="flex flex-col gap-base">
+<h5 class="font-label-md text-label-md text-white mb-xs">Contact</h5>
+<p class="font-body-md text-body-md text-on-tertiary/80">Headquarters:<br/>Medical Plaza, Suite 400<br/>Central City, CC 10452</p>
+<p class="font-body-md text-body-md text-on-tertiary/80 mt-base">Support: info@nabd.care</p>
+</div>
+<div class="md:col-span-4 mt-lg pt-lg border-t border-on-tertiary/10 flex flex-col md:flex-row justify-between items-center gap-md">
+<p class="font-label-sm text-label-sm text-on-tertiary/60">© 2024 NABD Hospital Network. All rights reserved.</p>
+<div class="flex gap-lg">
+<span class="font-label-sm text-label-sm text-on-tertiary/60 hover:text-white cursor-pointer transition-colors underline decoration-on-tertiary/20">Partnerships</span>
+<span class="font-label-sm text-label-sm text-on-tertiary/60 hover:text-white cursor-pointer transition-colors underline decoration-on-tertiary/20">Careers</span>
+</div>
+</div>
+</footer>
+<!-- Interactive Search Focus Script -->
+<script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const searchContainer = document.querySelector('.hospital-card-shadow.bg-white');
+            const searchInput = searchContainer.querySelector('input');
+
+            searchInput.addEventListener('focus', () => {
+                searchContainer.classList.add('ring-2', 'ring-primary', 'shadow-xl');
+                searchContainer.classList.remove('hospital-card-shadow');
+            });
+
+            searchInput.addEventListener('blur', () => {
+                searchContainer.classList.remove('ring-2', 'ring-primary', 'shadow-xl');
+                searchContainer.classList.add('hospital-card-shadow');
+            });
+
+            // Smooth appear for hospital cards on load
+            const cards = document.querySelectorAll('.bg-white.rounded-xl');
+            cards.forEach((card, index) => {
+                card.style.opacity = '0';
+                card.style.transform = 'translateY(20px)';
+                card.style.transition = `all 0.5s ease-out ${index * 0.1}s`;
+                setTimeout(() => {
+                    card.style.opacity = '1';
+                    card.style.transform = 'translateY(0)';
+                }, 100);
+            });
+        });
+    </script>
+</body></html>

@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+
+<html class="scroll-smooth" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Contact Us | NABD Family Health Care</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind Config Verbatim -->
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "background": "#f8f9ff",
+                    "tertiary": "#00222d",
+                    "on-background": "#001c37",
+                    "surface-variant": "#d2e4ff",
+                    "tertiary-fixed-dim": "#85d1ef",
+                    "on-secondary-container": "#004a6c",
+                    "on-tertiary-fixed": "#001f29",
+                    "outline": "#737780",
+                    "on-surface-variant": "#43474f",
+                    "inverse-primary": "#a6c8fd",
+                    "on-secondary-fixed-variant": "#004b6f",
+                    "on-error": "#ffffff",
+                    "tertiary-fixed": "#b9eaff",
+                    "primary-fixed": "#d4e3ff",
+                    "on-secondary-fixed": "#001e2f",
+                    "surface-container-low": "#eff4ff",
+                    "surface-container-highest": "#d2e4ff",
+                    "primary": "#002040",
+                    "surface-container-lowest": "#ffffff",
+                    "secondary-fixed": "#c9e6ff",
+                    "surface-dim": "#c4dcff",
+                    "on-primary-container": "#7c9fd1",
+                    "on-surface": "#001c37",
+                    "surface-container-high": "#dce9ff",
+                    "surface-bright": "#f8f9ff",
+                    "on-tertiary": "#ffffff",
+                    "tertiary-container": "#003949",
+                    "primary-container": "#083561",
+                    "on-primary-fixed-variant": "#224875",
+                    "surface-tint": "#3d608e",
+                    "inverse-surface": "#18324e",
+                    "primary-fixed-dim": "#a6c8fd",
+                    "outline-variant": "#c3c6d0",
+                    "on-tertiary-container": "#59a6c3",
+                    "secondary-fixed-dim": "#8aceff",
+                    "on-primary": "#ffffff",
+                    "surface": "#f8f9ff",
+                    "on-secondary": "#ffffff",
+                    "on-error-container": "#93000a",
+                    "on-primary-fixed": "#001c39",
+                    "inverse-on-surface": "#eaf1ff",
+                    "on-tertiary-fixed-variant": "#004d62",
+                    "surface-container": "#e5eeff",
+                    "error-container": "#ffdad6",
+                    "secondary": "#006491",
+                    "error": "#ba1a1a",
+                    "secondary-container": "#52bdfe"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "margin-desktop": "64px",
+                    "xs": "4px",
+                    "md": "24px",
+                    "gutter": "24px",
+                    "margin-mobile": "16px",
+                    "xl": "80px",
+                    "lg": "48px",
+                    "sm": "12px",
+                    "base": "8px"
+            },
+            "fontFamily": {
+                    "headline-xl": ["Lora"],
+                    "label-md": ["Plus Jakarta Sans"],
+                    "headline-md": ["Lora"],
+                    "headline-lg": ["Lora"],
+                    "label-sm": ["Plus Jakarta Sans"],
+                    "body-lg": ["Lora"],
+                    "body-md": ["Lora"]
+            },
+            "fontSize": {
+                    "headline-xl": ["48px", {"lineHeight": "1.2", "fontWeight": "600"}],
+                    "label-md": ["14px", {"lineHeight": "1.2", "letterSpacing": "0.02em", "fontWeight": "600"}],
+                    "headline-md": ["24px", {"lineHeight": "1.4", "fontWeight": "500"}],
+                    "headline-lg": ["32px", {"lineHeight": "1.3", "fontWeight": "600"}],
+                    "label-sm": ["12px", {"lineHeight": "1.1", "letterSpacing": "0.05em", "fontWeight": "700"}],
+                    "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                    "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .contact-card-shadow {
+            box-shadow: 0px 4px 20px rgba(8, 53, 97, 0.08);
+        }
+        input:focus, textarea:focus {
+            box-shadow: 0 0 0 4px rgba(0, 32, 64, 0.1);
+            outline: none;
+        }
+        .glass-header {
+            backdrop-filter: blur(8px);
+            background: rgba(248, 249, 255, 0.85);
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body-md">
+<!-- TopNavBar -->
+<header class="fixed top-0 left-0 right-0 z-50 glass-header border-b border-outline-variant/10">
+<div class="flex justify-between items-center px-margin-desktop h-20 w-full max-w-[1280px] mx-auto">
+<a href="../home_nabd/code.html" class="flex items-center gap-base">
+<span class="font-headline-lg text-headline-lg font-bold text-primary">NABD</span>
+</a>
+<nav class="hidden md:flex gap-lg items-center">
+<a class="font-label-md text-label-md text-on-surface-variant hover:text-primary transition-colors" href="../home_nabd/code.html">Home</a>
+<a class="font-label-md text-label-md text-on-surface-variant hover:text-primary transition-colors" href="../find_hospitals_nabd/code.html">Hospitals</a>
+<a class="font-label-md text-label-md text-on-surface-variant hover:text-primary transition-colors" href="../community_nabd/code.html">Community</a>
+<a class="font-label-md text-label-md text-on-surface-variant hover:text-primary transition-colors" href="../about_us_nabd/code.html">About Us</a>
+<a class="font-label-md text-label-md text-primary border-b-2 border-primary pb-1" href="../contact_us_nabd/code.html">Contact</a>
+</nav>
+<div class="flex items-center gap-md">
+<a href="../sign_in_nabd/code.html" class="hidden md:block font-label-md text-label-md text-primary px-md py-base hover:bg-surface-container transition-colors rounded-lg flex items-center">Sign In</a>
+<a href="tel:911" class="bg-primary text-on-primary px-lg py-base font-label-md text-label-md rounded-lg shadow-sm hover:scale-95 active:scale-90 transition-transform flex items-center">Emergency</a>
+</div>
+</div>
+</header>
+<main class="pt-32 pb-xl max-w-[1280px] mx-auto px-margin-mobile md:px-margin-desktop">
+<!-- Hero Section -->
+<section class="mb-xl text-center md:text-left">
+<span class="inline-block px-md py-xs bg-surface-container-highest text-primary font-label-sm text-label-sm rounded-full mb-md uppercase tracking-widest">Connect with Us</span>
+<h1 class="font-headline-xl text-headline-xl text-primary mb-md">We're here to support your health journey.</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl leading-relaxed">Whether you have questions about our services, need to book a specialist, or want to share feedback, our dedicated team is ready to assist you.</p>
+</section>
+<!-- Main Content Grid -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-xl">
+<!-- Contact Info & Map (Col 5) -->
+<div class="lg:col-span-5 flex flex-col gap-lg">
+<div class="bg-white rounded-xl p-lg contact-card-shadow border border-outline-variant/10">
+<h3 class="font-headline-md text-headline-md text-primary mb-lg">Contact Information</h3>
+<div class="space-y-md">
+<div class="flex items-start gap-md">
+<div class="w-10 h-10 rounded-lg bg-surface-container-low flex items-center justify-center text-primary">
+<span class="material-symbols-outlined">location_on</span>
+</div>
+<div>
+<p class="font-label-md text-label-md text-primary">Headquarters</p>
+<p class="font-body-md text-body-md text-on-surface-variant">1221 Medical Center Dr, Suite 400<br/>Central District, NY 10001</p>
+</div>
+</div>
+<div class="flex items-start gap-md">
+<div class="w-10 h-10 rounded-lg bg-surface-container-low flex items-center justify-center text-primary">
+<span class="material-symbols-outlined">mail</span>
+</div>
+<div>
+<p class="font-label-md text-label-md text-primary">Email Enquiries</p>
+<p class="font-body-md text-body-md text-on-surface-variant">care@nabd-health.org</p>
+</div>
+</div>
+<div class="flex items-start gap-md">
+<div class="w-10 h-10 rounded-lg bg-surface-container-low flex items-center justify-center text-primary">
+<span class="material-symbols-outlined">call</span>
+</div>
+<div>
+<p class="font-label-md text-label-md text-primary">Phone Support</p>
+<p class="font-body-md text-body-md text-on-surface-variant">+1 (800) 555-0123</p>
+</div>
+</div>
+</div>
+<div class="mt-lg pt-lg border-t border-outline-variant/10">
+<p class="font-label-md text-label-md text-primary mb-base">Operating Hours</p>
+<div class="flex justify-between font-body-md text-body-md text-on-surface-variant">
+<span>Mon - Fri</span>
+<span>08:00 AM - 08:00 PM</span>
+</div>
+<div class="flex justify-between font-body-md text-body-md text-on-surface-variant">
+<span>Sat - Sun</span>
+<span>09:00 AM - 05:00 PM</span>
+</div>
+</div>
+</div>
+<!-- Map Section -->
+<div class="relative overflow-hidden rounded-xl h-80 contact-card-shadow border border-outline-variant/10">
+<img class="w-full h-full object-cover grayscale opacity-80 hover:grayscale-0 transition-all duration-700" data-alt="A clean, professional minimalist digital map rendering showing a medical district in a modern city like New York. The map uses a soft color palette of whites, light blues, and grays with a prominent 'Primary Blue' pin indicating the hospital headquarters location. The style is modern, architectural, and high-fidelity, matching a premium healthcare corporate identity." data-location="New York City" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAxV_vfq6odiOaWV_QkjhuApiTAU8AX_nYRaJmniKNeQr96SyM4QmR452dAUHgIJdIx12x3-i58LiqNYKXDAy5Sve_ye4Y_QRRshmc7GxOTbRl1MEYzAIp8AJZIWs1lvx9iO6fu4MSpYFQTSA_DTv5xxz_gQ353FfuBDd97VOKtvIYhC0M1LFP5BaC2YQTGirfZ6Tq5YM7ejy-dmPVfucQQGJTicmrwu0QlZv2UnX5w5HHAr6j0m3Z96rYbBV43iQjfRhMOPz0cIrIW"/>
+<div class="absolute bottom-4 left-4 bg-white/90 backdrop-blur-sm px-md py-base rounded-lg border border-primary/10">
+<p class="font-label-sm text-label-sm text-primary flex items-center gap-xs">
+<span class="material-symbols-outlined text-[16px]">navigation</span>
+                            Get Directions
+                        </p>
+</div>
+</div>
+</div>
+<!-- Modern Contact Form (Col 7) -->
+<div class="lg:col-span-7">
+<form class="bg-white rounded-xl p-lg md:p-xl contact-card-shadow border border-outline-variant/10 space-y-lg">
+<div>
+<h2 class="font-headline-md text-headline-md text-primary mb-base">Send us a Message</h2>
+<p class="font-body-md text-body-md text-on-surface-variant">Fields marked with an asterisk (*) are required.</p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-md">
+<div class="space-y-xs">
+<label class="font-label-md text-label-md text-primary" for="first_name">First Name *</label>
+<input class="w-full bg-surface-bright border border-outline-variant/30 rounded-lg p-md font-body-md text-on-surface focus:border-primary transition-all" id="first_name" required="" type="text"/>
+</div>
+<div class="space-y-xs">
+<label class="font-label-md text-label-md text-primary" for="last_name">Last Name *</label>
+<input class="w-full bg-surface-bright border border-outline-variant/30 rounded-lg p-md font-body-md text-on-surface focus:border-primary transition-all" id="last_name" required="" type="text"/>
+</div>
+</div>
+<div class="space-y-xs">
+<label class="font-label-md text-label-md text-primary" for="email">Email Address *</label>
+<input class="w-full bg-surface-bright border border-outline-variant/30 rounded-lg p-md font-body-md text-on-surface focus:border-primary transition-all" id="email" placeholder="name@example.com" required="" type="email"/>
+</div>
+<div class="space-y-xs">
+<label class="font-label-md text-label-md text-primary" for="subject">Inquiry Subject</label>
+<select class="w-full bg-surface-bright border border-outline-variant/30 rounded-lg p-md font-body-md text-on-surface focus:border-primary transition-all" id="subject">
+<option>General Information</option>
+<option>Appointment Request</option>
+<option>Billing &amp; Insurance</option>
+<option>Feedback &amp; Suggestions</option>
+</select>
+</div>
+<div class="space-y-xs">
+<label class="font-label-md text-label-md text-primary" for="message">Your Message *</label>
+<textarea class="w-full bg-surface-bright border border-outline-variant/30 rounded-lg p-md font-body-md text-on-surface focus:border-primary transition-all" id="message" placeholder="How can we help you?" required="" rows="5"></textarea>
+</div>
+<button class="w-full md:w-auto bg-primary text-on-primary px-xl py-md font-label-md text-label-md rounded-lg shadow-md hover:bg-primary-container transition-all active:scale-95" type="submit">
+                        Submit Inquiry
+                    </button>
+</form>
+</div>
+</div>
+<!-- FAQ Section -->
+<section class="mt-xl py-xl">
+<div class="text-center mb-xl">
+<h2 class="font-headline-lg text-headline-lg text-primary mb-base">Frequently Asked Questions</h2>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-xl mx-auto">Find quick answers to common questions about our facilities and patient care.</p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-md max-w-5xl mx-auto">
+<!-- FAQ Item 1 -->
+<div class="bg-surface-container-low p-lg rounded-xl border border-outline-variant/5">
+<h4 class="font-label-md text-label-md text-primary mb-base">How do I schedule an emergency appointment?</h4>
+<p class="font-body-md text-body-md text-on-surface-variant">For immediate medical emergencies, please call 911 or visit our 24/7 Emergency Department immediately. For urgent but non-life-threatening needs, you can call our hotline.</p>
+</div>
+<!-- FAQ Item 2 -->
+<div class="bg-surface-container-low p-lg rounded-xl border border-outline-variant/5">
+<h4 class="font-label-md text-label-md text-primary mb-base">What insurance providers do you accept?</h4>
+<p class="font-body-md text-body-md text-on-surface-variant">We partner with most major insurance providers including BlueCross, Aetna, and Medicare. Please contact our billing office to verify your specific plan.</p>
+</div>
+<!-- FAQ Item 3 -->
+<div class="bg-surface-container-low p-lg rounded-xl border border-outline-variant/5">
+<h4 class="font-label-md text-label-md text-primary mb-base">Can I access my medical records online?</h4>
+<p class="font-body-md text-body-md text-on-surface-variant">Yes, patients can access their records, test results, and schedule follow-ups through our secure Patient Portal found on the login page.</p>
+</div>
+<!-- FAQ Item 4 -->
+<div class="bg-surface-container-low p-lg rounded-xl border border-outline-variant/5">
+<h4 class="font-label-md text-label-md text-primary mb-base">Do you offer pediatric specialized care?</h4>
+<p class="font-body-md text-body-md text-on-surface-variant">Our NABD Pediatrics wing is fully equipped with specialists ranging from neonatal care to adolescent mental health services.</p>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="bg-tertiary text-on-tertiary w-full py-xl px-margin-desktop">
+<div class="max-w-[1280px] mx-auto grid grid-cols-1 md:grid-cols-4 gap-gutter">
+<div class="space-y-md">
+<span class="font-headline-md text-headline-md text-on-tertiary">NABD</span>
+<p class="font-body-md text-body-md text-on-tertiary/70">Institutional excellence in healthcare, committed to your family's lifelong wellness.</p>
+</div>
+<div>
+<h5 class="font-label-md text-label-md text-on-tertiary mb-md">Quick Links</h5>
+<ul class="space-y-base">
+<li><a class="font-label-sm text-label-sm text-on-tertiary/80 hover:text-white transition-colors" href="#">Hospital Partners</a></li>
+<li><a class="font-label-sm text-label-sm text-on-tertiary/80 hover:text-white transition-colors" href="#">Community Outreach</a></li>
+<li><a class="font-label-sm text-label-sm text-on-tertiary/80 hover:text-white transition-colors" href="#">Careers</a></li>
+</ul>
+</div>
+<div>
+<h5 class="font-label-md text-label-md text-on-tertiary mb-md">Support</h5>
+<ul class="space-y-base">
+<li><a class="font-label-sm text-label-sm text-on-tertiary/80 hover:text-white transition-colors" href="#">Help Center</a></li>
+<li><a class="font-label-sm text-label-sm text-on-tertiary/80 hover:text-white transition-colors" href="#">Patient Rights</a></li>
+<li><a class="font-label-sm text-label-sm text-on-tertiary/80 hover:text-white transition-colors" href="#">Privacy Policy</a></li>
+</ul>
+</div>
+<div>
+<h5 class="font-label-md text-label-md text-on-tertiary mb-md">Legal</h5>
+<ul class="space-y-base">
+<li><a class="font-label-sm text-label-sm text-on-tertiary/80 hover:text-white transition-colors" href="#">Terms of Service</a></li>
+<li><a class="font-label-sm text-label-sm text-on-tertiary/80 hover:text-white transition-colors" href="#">Cookie Policy</a></li>
+</ul>
+</div>
+</div>
+<div class="max-w-[1280px] mx-auto mt-xl pt-lg border-t border-white/10 flex flex-col md:flex-row justify-between items-center gap-md">
+<p class="font-label-sm text-label-sm text-on-tertiary/60">© 2024 NABD Hospital Network. All rights reserved.</p>
+<div class="flex gap-md">
+<a class="w-8 h-8 rounded-full border border-white/20 flex items-center justify-center hover:bg-white/10 transition-colors" href="#">
+<span class="material-symbols-outlined text-sm">public</span>
+</a>
+<a class="w-8 h-8 rounded-full border border-white/20 flex items-center justify-center hover:bg-white/10 transition-colors" href="#">
+<span class="material-symbols-outlined text-sm">group</span>
+</a>
+</div>
+</div>
+</footer>
+<script>
+        // Simple form interaction
+        document.querySelector('form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const btn = e.target.querySelector('button');
+            const originalText = btn.innerText;
+            btn.innerText = 'Sending...';
+            btn.disabled = true;
+            
+            setTimeout(() => {
+                btn.innerText = 'Message Sent!';
+                btn.classList.replace('bg-primary', 'bg-green-600');
+                e.target.reset();
+                setTimeout(() => {
+                    btn.innerText = originalText;
+                    btn.classList.replace('bg-green-600', 'bg-primary');
+                    btn.disabled = false;
+                }, 3000);
+            }, 1500);
+        });
+
+        // Map hover micro-interaction logic could be added here
+    </script>
+</body></html>

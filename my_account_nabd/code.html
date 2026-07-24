@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+
+<html class="scroll-smooth" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>NABD | User Profile</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "background": "#f8f9ff",
+                        "tertiary": "#00222d",
+                        "on-background": "#001c37",
+                        "surface-variant": "#d2e4ff",
+                        "tertiary-fixed-dim": "#85d1ef",
+                        "on-secondary-container": "#004a6c",
+                        "on-tertiary-fixed": "#001f29",
+                        "outline": "#737780",
+                        "on-surface-variant": "#43474f",
+                        "inverse-primary": "#a6c8fd",
+                        "on-secondary-fixed-variant": "#004b6f",
+                        "on-error": "#ffffff",
+                        "tertiary-fixed": "#b9eaff",
+                        "primary-fixed": "#d4e3ff",
+                        "on-secondary-fixed": "#001e2f",
+                        "surface-container-low": "#eff4ff",
+                        "surface-container-highest": "#d2e4ff",
+                        "primary": "#002040",
+                        "surface-container-lowest": "#ffffff",
+                        "secondary-fixed": "#c9e6ff",
+                        "surface-dim": "#c4dcff",
+                        "on-primary-container": "#7c9fd1",
+                        "on-surface": "#001c37",
+                        "surface-container-high": "#dce9ff",
+                        "surface-bright": "#f8f9ff",
+                        "on-tertiary": "#ffffff",
+                        "tertiary-container": "#003949",
+                        "primary-container": "#083561",
+                        "on-primary-fixed-variant": "#224875",
+                        "surface-tint": "#3d608e",
+                        "inverse-surface": "#18324e",
+                        "primary-fixed-dim": "#a6c8fd",
+                        "outline-variant": "#c3c6d0",
+                        "on-tertiary-container": "#59a6c3",
+                        "secondary-fixed-dim": "#8aceff",
+                        "on-primary": "#ffffff",
+                        "surface": "#f8f9ff",
+                        "on-secondary": "#ffffff",
+                        "on-error-container": "#93000a",
+                        "on-primary-fixed": "#001c39",
+                        "inverse-on-surface": "#eaf1ff",
+                        "on-tertiary-fixed-variant": "#004d62",
+                        "surface-container": "#e5eeff",
+                        "error-container": "#ffdad6",
+                        "secondary": "#006491",
+                        "error": "#ba1a1a",
+                        "secondary-container": "#52bdfe"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "margin-desktop": "64px",
+                        "xs": "4px",
+                        "md": "24px",
+                        "gutter": "24px",
+                        "margin-mobile": "16px",
+                        "xl": "80px",
+                        "lg": "48px",
+                        "sm": "12px",
+                        "base": "8px"
+                    },
+                    "fontFamily": {
+                        "headline-xl": ["Lora"],
+                        "label-md": ["Plus Jakarta Sans"],
+                        "headline-md": ["Lora"],
+                        "headline-lg": ["Lora"],
+                        "label-sm": ["Plus Jakarta Sans"],
+                        "body-lg": ["Lora"],
+                        "body-md": ["Lora"]
+                    },
+                    "fontSize": {
+                        "headline-xl": ["48px", {"lineHeight": "1.2", "fontWeight": "600"}],
+                        "label-md": ["14px", {"lineHeight": "1.2", "letterSpacing": "0.02em", "fontWeight": "600"}],
+                        "headline-md": ["24px", {"lineHeight": "1.4", "fontWeight": "500"}],
+                        "headline-lg": ["32px", {"lineHeight": "1.3", "fontWeight": "600"}],
+                        "label-sm": ["12px", {"lineHeight": "1.1", "letterSpacing": "0.05em", "fontWeight": "700"}],
+                        "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                        "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .custom-shadow {
+            box-shadow: 0px 4px 20px rgba(8, 53, 97, 0.08);
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .sidebar-item-active {
+            background-color: #52bdfe; /* secondary-container */
+            color: #004a6c; /* on-secondary-container */
+            font-weight: 700;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body-md min-h-screen">
+<!-- Sidebar Navigation Shell -->
+<aside class="hidden md:flex flex-col h-screen fixed left-0 top-0 w-64 bg-surface dark:bg-on-background shadow-md transition-all duration-200 ease-in-out p-4 z-50" id="SideNavBar">
+<div class="mb-xl px-2">
+<a href="../home_nabd/code.html" class="block">
+<h1 class="font-headline-md text-headline-md font-bold text-primary">NABD</h1>
+<p class="font-label-sm text-label-sm text-on-surface-variant/70 uppercase tracking-widest mt-1">Family Health Care</p>
+</a>
+</div>
+<nav class="flex-1 space-y-base">
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-on-surface-variant hover:bg-surface-variant/30 transition-colors group" href="#bookings-section">
+<span class="material-symbols-outlined text-primary">person_outline</span>
+<span class="font-label-md text-label-md">Personal Info</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg sidebar-item-active transition-colors" href="#bookings-section">
+<span class="material-symbols-outlined">event_available</span>
+<span class="font-label-md text-label-md">My Bookings</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-on-surface-variant hover:bg-surface-variant/30 transition-colors group" href="../hospital_details_nabd/code.html#reviews">
+<span class="material-symbols-outlined">rate_review</span>
+<span class="font-label-md text-label-md">My Reviews</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-on-surface-variant hover:bg-surface-variant/30 transition-colors group" href="../find_hospitals_nabd/code.html">
+<span class="material-symbols-outlined">favorite</span>
+<span class="font-label-md text-label-md">Favorite Hospitals</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-on-surface-variant hover:bg-surface-variant/30 transition-colors group" href="../community_nabd/code.html">
+<span class="material-symbols-outlined">forum</span>
+<span class="font-label-md text-label-md">My Posts</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-on-surface-variant hover:bg-surface-variant/30 transition-colors group border-t border-outline-variant/10 pt-base" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="font-label-md text-label-md">Settings</span>
+</a>
+</nav>
+<div class="mt-auto">
+<a href="../sign_in_nabd/code.html" class="w-full bg-error/10 text-error font-label-md py-3 rounded-lg flex items-center justify-center gap-2 hover:bg-error hover:text-white transition-all">
+<span class="material-symbols-outlined text-[18px]">logout</span>
+                Logout
+            </a>
+</div>
+</aside>
+<!-- Main Content Wrapper -->
+<main class="md:ml-64 min-h-screen">
+<!-- Header -->
+<header class="sticky top-0 bg-background/80 backdrop-blur-md flex justify-between items-center px-margin-mobile md:px-margin-desktop h-20 w-full z-40 border-b border-outline-variant/10" id="TopNavBar">
+<div class="flex items-center gap-4">
+<h2 class="font-headline-md text-headline-md font-bold text-primary">Profile</h2>
+</div>
+<div class="flex items-center gap-6">
+<div class="hidden md:flex items-center bg-surface-container-low px-4 py-2 rounded-full border border-outline-variant/20">
+<span class="material-symbols-outlined text-primary/60 mr-2">search</span>
+<input class="bg-transparent border-none focus:ring-0 font-label-md text-on-surface w-48" placeholder="Search appointments..." type="text"/>
+</div>
+<div class="flex items-center gap-3">
+<div class="text-right hidden sm:block">
+<p class="font-label-md text-on-surface">Elena Rodriguez</p>
+<p class="text-[10px] text-on-surface-variant uppercase tracking-tighter">Premium Member</p>
+</div>
+<div class="w-10 h-10 rounded-full overflow-hidden border-2 border-primary-container">
+<img class="w-full h-full object-cover" data-alt="A professional and warm close-up portrait of a Hispanic woman in her late 30s with a kind expression. She has dark hair styled neatly and is wearing a minimalist, high-quality navy blue blouse. The background is a soft, out-of-focus modern medical facility with clean white walls and blue accents, matching the premium healthcare UI aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBDXy8HPtSMA3xdbBbk5jPsMWrEnSvDROJcut45dmvb3XC7tJOik3HJQFQ4XgTi2E8hXY5u7h9HeVL5Kn3XGwIRZ5ZgvWOy-IZWFkv3UgpT1SjNSG3HXecWpiXrk_riFhfxrFGZDXaW3gOHA-dlFEycEwXmRjiqxXn2rUAtvNtfBuoHvo3aTBplu_ouzJZMGd7zq_jLrvwVn3Kjnkl299sxOfYxwhHYTCQ0wgun2LEuuqLai657Ev1-JsEHd3OjVck4D-yxaQReqYJi"/>
+</div>
+</div>
+</div>
+</header>
+<!-- Profile Content Canvas -->
+<div class="p-margin-mobile md:p-margin-desktop max-w-[1280px] mx-auto">
+<!-- Summary Bento Grid Section -->
+<section class="grid grid-cols-1 md:grid-cols-3 gap-gutter mb-xl">
+<!-- Welcome Card -->
+<div class="md:col-span-2 bg-primary-container text-on-primary rounded-xl p-lg flex flex-col justify-between relative overflow-hidden custom-shadow">
+<div class="relative z-10">
+<h3 class="font-headline-lg text-headline-lg text-white mb-base">Welcome back, Elena.</h3>
+<p class="text-on-primary-container font-body-md max-w-md">You have 2 appointments scheduled for this week. Remember to bring your insurance card to the Metropolitan Heart Institute tomorrow.</p>
+</div>
+<div class="mt-lg flex gap-4 relative z-10">
+<a href="../find_hospitals_nabd/code.html" class="bg-secondary-container text-on-secondary-container px-6 py-2.5 rounded-lg font-label-md flex items-center gap-2 hover:scale-[1.02] transition-transform">
+<span class="material-symbols-outlined text-[20px]">add_circle</span>
+                            New Booking
+                        </a>
+</div>
+<!-- Abstract Shield Pattern Decor -->
+<div class="absolute -right-10 -bottom-10 opacity-10 pointer-events-none">
+<span class="material-symbols-outlined text-[240px]" style="font-variation-settings: 'FILL' 1;">shield</span>
+</div>
+</div>
+<!-- Profile Quick Stats -->
+<div class="bg-white rounded-xl p-md custom-shadow flex flex-col justify-between border border-outline-variant/10">
+<div class="flex items-center justify-between mb-md">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-widest">Care Stats</span>
+<span class="material-symbols-outlined text-secondary">analytics</span>
+</div>
+<div class="space-y-4">
+<div class="flex items-center justify-between">
+<p class="font-label-md text-on-surface-variant">Active Bookings</p>
+<p class="font-headline-md text-primary font-bold">02</p>
+</div>
+<div class="h-px bg-outline-variant/20 w-full"></div>
+<div class="flex items-center justify-between">
+<p class="font-label-md text-on-surface-variant">Completed Visits</p>
+<p class="font-headline-md text-primary font-bold">14</p>
+</div>
+<div class="h-px bg-outline-variant/20 w-full"></div>
+<div class="flex items-center justify-between">
+<p class="font-label-md text-on-surface-variant">Saved Hospitals</p>
+<p class="font-headline-md text-primary font-bold">05</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Bookings Main Section -->
+<section id="bookings-section">
+<div class="flex flex-col sm:flex-row sm:items-center justify-between mb-lg gap-4">
+<h3 class="font-headline-md text-headline-md text-primary">My Bookings</h3>
+<div class="flex bg-surface-container rounded-lg p-1">
+<button class="px-6 py-2 rounded-md bg-white shadow-sm font-label-md text-primary">Upcoming</button>
+<button class="px-6 py-2 rounded-md font-label-md text-on-surface-variant hover:text-primary transition-colors">Past History</button>
+</div>
+</div>
+<!-- Booking Cards List -->
+<div class="space-y-md">
+<!-- Booking Card 1: Active -->
+<div class="group bg-white rounded-xl border border-outline-variant/10 overflow-hidden custom-shadow hover:border-primary/20 transition-all">
+<div class="flex flex-col md:flex-row">
+<div class="md:w-48 h-32 md:h-auto">
+<img class="w-full h-full object-cover" data-alt="A clean, minimalist wide-angle architectural shot of a modern hospital exterior. The building features large glass panels reflecting a clear blue sky, sleek white concrete structures, and lush green landscaping. The atmosphere is peaceful, professional, and reflects a high-end medical excellence environment with a bright daylight setting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD9ZAa-b4F84oswA9p3P16K2M3oidVZjHiCEqgQNrUFcR4Hcz96w9xUMY12-AladQJSP7NXj6XXWM23N2bv3xp0scdmv7tPnIe0utrdtTp7uuJed0dpLDI5jiFz89TQsLU66Q2I-zYRmQbAhKa6rUj1mHiO2rKYOG9V25tTkFtSQ9uXj9Udt5sfje_zESP8791pSkfKc5CHfFUyfQ2xOeQpa_XKqb68oVwHXr1Y7N6owSjZe8zV-KMN261DjrvqYHPy_lfZPXD-4GjA"/>
+</div>
+<div class="flex-1 p-md md:p-lg flex flex-col md:flex-row md:items-center justify-between gap-6">
+<div class="space-y-2">
+<div class="flex items-center gap-2">
+<span class="bg-secondary-fixed text-on-secondary-fixed text-[10px] font-bold uppercase tracking-widest px-2 py-0.5 rounded">Emergency Service</span>
+<span class="bg-surface-variant text-on-secondary-container text-[10px] font-bold uppercase tracking-widest px-2 py-0.5 rounded">Specialist</span>
+</div>
+<h4 class="font-headline-md text-primary text-xl">Metropolitan Heart Institute</h4>
+<div class="flex items-center gap-4 text-on-surface-variant font-label-md">
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-[18px]">calendar_today</span>
+                                            Oct 24, 2024
+                                        </div>
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-[18px]">schedule</span>
+                                            09:30 AM
+                                        </div>
+</div>
+</div>
+<div class="flex flex-col sm:flex-row items-center gap-3">
+<div class="flex flex-col text-right mr-4 hidden lg:block">
+<span class="font-label-sm text-on-surface-variant uppercase">Status</span>
+<span class="text-secondary font-bold">Confirmed</span>
+</div>
+<button class="w-full sm:w-auto outline outline-1 outline-primary text-primary px-6 py-2.5 rounded-lg font-label-md hover:bg-primary hover:text-white transition-all">
+                                        Reschedule
+                                    </button>
+<a href="../hospital_details_nabd/code.html" class="w-full sm:w-auto bg-primary text-white px-6 py-2.5 rounded-lg font-label-md hover:shadow-lg transition-all flex items-center justify-center">
+                                        View Details
+                                    </a>
+</div>
+</div>
+</div>
+</div>
+<!-- Booking Card 2: Upcoming -->
+<div class="group bg-white rounded-xl border border-outline-variant/10 overflow-hidden custom-shadow hover:border-primary/20 transition-all">
+<div class="flex flex-col md:flex-row">
+<div class="md:w-48 h-32 md:h-auto">
+<img class="w-full h-full object-cover" data-alt="The interior of a premium medical clinic lobby. Soft lighting, high ceilings, and comfortable contemporary furniture in neutral tones. Large minimalist art on the wall and a subtle reception desk. The aesthetic is extremely clean, minimalist, and calming, conveying a sense of luxury healthcare hospitality." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCa55Ll-XIfDu1iQa61C8iLjVwfOhrvI8JeFMo_h0WwceRfALp-H-C1STLJQMrGKV8_5Vchg4wsBNT-2VRMLXp4sdTJZLgzk5bHkc3KGEzXBlntZzPMZ3dAUtoVymoOM8Dc5Us0PqyJD0CP4kyfsMz858DfF-_bH8C9Ojmya_p__dip-OlF7EJzeBEkye1Csceg1rK_GhlTp1qX7565GG1QTXENwZXV1qhJymlTGVYsIH0GKsZwgBnGrTp3rbxFidfbo_NAEdz6zjyR"/>
+</div>
+<div class="flex-1 p-md md:p-lg flex flex-col md:flex-row md:items-center justify-between gap-6">
+<div class="space-y-2">
+<div class="flex items-center gap-2">
+<span class="bg-surface-variant text-on-secondary-container text-[10px] font-bold uppercase tracking-widest px-2 py-0.5 rounded">General Clinic</span>
+</div>
+<h4 class="font-headline-md text-primary text-xl">NABD Family Health Center</h4>
+<div class="flex items-center gap-4 text-on-surface-variant font-label-md">
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-[18px]">calendar_today</span>
+                                            Oct 28, 2024
+                                        </div>
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-[18px]">schedule</span>
+                                            02:15 PM
+                                        </div>
+</div>
+</div>
+<div class="flex flex-col sm:flex-row items-center gap-3">
+<div class="flex flex-col text-right mr-4 hidden lg:block">
+<span class="font-label-sm text-on-surface-variant uppercase">Status</span>
+<span class="text-on-surface-variant font-bold">Pending Approval</span>
+</div>
+<button class="w-full sm:w-auto outline outline-1 outline-primary text-primary px-6 py-2.5 rounded-lg font-label-md hover:bg-primary hover:text-white transition-all">
+                                        Cancel
+                                    </button>
+<a href="../hospital_details_nabd/code.html" class="w-full sm:w-auto bg-primary text-white px-6 py-2.5 rounded-lg font-label-md hover:shadow-lg transition-all flex items-center justify-center">
+                                        View Details
+                                    </a>
+</div>
+</div>
+</div>
+</div>
+<!-- Booking Card 3: Recent Past (Subtle) -->
+<div class="group bg-surface-container-low/50 rounded-xl border border-outline-variant/10 overflow-hidden opacity-80">
+<div class="flex flex-col md:flex-row">
+<div class="md:w-48 h-32 md:h-auto grayscale">
+<img class="w-full h-full object-cover" data-alt="A clinical but modern laboratory setting. Polished surfaces, high-tech equipment, and focused lighting. The scene is immaculate and quiet. The color palette is composed of cool blues and brilliant whites, representing medical precision and advanced diagnostic excellence." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCpCk-nX7J21GuHtBZpXRcI0i2BJGEf_ZesTpiC3IOcj468YpyR-GYCtqh0QbHQEgYHE3qPF7aIofFLy7R3fcR_QM6zv_ercoGlCwlT2knN1ppwrg0wT47vaetotFEFdRsc4seMyfuyZCpEMlQbG3nktOEOBRKOGX2xJq99moyamNtVamjNUMAIGCQ9FgCXSncbx0_B2t6z8fn-tuAh8YlppT-UQOyJb1G3x_jY3tdcUDsyEhwDfDBMBu03H_V_sfimQS15lbtY21er"/>
+</div>
+<div class="flex-1 p-md md:p-lg flex flex-col md:flex-row md:items-center justify-between gap-6">
+<div class="space-y-2">
+<h4 class="font-headline-md text-on-surface/60 text-xl">Global Pediatrics &amp; Diagnostics</h4>
+<div class="flex items-center gap-4 text-on-surface-variant/60 font-label-md">
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-[18px]">calendar_today</span>
+                                            Sept 15, 2024
+                                        </div>
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-[18px]">check_circle</span>
+                                            Completed
+                                        </div>
+</div>
+</div>
+<div class="flex flex-col sm:flex-row items-center gap-3">
+<button class="w-full sm:w-auto outline outline-1 outline-outline-variant text-on-surface-variant px-6 py-2.5 rounded-lg font-label-md hover:bg-surface-variant transition-all">
+                                        Rate Visit
+                                    </button>
+<button class="w-full sm:w-auto bg-surface-variant text-on-surface px-6 py-2.5 rounded-lg font-label-md transition-all">
+                                        Download Report
+                                    </button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+</div>
+<!-- Footer -->
+<footer class="w-full py-xl px-margin-mobile md:px-margin-desktop grid grid-cols-1 md:grid-cols-4 gap-gutter bg-tertiary text-on-tertiary" id="Footer">
+<div class="md:col-span-1">
+<h4 class="font-headline-md text-headline-md text-on-tertiary mb-md">NABD</h4>
+<p class="font-body-md text-on-tertiary/80 mb-lg">Redefining health care management for families across the nation.</p>
+</div>
+<div>
+<p class="font-label-sm text-label-sm text-on-tertiary-fixed mb-md uppercase tracking-widest">Resources</p>
+<ul class="space-y-sm">
+<li><a class="font-label-md text-on-tertiary/80 hover:text-white transition-colors" href="#">Privacy Policy</a></li>
+<li><a class="font-label-md text-on-tertiary/80 hover:text-white transition-colors" href="#">Terms of Service</a></li>
+</ul>
+</div>
+<div>
+<p class="font-label-sm text-label-sm text-on-tertiary-fixed mb-md uppercase tracking-widest">Network</p>
+<ul class="space-y-sm">
+<li><a class="font-label-md text-on-tertiary/80 hover:text-white transition-colors" href="#">Hospital Partners</a></li>
+<li><a class="font-label-md text-on-tertiary/80 hover:text-white transition-colors" href="#">Careers</a></li>
+</ul>
+</div>
+<div class="flex flex-col justify-between">
+<p class="font-label-sm text-label-sm text-on-tertiary/60">© 2024 NABD Hospital Network. All rights reserved.</p>
+<div class="flex gap-4 mt-md">
+<span class="material-symbols-outlined text-white/40 cursor-pointer hover:text-white">public</span>
+<span class="material-symbols-outlined text-white/40 cursor-pointer hover:text-white">mail</span>
+<span class="material-symbols-outlined text-white/40 cursor-pointer hover:text-white">share</span>
+</div>
+</div>
+</footer>
+</main>
+<!-- Mobile Navigation Bar -->
+<nav class="md:hidden fixed bottom-0 left-0 right-0 bg-white border-t border-outline-variant/10 flex justify-around py-3 px-margin-mobile z-50">
+<a class="flex flex-col items-center gap-1 text-on-surface-variant" href="#">
+<span class="material-symbols-outlined">home</span>
+<span class="text-[10px] font-label-md">Home</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-primary" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">event_available</span>
+<span class="text-[10px] font-label-md font-bold">Bookings</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-on-surface-variant" href="#">
+<span class="material-symbols-outlined">favorite</span>
+<span class="text-[10px] font-label-md">Saved</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-on-surface-variant" href="#">
+<span class="material-symbols-outlined">person</span>
+<span class="text-[10px] font-label-md">Profile</span>
+</a>
+</nav>
+<script>
+        // Interactive state simulation
+        document.addEventListener('DOMContentLoaded', () => {
+            const bookingButtons = document.querySelectorAll('button');
+            bookingButtons.forEach(btn => {
+                btn.addEventListener('click', function() {
+                    this.classList.add('scale-95');
+                    setTimeout(() => this.classList.remove('scale-95'), 150);
+                });
+            });
+        });
+    </script>
+</body></html>

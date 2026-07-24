@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>NABD | Secure Authentication</title>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400&amp;family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind Config Verbatim -->
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "background": "#f8f9ff",
+                    "tertiary": "#00222d",
+                    "on-background": "#001c37",
+                    "surface-variant": "#d2e4ff",
+                    "tertiary-fixed-dim": "#85d1ef",
+                    "on-secondary-container": "#004a6c",
+                    "on-tertiary-fixed": "#001f29",
+                    "outline": "#737780",
+                    "on-surface-variant": "#43474f",
+                    "inverse-primary": "#a6c8fd",
+                    "on-secondary-fixed-variant": "#004b6f",
+                    "on-error": "#ffffff",
+                    "tertiary-fixed": "#b9eaff",
+                    "primary-fixed": "#d4e3ff",
+                    "on-secondary-fixed": "#001e2f",
+                    "surface-container-low": "#eff4ff",
+                    "surface-container-highest": "#d2e4ff",
+                    "primary": "#002040",
+                    "surface-container-lowest": "#ffffff",
+                    "secondary-fixed": "#c9e6ff",
+                    "surface-dim": "#c4dcff",
+                    "on-primary-container": "#7c9fd1",
+                    "on-surface": "#001c37",
+                    "surface-container-high": "#dce9ff",
+                    "surface-bright": "#f8f9ff",
+                    "on-tertiary": "#ffffff",
+                    "tertiary-container": "#003949",
+                    "primary-container": "#083561",
+                    "on-primary-fixed-variant": "#224875",
+                    "surface-tint": "#3d608e",
+                    "inverse-surface": "#18324e",
+                    "primary-fixed-dim": "#a6c8fd",
+                    "outline-variant": "#c3c6d0",
+                    "on-tertiary-container": "#59a6c3",
+                    "secondary-fixed-dim": "#8aceff",
+                    "on-primary": "#ffffff",
+                    "surface": "#f8f9ff",
+                    "on-secondary": "#ffffff",
+                    "on-error-container": "#93000a",
+                    "on-primary-fixed": "#001c39",
+                    "inverse-on-surface": "#eaf1ff",
+                    "on-tertiary-fixed-variant": "#004d62",
+                    "surface-container": "#e5eeff",
+                    "error-container": "#ffdad6",
+                    "secondary": "#006491",
+                    "error": "#ba1a1a",
+                    "secondary-container": "#52bdfe"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "margin-desktop": "64px",
+                    "xs": "4px",
+                    "md": "24px",
+                    "gutter": "24px",
+                    "margin-mobile": "16px",
+                    "xl": "80px",
+                    "lg": "48px",
+                    "sm": "12px",
+                    "base": "8px"
+            },
+            "fontFamily": {
+                    "headline-xl": ["Lora"],
+                    "label-md": ["Plus Jakarta Sans"],
+                    "headline-md": ["Lora"],
+                    "headline-lg": ["Lora"],
+                    "label-sm": ["Plus Jakarta Sans"],
+                    "body-lg": ["Lora"],
+                    "body-md": ["Lora"]
+            },
+            "fontSize": {
+                    "headline-xl": ["48px", {"lineHeight": "1.2", "fontWeight": "600"}],
+                    "label-md": ["14px", {"lineHeight": "1.2", "letterSpacing": "0.02em", "fontWeight": "600"}],
+                    "headline-md": ["24px", {"lineHeight": "1.4", "fontWeight": "500"}],
+                    "headline-lg": ["32px", {"lineHeight": "1.3", "fontWeight": "600"}],
+                    "label-sm": ["12px", {"lineHeight": "1.1", "letterSpacing": "0.05em", "fontWeight": "700"}],
+                    "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                    "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .form-input-focus:focus {
+            outline: none;
+            border-color: #002040;
+            box-shadow: 0 0 0 4px rgba(82, 189, 254, 0.15);
+        }
+        .bento-card {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .bento-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0px 8px 30px rgba(8, 53, 97, 0.12);
+        }
+        /* Glass effect */
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body-md text-body-md min-h-screen selection:bg-secondary-container selection:text-on-secondary-container">
+<!-- Split Screen Authentication Layout -->
+<main class="flex min-h-screen w-full">
+<!-- Left Side: Interactive Branding & Content (Hidden on small mobile) -->
+<section class="hidden lg:flex w-1/2 relative bg-primary-container overflow-hidden items-center justify-center p-xl">
+<!-- Background Image with Overlay -->
+<div class="absolute inset-0 z-0">
+<div class="w-full h-full bg-cover bg-center opacity-40" data-alt="A serene and modern hospital atrium with high ceilings and floor-to-ceiling windows. Soft natural light illuminates the clean white surfaces and minimalist furniture. The color palette features deep navy blues and airy whites, reflecting a premium healthcare environment. The mood is calm, professional, and sophisticated." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCsdXIoUZJlXrXjwRhYtUlXYjlTMokvS0Xuydm_c7NBZTnEOiodMObD17ICHPI-7X5vO63cj3-gNwr0Ni56O0VCsEY-KOqyft6GST8KHJAqOTwLoXXRawBCiqtCR0GnhzjV7CROCqK2JGEVd6PruHajwiAM7gWDcTR7LRClkqdb7W0wRW-tUWTgez5h6EULJAROreWOtBnGGUeemFF9GiMbu9Eo4HH9yBSQ8SMuebBaxpMlmuqFtp0rDJYof6JZAjZVMwRUXinbBxuo')"></div>
+<div class="absolute inset-0 bg-gradient-to-br from-primary via-primary/80 to-transparent"></div>
+</div>
+<!-- Content Overlay -->
+<div class="relative z-10 max-w-lg text-on-primary">
+<div class="mb-lg">
+<a href="../welcome_nabd/code.html">
+<img alt="NABD Logo" class="h-20 w-auto invert brightness-0" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD7JNgoc1sJ5IILjRmbezOh_5DPXthAvRP17y6KnolWFkG5YZOd_kecQJ2Xp0br3cKhEoDE5o1gq4uKC2QTb-ZnhadCQ86QvmRbck1obotrQJYfd5KBuxkCClPPymuTG6uWp2SaiVNuVIkMqonAzODERJA89j_s7kcTn2Y780hr4NKkgCzOwO142xOLHxfFIQBN5W5ugM1oD0-kFeFXp3Ec0hEYquJpCXa1DXqrhiuwh-Ehd7U3eyqG7Rc6JzWk4W_nuDvJnjbpjJOh"/>
+</a>
+</div>
+<h1 class="font-headline-xl text-headline-xl mb-md">Excellence in every heart beat.</h1>
+<p class="font-body-lg text-body-lg text-surface-variant/80 mb-xl">Access world-class healthcare, manage your family's medical history, and connect with specialist clinics through our secure medical gateway.</p>
+<!-- Trust Badges / Stats Bento -->
+<div class="grid grid-cols-2 gap-md">
+<div class="p-md rounded-xl bg-white/5 border border-white/10 backdrop-blur-md">
+<span class="material-symbols-outlined text-secondary-fixed mb-base" style="font-variation-settings: 'FILL' 1;">verified_user</span>
+<h3 class="font-label-md text-label-md text-white">Bank-Grade Security</h3>
+<p class="text-xs text-white/60">Your medical data is encrypted with AES-256 standards.</p>
+</div>
+<div class="p-md rounded-xl bg-white/5 border border-white/10 backdrop-blur-md">
+<span class="material-symbols-outlined text-secondary-fixed mb-base" style="font-variation-settings: 'FILL' 1;">family_restroom</span>
+<h3 class="font-label-md text-label-md text-white">Family Central</h3>
+<p class="text-xs text-white/60">Manage multiple profiles under one secure dashboard.</p>
+</div>
+</div>
+</div>
+<!-- Decorative Element -->
+<div class="absolute -bottom-20 -left-20 w-80 h-80 bg-secondary-container/20 rounded-full blur-3xl"></div>
+</section>
+<!-- Right Side: The Form Canvas -->
+<section class="w-full lg:w-1/2 flex flex-col justify-center items-center p-margin-mobile md:p-margin-desktop bg-background">
+<!-- Mobile Brand Header -->
+<div class="lg:hidden mb-lg text-center">
+<img alt="NABD Logo" class="h-14 w-auto mx-auto mb-sm" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD7JNgoc1sJ5IILjRmbezOh_5DPXthAvRP17y6KnolWFkG5YZOd_kecQJ2Xp0br3cKhEoDE5o1gq4uKC2QTb-ZnhadCQ86QvmRbck1obotrQJYfd5KBuxkCClPPymuTG6uWp2SaiVNuVIkMqonAzODERJA89j_s7kcTn2Y780hr4NKkgCzOwO142xOLHxfFIQBN5W5ugM1oD0-kFeFXp3Ec0hEYquJpCXa1DXqrhiuwh-Ehd7U3eyqG7Rc6JzWk4W_nuDvJnjbpjJOh"/>
+<h2 class="font-headline-md text-headline-md text-primary">NABD Healthcare</h2>
+</div>
+<div class="w-full max-w-[440px]">
+<!-- Auth Tabs -->
+<div class="flex border-b border-outline-variant/30 mb-lg">
+<button class="flex-1 pb-md text-center font-label-md text-label-md border-b-2 border-primary text-primary transition-all" id="login-tab" onclick="toggleTab('login')">Sign In</button>
+<button class="flex-1 pb-md text-center font-label-md text-label-md border-b-2 border-transparent text-on-surface-variant hover:text-primary transition-all" id="signup-tab" onclick="toggleTab('signup')">Create Account</button>
+</div>
+<!-- Login View -->
+<div id="login-form-container">
+<header class="mb-lg">
+<h2 class="font-headline-lg text-headline-lg text-on-background">Welcome Back</h2>
+<p class="text-on-surface-variant">Please enter your credentials to access your portal.</p>
+</header>
+<form class="space-y-md" onsubmit="return false;">
+<div class="space-y-xs">
+<label class="font-label-md text-label-md text-on-background" for="email">Medical ID or Email</label>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-outline text-[20px]">alternate_email</span>
+<input class="w-full pl-12 pr-4 py-3.5 bg-surface rounded-xl border border-outline-variant/50 font-body-md text-body-md form-input-focus transition-all" id="email" placeholder="name@example.com" type="email"/>
+</div>
+</div>
+<div class="space-y-xs">
+<div class="flex justify-between items-center">
+<label class="font-label-md text-label-md text-on-background" for="password">Password</label>
+<a class="text-label-sm font-label-sm text-secondary hover:underline" href="#">Forgot Password?</a>
+</div>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-outline text-[20px]">lock_open</span>
+<input class="w-full pl-12 pr-12 py-3.5 bg-surface rounded-xl border border-outline-variant/50 font-body-md text-body-md form-input-focus transition-all" id="password" placeholder="••••••••" type="password"/>
+<button class="absolute right-4 top-1/2 -translate-y-1/2 text-outline hover:text-primary" type="button">
+<span class="material-symbols-outlined text-[20px]">visibility</span>
+</button>
+</div>
+</div>
+<div class="flex items-center gap-base py-sm">
+<input class="w-5 h-5 rounded border-outline-variant text-primary focus:ring-primary-container" id="remember" type="checkbox"/>
+<label class="font-label-sm text-label-sm text-on-surface-variant cursor-pointer" for="remember">Remember me for 30 days</label>
+</div>
+<button onclick="window.location.href='../my_account_nabd/code.html'" type="button" class="w-full py-4 bg-primary text-on-primary rounded-xl font-label-md text-label-md shadow-md hover:shadow-lg active:scale-[0.98] transition-all flex justify-center items-center gap-sm">
+                            Sign In to Portal
+                            <span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+</button>
+</form>
+</div>
+<!-- Signup View (Hidden initially) -->
+<div class="hidden" id="signup-form-container">
+<header class="mb-lg">
+<h2 class="font-headline-lg text-headline-lg text-on-background">Join NABD</h2>
+<p class="text-on-surface-variant">Start your journey towards better family healthcare.</p>
+</header>
+<form class="space-y-md" onsubmit="return false;">
+<div class="grid grid-cols-2 gap-md">
+<div class="space-y-xs">
+<label class="font-label-md text-label-md text-on-background">First Name</label>
+<input class="w-full px-4 py-3.5 bg-surface rounded-xl border border-outline-variant/50 font-body-md text-body-md form-input-focus" type="text"/>
+</div>
+<div class="space-y-xs">
+<label class="font-label-md text-label-md text-on-background">Last Name</label>
+<input class="w-full px-4 py-3.5 bg-surface rounded-xl border border-outline-variant/50 font-body-md text-body-md form-input-focus" type="text"/>
+</div>
+</div>
+<div class="space-y-xs">
+<label class="font-label-md text-label-md text-on-background">Email Address</label>
+<input class="w-full px-4 py-3.5 bg-surface rounded-xl border border-outline-variant/50 font-body-md text-body-md form-input-focus" type="email"/>
+</div>
+<div class="space-y-xs">
+<label class="font-label-md text-label-md text-on-background">Set Password</label>
+<input class="w-full px-4 py-3.5 bg-surface rounded-xl border border-outline-variant/50 font-body-md text-body-md form-input-focus" type="password"/>
+</div>
+<button onclick="window.location.href='../my_account_nabd/code.html'" type="button" class="w-full py-4 bg-primary text-on-primary rounded-xl font-label-md text-label-md shadow-md hover:shadow-lg active:scale-[0.98] transition-all">
+                            Complete Registration
+                        </button>
+</form>
+</div>
+<!-- Secondary Actions -->
+<div class="mt-xl flex flex-col gap-md pt-lg border-t border-outline-variant/30">
+<a href="../home_nabd/code.html" class="w-full py-3 px-6 border-1.5 border-outline-variant/50 rounded-xl font-label-md text-label-md text-on-background hover:bg-surface-container-low transition-colors flex items-center justify-center gap-sm">
+<span class="material-symbols-outlined text-[20px]">explore</span>
+                        Continue as Guest
+                    </a>
+<div class="text-center">
+<p class="font-label-sm text-label-sm text-on-surface-variant">
+                            Need immediate assistance? 
+                            <a class="text-secondary font-bold hover:underline ml-1" href="../contact_us_nabd/code.html">Call Emergency Services</a>
+</p>
+</div>
+</div>
+<!-- Footer Links -->
+<footer class="mt-xl text-center">
+<div class="flex justify-center gap-lg mb-md">
+<a class="font-label-sm text-label-sm text-outline hover:text-primary transition-colors" href="#">Privacy Policy</a>
+<a class="font-label-sm text-label-sm text-outline hover:text-primary transition-colors" href="#">Terms of Service</a>
+</div>
+<p class="font-label-sm text-label-sm text-outline-variant">© 2024 NABD Hospital Network. All rights reserved.</p>
+</footer>
+</div>
+</section>
+</main>
+<!-- Interactive Script for Tabs -->
+<script>
+        function toggleTab(type) {
+            const loginForm = document.getElementById('login-form-container');
+            const signupForm = document.getElementById('signup-form-container');
+            const loginTab = document.getElementById('login-tab');
+            const signupTab = document.getElementById('signup-tab');
+
+            if (type === 'login') {
+                loginForm.classList.remove('hidden');
+                signupForm.classList.add('hidden');
+                loginTab.classList.add('border-primary', 'text-primary');
+                loginTab.classList.remove('border-transparent', 'text-on-surface-variant');
+                signupTab.classList.remove('border-primary', 'text-primary');
+                signupTab.classList.add('border-transparent', 'text-on-surface-variant');
+            } else {
+                loginForm.classList.add('hidden');
+                signupForm.classList.remove('hidden');
+                signupTab.classList.add('border-primary', 'text-primary');
+                signupTab.classList.remove('border-transparent', 'text-on-surface-variant');
+                loginTab.classList.remove('border-primary', 'text-primary');
+                loginTab.classList.add('border-transparent', 'text-on-surface-variant');
+            }
+        }
+    </script>
+</body></html>
