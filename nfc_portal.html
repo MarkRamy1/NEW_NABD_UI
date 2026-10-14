@@ -1,0 +1,2146 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>منصة نبض الذكية | NABD Smart NFC Portal</title>
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+    <!-- Material Symbols -->
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" />
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        nabd: {
+                            50: '#f0fdfa',
+                            100: '#ccfbf1',
+                            200: '#99f6e4',
+                            300: '#5eead4',
+                            400: '#2dd4bf',
+                            500: '#14b8a6',
+                            600: '#0d9488',
+                            700: '#0f766e',
+                            800: '#115e59',
+                            900: '#134e4a',
+                            dark: '#001c37',
+                            card: '#00284d',
+                            accent: '#06b6d4',
+                            gold: '#f59e0b'
+                        }
+                    },
+                    fontFamily: {
+                        cairo: ['Cairo', 'sans-serif'],
+                        sans: ['Plus Jakarta Sans', 'Cairo', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace']
+                    },
+                    animation: {
+                        'pulse-glow': 'pulseGlow 2s infinite',
+                        'nfc-ripple': 'nfcRipple 1.8s ease-out infinite',
+                        'float': 'float 3s ease-in-out infinite',
+                        'scan-line': 'scanLine 2.5s ease-in-out infinite'
+                    },
+                    keyframes: {
+                        pulseGlow: {
+                            '0%, 100%': { boxShadow: '0 0 15px rgba(6, 182, 212, 0.4)' },
+                            '50%': { boxShadow: '0 0 30px rgba(6, 182, 212, 0.8)' }
+                        },
+                        nfcRipple: {
+                            '0%': { transform: 'scale(0.8)', opacity: '1' },
+                            '100%': { transform: 'scale(2.2)', opacity: '0' }
+                        },
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0px)' },
+                            '50%': { transform: 'translateY(-6px)' }
+                        },
+                        scanLine: {
+                            '0%': { top: '0%' },
+                            '50%': { top: '95%' },
+                            '100%': { top: '0%' }
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom scrollbar and glassmorphism */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #00172e;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #0d9488;
+            border-radius: 9999px;
+        }
+        .glass-panel {
+            background: rgba(0, 32, 64, 0.72);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        .glass-card {
+            background: rgba(3, 39, 77, 0.6);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(6, 182, 212, 0.15);
+        }
+        .gold-badge {
+            background: linear-gradient(135deg, #d97706 0%, #f59e0b 50%, #fbbf24 100%);
+        }
+        .card-reflection {
+            position: relative;
+            overflow: hidden;
+        }
+        .card-reflection::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(
+                60deg,
+                transparent 30%,
+                rgba(255, 255, 255, 0.08) 45%,
+                rgba(255, 255, 255, 0.18) 50%,
+                rgba(255, 255, 255, 0.08) 55%,
+                transparent 70%
+            );
+            transform: rotate(-25deg);
+            pointer-events: none;
+            transition: transform 0.8s ease;
+        }
+        .card-reflection:hover::after {
+            transform: rotate(-25deg) translate(20%, 20%);
+        }
+        [dir="ltr"] .dir-flip {
+            transform: scaleX(-1);
+        }
+    </style>
+</head>
+<body class="bg-[#001428] text-slate-100 font-cairo min-h-screen flex flex-col selection:bg-cyan-500 selection:text-slate-950">
+
+    <!-- Top Ambient Glows -->
+    <div class="fixed top-0 left-1/2 -translate-x-1/2 w-full max-w-7xl h-96 bg-gradient-to-b from-cyan-500/15 via-teal-500/5 to-transparent blur-3xl pointer-events-none -z-10"></div>
+    <div class="fixed -bottom-20 -right-20 w-80 h-80 bg-teal-600/10 rounded-full blur-3xl pointer-events-none -z-10"></div>
+    <div class="fixed -bottom-20 -left-20 w-80 h-80 bg-cyan-600/10 rounded-full blur-3xl pointer-events-none -z-10"></div>
+
+    <!-- NFC Tap Simulation Top Banner -->
+    <section class="bg-gradient-to-r from-cyan-950/80 via-[#002447] to-teal-950/80 border-b border-cyan-500/20 backdrop-blur-md sticky top-0 z-50 transition-all">
+        <div class="max-w-6xl mx-auto px-4 py-2.5 flex flex-wrap items-center justify-between gap-3 text-xs md:text-sm">
+            <div class="flex items-center gap-2">
+                <span class="relative flex h-3 w-3">
+                    <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-cyan-400 opacity-75"></span>
+                    <span class="relative inline-flex rounded-full h-3 w-3 bg-cyan-500"></span>
+                </span>
+                <span class="font-bold text-cyan-300 flex items-center gap-1.5" id="nfcStatusText">
+                    <span class="material-symbols-outlined text-base">contactless</span>
+                    <span data-i18n="nfc_connected">شريحة NFC الذكية متصلة وموثقة (UID: NABD-9942)</span>
+                </span>
+            </div>
+
+            <div class="flex items-center gap-2">
+                <!-- Tap Simulate Button -->
+                <button onclick="triggerNfcTapModal()" class="px-3 py-1 rounded-full bg-cyan-500/20 hover:bg-cyan-500/30 text-cyan-300 border border-cyan-500/30 font-semibold flex items-center gap-1.5 transition-all active:scale-95">
+                    <span class="material-symbols-outlined text-base animate-pulse">sensors</span>
+                    <span data-i18n="simulate_tap">محاكاة لمس بطاقة NFC</span>
+                </button>
+
+                <!-- Phone / Desktop View Mode Toggle -->
+                <button onclick="toggleMobileFrame()" id="frameToggleBtn" class="px-2.5 py-1 rounded-full bg-slate-800/80 hover:bg-slate-700 text-slate-300 border border-slate-700 flex items-center gap-1 transition-all" title="تبديل وضع العرض">
+                    <span class="material-symbols-outlined text-base">smartphone</span>
+                    <span class="hidden sm:inline" data-i18n="view_phone">وضع الهاتف</span>
+                </button>
+
+                <!-- Language Toggle -->
+                <button onclick="toggleLanguage()" class="px-2.5 py-1 rounded-full bg-slate-800/80 hover:bg-slate-700 text-slate-300 border border-slate-700 font-bold flex items-center gap-1 transition-all">
+                    <span class="material-symbols-outlined text-base">translate</span>
+                    <span id="langLabel">English</span>
+                </button>
+
+                <!-- Return to Hub -->
+                <a href="./index.html" class="p-1 rounded-full bg-slate-800/80 hover:bg-slate-700 text-slate-300 border border-slate-700" title="العودة للرئيسية">
+                    <span class="material-symbols-outlined text-base">home</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Outer Container (supports phone frame mode) -->
+    <div id="appViewportWrapper" class="w-full flex-1 flex flex-col items-center justify-start py-4 sm:py-8 px-2 sm:px-4 transition-all duration-300">
+        
+        <!-- App Box Container (max-w switches if phone view is active) -->
+        <main id="appContainer" class="w-full max-w-4xl flex flex-col gap-6 transition-all duration-300">
+
+            <!-- Global Header & Brand -->
+            <header class="glass-panel rounded-3xl p-6 sm:p-8 relative overflow-hidden card-reflection shadow-2xl shadow-cyan-950/40">
+                <!-- Background NFC watermark icon -->
+                <div class="absolute -left-10 -bottom-10 opacity-5 pointer-events-none select-none">
+                    <span class="material-symbols-outlined text-[200px] text-cyan-400">contactless</span>
+                </div>
+
+                <div class="flex flex-col sm:flex-row items-center sm:items-start justify-between gap-6 relative z-10">
+                    <!-- Identity Info -->
+                    <div class="flex flex-col sm:flex-row items-center sm:items-start gap-5 text-center sm:text-start">
+                        <!-- Avatar / Doctor Profile with verified badge -->
+                        <div class="relative group">
+                            <div class="w-24 h-24 sm:w-28 sm:h-28 rounded-2xl overflow-hidden border-2 border-cyan-400/40 shadow-xl shadow-cyan-500/20 bg-slate-800 relative">
+                                <img id="profileImage" src="https://images.unsplash.com/photo-1622253692010-333f2da6031d?q=80&w=400&auto=format&fit=crop" alt="Profile" class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500">
+                                <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent"></div>
+                                <div class="absolute bottom-1 right-1 bg-cyan-500 text-slate-950 rounded-md p-0.5" title="موثق عبر منصة نبض">
+                                    <span class="material-symbols-outlined text-sm font-bold block">verified</span>
+                                </div>
+                            </div>
+                            <span class="absolute -top-2 -left-2 bg-emerald-500/90 text-slate-950 text-[10px] font-bold px-2 py-0.5 rounded-full flex items-center gap-0.5 shadow-md">
+                                <span class="material-symbols-outlined text-xs">bolt</span>
+                                <span data-i18n="badge_active">مفعل</span>
+                            </span>
+                        </div>
+
+                        <!-- Details -->
+                        <div class="space-y-1.5">
+                            <div class="flex flex-wrap items-center justify-center sm:justify-start gap-2">
+                                <h1 class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight flex items-center gap-2">
+                                    <span data-i18n="doctor_name">د. مارك رامي الجيزاوي</span>
+                                    <span class="material-symbols-outlined text-cyan-400 text-2xl" title="موثق رسميًا">verified</span>
+                                </h1>
+                            </div>
+                            <p class="text-cyan-300 font-medium text-sm sm:text-base flex items-center justify-center sm:justify-start gap-1">
+                                <span class="material-symbols-outlined text-base">cardiology</span>
+                                <span data-i18n="doctor_title">استشاري أول جراحة القلب والقسطرة التداخلية</span>
+                            </p>
+                            <div class="flex flex-wrap items-center justify-center sm:justify-start gap-3 text-xs text-slate-300 pt-1">
+                                <span class="flex items-center gap-1 bg-slate-900/50 px-2.5 py-1 rounded-lg border border-white/5">
+                                    <span class="material-symbols-outlined text-sm text-cyan-400">apartment</span>
+                                    <span data-i18n="doctor_org">مجمع مستشفيات نبض التخصصي</span>
+                                </span>
+                                <span class="flex items-center gap-1 bg-slate-900/50 px-2.5 py-1 rounded-lg border border-white/5 font-mono">
+                                    <span class="material-symbols-outlined text-sm text-emerald-400">badge</span>
+                                    <span>ID: NABD-EG-77402</span>
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right Quick NFC Badges -->
+                    <div class="flex flex-row sm:flex-col items-center sm:items-end gap-2.5">
+                        <div class="px-3.5 py-1.5 rounded-xl bg-gradient-to-r from-emerald-500/20 to-teal-500/10 border border-emerald-500/30 text-emerald-300 text-xs font-bold flex items-center gap-2">
+                            <span class="material-symbols-outlined text-base text-emerald-400">verified_user</span>
+                            <span data-i18n="credential_verified">اعتماد وطني موثق</span>
+                        </div>
+                        <div class="px-3 py-1 rounded-lg bg-slate-900/70 border border-white/10 text-[11px] text-slate-300 flex items-center gap-1.5">
+                            <span class="material-symbols-outlined text-cyan-400 text-xs">nfc</span>
+                            <span data-i18n="tag_type">NTAG216 • NFC Type 2</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Fast Actions Toolbar -->
+                <div class="mt-6 pt-5 border-t border-white/10 grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+                    <a href="tel:+201000000000" class="flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl bg-emerald-600/20 hover:bg-emerald-600/30 border border-emerald-500/30 text-emerald-300 text-xs font-bold transition-all active:scale-95">
+                        <span class="material-symbols-outlined text-base">call</span>
+                        <span data-i18n="btn_call">اتصال مباشر</span>
+                    </a>
+                    <a href="https://wa.me/201000000000" target="_blank" class="flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl bg-teal-600/20 hover:bg-teal-600/30 border border-teal-500/30 text-teal-300 text-xs font-bold transition-all active:scale-95">
+                        <span class="material-symbols-outlined text-base">chat</span>
+                        <span data-i18n="btn_whatsapp">محادثة واتساب</span>
+                    </a>
+                    <button onclick="downloadVCard()" class="flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl bg-cyan-600/20 hover:bg-cyan-600/30 border border-cyan-500/30 text-cyan-300 text-xs font-bold transition-all active:scale-95">
+                        <span class="material-symbols-outlined text-base">save_alt</span>
+                        <span data-i18n="btn_save_contact">حفظ في الهاتف</span>
+                    </button>
+                    <button onclick="openShareModal()" class="flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl bg-slate-800/80 hover:bg-slate-700/80 border border-white/10 text-slate-200 text-xs font-bold transition-all active:scale-95">
+                        <span class="material-symbols-outlined text-base">qr_code_2</span>
+                        <span data-i18n="btn_share_qr">رمز QR للمشاركة</span>
+                    </button>
+                </div>
+            </header>
+
+            <!-- PARTITION SWITCHER TABS (التقسيم إلى بيلدنجز / بارتيشنز) -->
+            <nav class="glass-panel rounded-2xl p-1.5 flex gap-1.5 overflow-x-auto shadow-lg border border-cyan-500/20">
+                <!-- Partition 1: Public Front -->
+                <button onclick="switchPartition('public')" id="tab-public" class="partition-tab flex-1 min-w-[120px] py-3 px-3 rounded-xl font-bold text-xs sm:text-sm flex items-center justify-center gap-2 transition-all bg-gradient-to-r from-cyan-600 to-teal-600 text-white shadow-md shadow-cyan-600/30">
+                    <span class="material-symbols-outlined text-lg">public</span>
+                    <span data-i18n="tab_public">1. الواجهة العامة</span>
+                </button>
+
+                <!-- Partition 2: Private Vault (Password Protected) -->
+                <button onclick="switchPartition('private')" id="tab-private" class="partition-tab flex-1 min-w-[140px] py-3 px-3 rounded-xl font-bold text-xs sm:text-sm flex items-center justify-center gap-2 transition-all text-slate-300 hover:text-white hover:bg-slate-800/60">
+                    <span class="material-symbols-outlined text-lg text-amber-400" id="vaultTabIcon">lock</span>
+                    <span data-i18n="tab_private">2. الخزنة الخاصة [🔒]</span>
+                </button>
+
+                <!-- Partition 3: Active Certificates -->
+                <button onclick="switchPartition('certificates')" id="tab-certificates" class="partition-tab flex-1 min-w-[140px] py-3 px-3 rounded-xl font-bold text-xs sm:text-sm flex items-center justify-center gap-2 transition-all text-slate-300 hover:text-white hover:bg-slate-800/60">
+                    <span class="material-symbols-outlined text-lg text-emerald-400">verified</span>
+                    <span data-i18n="tab_certificates">3. الشهادات السارية</span>
+                </button>
+
+                <!-- Partition 4: Validity & Renewal Engine -->
+                <button onclick="switchPartition('validity')" id="tab-validity" class="partition-tab flex-1 min-w-[150px] py-3 px-3 rounded-xl font-bold text-xs sm:text-sm flex items-center justify-center gap-2 transition-all text-slate-300 hover:text-white hover:bg-slate-800/60">
+                    <span class="material-symbols-outlined text-lg text-cyan-400">update</span>
+                    <span data-i18n="tab_validity">4. الصلاحية والتجديد</span>
+                </button>
+            </nav>
+
+
+            <!-- ========================================================================= -->
+            <!-- PARTITION 1: الواجهة العامة (PUBLIC SHOWCASE) -->
+            <!-- ========================================================================= -->
+            <section id="partition-public" class="partition-content flex flex-col gap-6">
+
+                <!-- Emergency Vital Strip (للطوارئ الفورية دون إدخال كلمة سر) -->
+                <div class="glass-card rounded-2xl p-5 border-l-4 border-l-rose-500 relative overflow-hidden">
+                    <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+                        <div class="flex items-center gap-3">
+                            <div class="w-11 h-11 rounded-xl bg-rose-500/20 text-rose-400 border border-rose-500/30 flex items-center justify-center shrink-0">
+                                <span class="material-symbols-outlined text-2xl animate-pulse">e911_emergency</span>
+                            </div>
+                            <div>
+                                <h3 class="text-base font-bold text-white flex items-center gap-2">
+                                    <span data-i18n="vital_headline">ملخص الطوارئ السريع للإسعاف</span>
+                                    <span class="text-[10px] bg-rose-500/30 text-rose-300 px-2 py-0.5 rounded-full uppercase font-bold" data-i18n="public_visible">عام ومتاح فوراً</span>
+                                </h3>
+                                <p class="text-xs text-slate-300" data-i18n="vital_desc">متاح للمسعفين والأطباء عند لمس بطاقة NFC في حالات الطوارئ دون قفل</p>
+                            </div>
+                        </div>
+
+                        <!-- Vital Badges -->
+                        <div class="flex flex-wrap items-center gap-2">
+                            <span class="px-3 py-1.5 rounded-xl bg-slate-900 border border-rose-500/30 text-rose-300 text-xs font-bold flex items-center gap-1.5">
+                                <span class="material-symbols-outlined text-sm">bloodtype</span>
+                                <span data-i18n="blood_type">فصيلة الدم: </span> <span class="font-mono text-white text-sm">O+</span>
+                            </span>
+                            <span class="px-3 py-1.5 rounded-xl bg-slate-900 border border-amber-500/30 text-amber-300 text-xs font-bold flex items-center gap-1.5">
+                                <span class="material-symbols-outlined text-sm">warning</span>
+                                <span data-i18n="allergy_badge">حساسية بنسلين حرجة</span>
+                            </span>
+                            <span class="px-3 py-1.5 rounded-xl bg-slate-900 border border-emerald-500/30 text-emerald-300 text-xs font-bold flex items-center gap-1.5">
+                                <span class="material-symbols-outlined text-sm">volunteer_activism</span>
+                                <span data-i18n="organ_donor">متبرع أعضاء مسجل</span>
+                            </span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Professional & Public Overview Bento Grid -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+                    
+                    <!-- Bio & Specialization -->
+                    <div class="md:col-span-2 glass-panel rounded-2xl p-6 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-3">
+                                <h3 class="text-lg font-bold text-white flex items-center gap-2">
+                                    <span class="material-symbols-outlined text-cyan-400">stethoscope</span>
+                                    <span data-i18n="about_doctor">نبذة مهنية ومعلومات الاعتماد</span>
+                                </h3>
+                                <span class="text-xs text-cyan-400 bg-cyan-950/70 border border-cyan-800 px-2 py-0.5 rounded-lg" data-i18n="exp_years">+15 سنة خبرة</span>
+                            </div>
+                            <p class="text-slate-300 text-sm leading-relaxed mb-4" data-i18n="doctor_bio">
+                                استشاري أمراض وجراحة القلب بمستشفيات جامعة القاهرة وزميل الكلية الملكية للجراحين بالمملكة المتحدة. متخصص في عمليات القسطرة التداخلية، علاج انسداد الشرايين التاجية، وزراعة الصمامات عبر القسطرة (TAVI). حاصل على ترخيص مزاولة المهنة الموثق بدرجة استشاري أول من وزارة الصحة المصرية.
+                            </p>
+                        </div>
+
+                        <!-- Highlights Pills -->
+                        <div class="flex flex-wrap gap-2 pt-3 border-t border-white/5 text-xs text-slate-300">
+                            <span class="px-3 py-1 rounded-lg bg-slate-800/80 border border-white/5 flex items-center gap-1">
+                                <span class="material-symbols-outlined text-xs text-cyan-400">check_circle</span>
+                                <span data-i18n="spec_1">قسطرة الشرايين التاجية</span>
+                            </span>
+                            <span class="px-3 py-1 rounded-lg bg-slate-800/80 border border-white/5 flex items-center gap-1">
+                                <span class="material-symbols-outlined text-xs text-cyan-400">check_circle</span>
+                                <span data-i18n="spec_2">استبدال الصمامات TAVI</span>
+                            </span>
+                            <span class="px-3 py-1 rounded-lg bg-slate-800/80 border border-white/5 flex items-center gap-1">
+                                <span class="material-symbols-outlined text-xs text-cyan-400">check_circle</span>
+                                <span data-i18n="spec_3">إنعاش القلب ACLS معتمد</span>
+                            </span>
+                        </div>
+                    </div>
+
+                    <!-- Work Hours & Clinic Location -->
+                    <div class="glass-panel rounded-2xl p-6 flex flex-col justify-between">
+                        <div>
+                            <h3 class="text-lg font-bold text-white flex items-center gap-2 mb-3">
+                                <span class="material-symbols-outlined text-teal-400">pin_drop</span>
+                                <span data-i18n="clinic_location">مقر العمل والعيادة</span>
+                            </h3>
+                            <div class="space-y-3 text-xs text-slate-300">
+                                <div class="p-3 rounded-xl bg-slate-900/60 border border-white/5">
+                                    <span class="text-cyan-400 font-bold block mb-1" data-i18n="hospital_nabd">مستشفى نبض الدولي - التجمع الخامس</span>
+                                    <span class="text-slate-400 block" data-i18n="hospital_address">شارع التسعين الشمالي، القطاع الطبي، عيادة رقم 402</span>
+                                </div>
+                                <div class="p-3 rounded-xl bg-slate-900/60 border border-white/5">
+                                    <span class="text-teal-400 font-bold block mb-1" data-i18n="schedule_title">مواعيد الاستشارات المجدولة</span>
+                                    <span class="text-slate-400 block" data-i18n="schedule_days">الأحد، الثلاثاء، الخميس (5:00 م - 10:00 م)</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="pt-4">
+                            <a href="https://maps.google.com" target="_blank" class="w-full py-2.5 px-3 rounded-xl bg-cyan-600/20 hover:bg-cyan-600/30 border border-cyan-500/30 text-cyan-300 text-xs font-bold flex items-center justify-center gap-1.5 transition-all">
+                                <span class="material-symbols-outlined text-sm">map</span>
+                                <span data-i18n="open_maps">فتح الموقع على خرائط جوجل</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- NFC Technology Explainer Card for Visitors -->
+                <div class="glass-panel rounded-2xl p-6 border border-cyan-500/20 flex flex-col sm:flex-row items-center justify-between gap-5">
+                    <div class="flex items-center gap-4">
+                        <div class="w-14 h-14 rounded-2xl bg-gradient-to-tr from-cyan-600 to-teal-500 flex items-center justify-center shadow-lg shadow-cyan-500/30 shrink-0">
+                            <span class="material-symbols-outlined text-3xl text-slate-950 font-bold">nfc</span>
+                        </div>
+                        <div>
+                            <h4 class="text-base font-bold text-white" data-i18n="nfc_how_title">كيف تعمل بطاقة نبض الذكية عبر NFC؟</h4>
+                            <p class="text-xs text-slate-300 mt-1 max-w-xl" data-i18n="nfc_how_desc">
+                                هذه البطاقة مزودة بشريحة لاسلكية ذكية مشفرة. بمجرد ملامستها لأي هاتف ذكي، يفتح هذا الرابط الموثق مباشرة دون الحاجة لتثبيت أي تطبيق، مع تقسيم تلقائي للبيانات العامة، والبيانات المشفرة المحمية بكلمة مرور، والشهادات السارية الموثقة دورياً.
+                            </p>
+                        </div>
+                    </div>
+                    <button onclick="triggerNfcTapModal()" class="px-5 py-2.5 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-extrabold text-xs flex items-center gap-2 shadow-lg shadow-cyan-500/20 shrink-0 transition-all active:scale-95">
+                        <span class="material-symbols-outlined text-sm">play_arrow</span>
+                        <span data-i18n="test_flow">تجربة محاكاة التفاعل</span>
+                    </button>
+                </div>
+            </section>
+
+
+            <!-- ========================================================================= -->
+            <!-- PARTITION 2: الخزنة الخاصة (PRIVATE VAULT - PASSWORD PROTECTED) -->
+            <!-- ========================================================================= -->
+            <section id="partition-private" class="partition-content hidden flex-col gap-6">
+
+                <!-- Lock Screen (shown if vault is locked) -->
+                <div id="vaultLockScreen" class="glass-panel rounded-3xl p-8 sm:p-12 text-center flex flex-col items-center justify-center relative overflow-hidden border border-amber-500/30">
+                    <div class="w-20 h-20 rounded-3xl bg-amber-500/10 border-2 border-amber-500/40 text-amber-400 flex items-center justify-center mb-5 animate-pulse">
+                        <span class="material-symbols-outlined text-4xl">enhanced_encryption</span>
+                    </div>
+
+                    <h2 class="text-2xl sm:text-3xl font-bold text-white mb-2" data-i18n="vault_locked_title">الخزنة المشفرة للمعلومات الخاصة</h2>
+                    <p class="text-slate-300 text-xs sm:text-sm max-w-md mb-6 leading-relaxed" data-i18n="vault_locked_desc">
+                        هذا البارتيشن مخصص للمعلومات السرية، مثل الرقم القومي، بطاقة التأمين الصحي، الملف الطبي التفصيلي، والمستندات المشفرة. يرجى إدخال رمز الحماية (PIN) لفتح الخزنة.
+                    </p>
+
+                    <!-- PIN Input Form -->
+                    <div class="w-full max-w-xs space-y-4">
+                        <!-- Dots indicator -->
+                        <div class="flex items-center justify-center gap-3 py-2" id="pinDotsContainer">
+                            <span class="w-4 h-4 rounded-full border-2 border-amber-400/60 bg-transparent transition-all pin-dot" id="dot-0"></span>
+                            <span class="w-4 h-4 rounded-full border-2 border-amber-400/60 bg-transparent transition-all pin-dot" id="dot-1"></span>
+                            <span class="w-4 h-4 rounded-full border-2 border-amber-400/60 bg-transparent transition-all pin-dot" id="dot-2"></span>
+                            <span class="w-4 h-4 rounded-full border-2 border-amber-400/60 bg-transparent transition-all pin-dot" id="dot-3"></span>
+                        </div>
+
+                        <!-- Numeric Keypad for realistic mobile PIN entry -->
+                        <div class="grid grid-cols-3 gap-2 pt-2">
+                            <button onclick="pressPinKey('1')" class="h-12 rounded-xl bg-slate-800/80 hover:bg-slate-700 active:scale-95 text-lg font-bold font-mono text-white border border-white/10 transition-all">1</button>
+                            <button onclick="pressPinKey('2')" class="h-12 rounded-xl bg-slate-800/80 hover:bg-slate-700 active:scale-95 text-lg font-bold font-mono text-white border border-white/10 transition-all">2</button>
+                            <button onclick="pressPinKey('3')" class="h-12 rounded-xl bg-slate-800/80 hover:bg-slate-700 active:scale-95 text-lg font-bold font-mono text-white border border-white/10 transition-all">3</button>
+                            
+                            <button onclick="pressPinKey('4')" class="h-12 rounded-xl bg-slate-800/80 hover:bg-slate-700 active:scale-95 text-lg font-bold font-mono text-white border border-white/10 transition-all">4</button>
+                            <button onclick="pressPinKey('5')" class="h-12 rounded-xl bg-slate-800/80 hover:bg-slate-700 active:scale-95 text-lg font-bold font-mono text-white border border-white/10 transition-all">5</button>
+                            <button onclick="pressPinKey('6')" class="h-12 rounded-xl bg-slate-800/80 hover:bg-slate-700 active:scale-95 text-lg font-bold font-mono text-white border border-white/10 transition-all">6</button>
+                            
+                            <button onclick="pressPinKey('7')" class="h-12 rounded-xl bg-slate-800/80 hover:bg-slate-700 active:scale-95 text-lg font-bold font-mono text-white border border-white/10 transition-all">7</button>
+                            <button onclick="pressPinKey('8')" class="h-12 rounded-xl bg-slate-800/80 hover:bg-slate-700 active:scale-95 text-lg font-bold font-mono text-white border border-white/10 transition-all">8</button>
+                            <button onclick="pressPinKey('9')" class="h-12 rounded-xl bg-slate-800/80 hover:bg-slate-700 active:scale-95 text-lg font-bold font-mono text-white border border-white/10 transition-all">9</button>
+                            
+                            <button onclick="simulateBiometricUnlock()" class="h-12 rounded-xl bg-cyan-950/80 hover:bg-cyan-900/80 active:scale-95 text-cyan-400 border border-cyan-500/30 flex items-center justify-center transition-all" title="بصمة الإصبع أو الوجه">
+                                <span class="material-symbols-outlined text-xl">fingerprint</span>
+                            </button>
+                            <button onclick="pressPinKey('0')" class="h-12 rounded-xl bg-slate-800/80 hover:bg-slate-700 active:scale-95 text-lg font-bold font-mono text-white border border-white/10 transition-all">0</button>
+                            <button onclick="deletePinKey()" class="h-12 rounded-xl bg-slate-800/80 hover:bg-slate-700 active:scale-95 text-rose-400 border border-white/10 flex items-center justify-center transition-all" title="حذف">
+                                <span class="material-symbols-outlined text-xl">backspace</span>
+                            </button>
+                        </div>
+
+                        <!-- Feedback Message -->
+                        <div id="pinErrorMsg" class="h-5 text-rose-400 text-xs font-bold transition-all opacity-0">
+                            رمز الحماية غير صحيح! حاول مجددًا
+                        </div>
+
+                        <!-- Demo Hint Badge -->
+                        <div class="p-2.5 rounded-xl bg-slate-900/80 border border-amber-500/20 text-xs text-amber-300 flex items-center justify-between">
+                            <span class="flex items-center gap-1.5">
+                                <span class="material-symbols-outlined text-sm">info</span>
+                                <span data-i18n="demo_pin_hint">رمز تجريبي للعرض:</span>
+                            </span>
+                            <button onclick="fillDemoPin()" class="font-mono font-bold bg-amber-500/20 text-amber-300 hover:bg-amber-500/30 px-2 py-0.5 rounded border border-amber-500/30 text-xs transition-all">
+                                1234 (انقر للإدخال الفوري)
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Unlocked Private Vault Content (revealed upon correct PIN) -->
+                <div id="vaultUnlockedContent" class="hidden flex-col gap-6">
+                    
+                    <!-- Unlock Status Banner -->
+                    <div class="glass-card rounded-2xl p-4 border border-emerald-500/40 bg-gradient-to-r from-emerald-950/60 to-slate-900/80 flex items-center justify-between">
+                        <div class="flex items-center gap-3">
+                            <span class="w-10 h-10 rounded-xl bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 flex items-center justify-center shrink-0">
+                                <span class="material-symbols-outlined text-xl">lock_open_right</span>
+                            </span>
+                            <div>
+                                <h4 class="text-sm font-bold text-emerald-300 flex items-center gap-1.5">
+                                    <span data-i18n="vault_unlocked">تم فتح الخزنة الخاصة بنجاح</span>
+                                    <span class="text-[10px] bg-emerald-500/20 text-emerald-400 px-2 py-0.5 rounded-full font-mono">AES-256</span>
+                                </h4>
+                                <p class="text-[11px] text-slate-300">
+                                    <span data-i18n="auto_lock_text">ستقفل الخزنة تلقائياً للحفاظ على الخصوصية بعد: </span>
+                                    <span id="autoLockTimer" class="font-mono text-cyan-300 font-bold">02:00</span>
+                                </p>
+                            </div>
+                        </div>
+                        <button onclick="lockVault()" class="px-3.5 py-1.5 rounded-xl bg-rose-500/20 hover:bg-rose-500/30 border border-rose-500/30 text-rose-300 text-xs font-bold flex items-center gap-1.5 transition-all active:scale-95">
+                            <span class="material-symbols-outlined text-sm">lock</span>
+                            <span data-i18n="lock_now">قفل الخزنة الآن</span>
+                        </button>
+                    </div>
+
+                    <!-- Private Categories Grid -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                        
+                        <!-- 1. Confidential Personal Identification -->
+                        <div class="glass-panel rounded-2xl p-6 border border-white/10 space-y-4">
+                            <div class="flex items-center justify-between border-b border-white/10 pb-3">
+                                <h3 class="text-base font-bold text-white flex items-center gap-2">
+                                    <span class="material-symbols-outlined text-cyan-400">id_card</span>
+                                    <span data-i18n="private_id_title">بيانات الهوية الشخصية والرسمية</span>
+                                </h3>
+                                <span class="text-[10px] bg-cyan-950 text-cyan-300 border border-cyan-800 px-2 py-0.5 rounded-md" data-i18n="confidential">سري للغاية</span>
+                            </div>
+
+                            <div class="space-y-3 text-xs">
+                                <div class="flex items-center justify-between p-2.5 rounded-xl bg-slate-900/60 border border-white/5">
+                                    <span class="text-slate-400" data-i18n="national_id">الرقم القومي (مصر):</span>
+                                    <div class="flex items-center gap-2">
+                                        <span class="font-mono text-white font-bold" id="nationalIdVal">29108150109942</span>
+                                        <button onclick="copyToClipboard('29108150109942')" class="text-cyan-400 hover:text-cyan-300" title="نسخ">
+                                            <span class="material-symbols-outlined text-sm">content_copy</span>
+                                        </button>
+                                    </div>
+                                </div>
+
+                                <div class="flex items-center justify-between p-2.5 rounded-xl bg-slate-900/60 border border-white/5">
+                                    <span class="text-slate-400" data-i18n="passport_num">رقم جواز السفر:</span>
+                                    <div class="flex items-center gap-2">
+                                        <span class="font-mono text-white font-bold">A28941077 (جمهورية مصر العربية)</span>
+                                        <button onclick="copyToClipboard('A28941077')" class="text-cyan-400 hover:text-cyan-300" title="نسخ">
+                                            <span class="material-symbols-outlined text-sm">content_copy</span>
+                                        </button>
+                                    </div>
+                                </div>
+
+                                <div class="flex items-center justify-between p-2.5 rounded-xl bg-slate-900/60 border border-white/5">
+                                    <span class="text-slate-400" data-i18n="dob">تاريخ الميلاد:</span>
+                                    <span class="font-mono text-white">15 أغسطس 1991 (35 سنة)</span>
+                                </div>
+
+                                <div class="flex items-center justify-between p-2.5 rounded-xl bg-slate-900/60 border border-white/5">
+                                    <span class="text-slate-400" data-i18n="home_address">العنوان السكني المسجل:</span>
+                                    <span class="text-white text-end max-w-[200px]">فيلا 12، حي البنفسج 4، التجمع الأول، القاهرة الجديدة</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 2. Private Health Insurance Policy -->
+                        <div class="glass-panel rounded-2xl p-6 border border-white/10 space-y-4">
+                            <div class="flex items-center justify-between border-b border-white/10 pb-3">
+                                <h3 class="text-base font-bold text-white flex items-center gap-2">
+                                    <span class="material-symbols-outlined text-emerald-400">health_and_safety</span>
+                                    <span data-i18n="insurance_title">وثيقة التأمين الطبي الشامل</span>
+                                </h3>
+                                <span class="text-[10px] bg-emerald-950 text-emerald-300 border border-emerald-800 px-2 py-0.5 rounded-md" data-i18n="ins_active">ساري المفعول</span>
+                            </div>
+
+                            <div class="space-y-3 text-xs">
+                                <div class="flex items-center justify-between p-2.5 rounded-xl bg-slate-900/60 border border-white/5">
+                                    <span class="text-slate-400" data-i18n="ins_company">شركة التأمين:</span>
+                                    <span class="text-white font-bold">بوبا الدولية للرعاية الصحية (Bupa Global)</span>
+                                </div>
+
+                                <div class="flex items-center justify-between p-2.5 rounded-xl bg-slate-900/60 border border-white/5">
+                                    <span class="text-slate-400" data-i18n="ins_policy">رقم البوليصة / العضوية:</span>
+                                    <div class="flex items-center gap-2">
+                                        <span class="font-mono text-white font-bold">BUPA-EG-VIP-99014</span>
+                                        <button onclick="copyToClipboard('BUPA-EG-VIP-99014')" class="text-cyan-400 hover:text-cyan-300" title="نسخ">
+                                            <span class="material-symbols-outlined text-sm">content_copy</span>
+                                        </button>
+                                    </div>
+                                </div>
+
+                                <div class="flex items-center justify-between p-2.5 rounded-xl bg-slate-900/60 border border-white/5">
+                                    <span class="text-slate-400" data-i18n="ins_tier">فئة التغطية:</span>
+                                    <span class="text-amber-400 font-bold">Elite Worldwide Tier (تحمل 0%)</span>
+                                </div>
+
+                                <div class="flex items-center justify-between p-2.5 rounded-xl bg-slate-900/60 border border-white/5">
+                                    <span class="text-slate-400" data-i18n="ins_expiry">تاريخ انتهاء البوليصة:</span>
+                                    <span class="font-mono text-emerald-400">31 ديسمبر 2026</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 3. Confidential Medical History & Prescriptions -->
+                        <div class="glass-panel rounded-2xl p-6 border border-white/10 space-y-4">
+                            <div class="flex items-center justify-between border-b border-white/10 pb-3">
+                                <h3 class="text-base font-bold text-white flex items-center gap-2">
+                                    <span class="material-symbols-outlined text-teal-400">medical_information</span>
+                                    <span data-i18n="medical_history_title">السجل الطبي والجرعات الدوائية السرية</span>
+                                </h3>
+                                <span class="text-[10px] bg-teal-950 text-teal-300 border border-teal-800 px-2 py-0.5 rounded-md" data-i18n="updated_recent">محدث قبل أسبوع</span>
+                            </div>
+
+                            <div class="space-y-3 text-xs text-slate-300">
+                                <div class="p-2.5 rounded-xl bg-slate-900/60 border border-white/5">
+                                    <span class="text-slate-400 block mb-1 font-semibold" data-i18n="chronic_cond">الأمراض المزمنة والملاحظات:</span>
+                                    <span class="text-white">ارتفاع طفيف في ضغط الدم التوتري (Stage 1)، لا توجد أمراض سكري أو تنفسية.</span>
+                                </div>
+
+                                <div class="p-2.5 rounded-xl bg-slate-900/60 border border-white/5">
+                                    <span class="text-slate-400 block mb-1 font-semibold" data-i18n="meds_daily">الأدوية الدورية والجرعات:</span>
+                                    <span class="text-white font-mono">Concor 2.5mg (حبة صباحاً بعد الإفطار)</span>
+                                </div>
+
+                                <div class="p-2.5 rounded-xl bg-slate-900/60 border border-white/5">
+                                    <span class="text-slate-400 block mb-1 font-semibold" data-i18n="doctor_in_charge">طبيب الأسرة المشرف:</span>
+                                    <span class="text-white">أ.د. حسام موافي - هاتف: +20 122 345 6789</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 4. Confidential Encrypted Attachments -->
+                        <div class="glass-panel rounded-2xl p-6 border border-white/10 space-y-4">
+                            <div class="flex items-center justify-between border-b border-white/10 pb-3">
+                                <h3 class="text-base font-bold text-white flex items-center gap-2">
+                                    <span class="material-symbols-outlined text-indigo-400">folder_zip</span>
+                                    <span data-i18n="encrypted_docs_title">الملفات والمستندات المشفرة المرفقة</span>
+                                </h3>
+                                <span class="text-[10px] bg-indigo-950 text-indigo-300 border border-indigo-800 px-2 py-0.5 rounded-md">3 ملفات</span>
+                            </div>
+
+                            <div class="space-y-2.5 text-xs">
+                                <div class="flex items-center justify-between p-2.5 rounded-xl bg-slate-900/60 border border-white/5 hover:border-cyan-500/30 transition-all">
+                                    <div class="flex items-center gap-2.5">
+                                        <span class="material-symbols-outlined text-rose-400 text-lg">picture_as_pdf</span>
+                                        <div>
+                                            <span class="text-white font-bold block" data-i18n="doc_comprehensive">تقرير الفحص السنوي الشامل 2026.pdf</span>
+                                            <span class="text-slate-400 text-[10px]">2.4 MB • مشفر برمز خاص</span>
+                                        </div>
+                                    </div>
+                                    <button onclick="previewPrivateDoc('تقرير الفحص السنوي الشامل 2026.pdf')" class="px-2.5 py-1 rounded-lg bg-cyan-600/20 text-cyan-300 border border-cyan-500/30 font-bold hover:bg-cyan-600/30 transition-all">
+                                        <span data-i18n="btn_preview">معاينة</span>
+                                    </button>
+                                </div>
+
+                                <div class="flex items-center justify-between p-2.5 rounded-xl bg-slate-900/60 border border-white/5 hover:border-cyan-500/30 transition-all">
+                                    <div class="flex items-center gap-2.5">
+                                        <span class="material-symbols-outlined text-emerald-400 text-lg">image</span>
+                                        <div>
+                                            <span class="text-white font-bold block" data-i18n="doc_insurance_card">صورة بطاقة التأمين الطبي الرقمية.png</span>
+                                            <span class="text-slate-400 text-[10px]">1.1 MB • وجهان عالي الدقة</span>
+                                        </div>
+                                    </div>
+                                    <button onclick="previewPrivateDoc('صورة بطاقة التأمين الطبي الرقمية.png')" class="px-2.5 py-1 rounded-lg bg-cyan-600/20 text-cyan-300 border border-cyan-500/30 font-bold hover:bg-cyan-600/30 transition-all">
+                                        <span data-i18n="btn_preview">معاينة</span>
+                                    </button>
+                                </div>
+
+                                <div class="flex items-center justify-between p-2.5 rounded-xl bg-slate-900/60 border border-white/5 hover:border-cyan-500/30 transition-all">
+                                    <div class="flex items-center gap-2.5">
+                                        <span class="material-symbols-outlined text-cyan-400 text-lg">description</span>
+                                        <div>
+                                            <span class="text-white font-bold block" data-i18n="doc_contract">عقد الاستشارات الطبية الحصري نبض.pdf</span>
+                                            <span class="text-slate-400 text-[10px]">4.8 MB • موثق إلكترونياً</span>
+                                        </div>
+                                    </div>
+                                    <button onclick="previewPrivateDoc('عقد الاستشارات الطبية الحصري نبض.pdf')" class="px-2.5 py-1 rounded-lg bg-cyan-600/20 text-cyan-300 border border-cyan-500/30 font-bold hover:bg-cyan-600/30 transition-all">
+                                        <span data-i18n="btn_preview">معاينة</span>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+            </section>
+
+
+            <!-- ========================================================================= -->
+            <!-- PARTITION 3: الشهادات والوثائق السارية (ACTIVE CERTIFICATES) -->
+            <!-- ========================================================================= -->
+            <section id="partition-certificates" class="partition-content hidden flex-col gap-6">
+
+                <!-- Section Summary Card -->
+                <div class="glass-panel rounded-2xl p-6 border border-emerald-500/30 flex flex-col sm:flex-row items-center justify-between gap-4">
+                    <div class="flex items-center gap-4">
+                        <div class="w-12 h-12 rounded-2xl bg-emerald-500/20 text-emerald-400 border border-emerald-500/40 flex items-center justify-center shrink-0">
+                            <span class="material-symbols-outlined text-3xl">verified</span>
+                        </div>
+                        <div>
+                            <h2 class="text-lg font-bold text-white flex items-center gap-2">
+                                <span data-i18n="certs_title">سجل الشهادات والاعتمادات السارية الرسمية</span>
+                                <span class="text-xs bg-emerald-500/20 text-emerald-300 px-2.5 py-0.5 rounded-full font-bold">4 شهادات معتمدة</span>
+                            </h2>
+                            <p class="text-xs text-slate-300 mt-1" data-i18n="certs_subtitle">جميع الشهادات مرتبطة بسجلات رقمية موثقة ومعتمدة من الهيئات الرسمية</p>
+                        </div>
+                    </div>
+
+                    <button onclick="switchPartition('validity')" class="px-4 py-2 rounded-xl bg-cyan-500/20 hover:bg-cyan-500/30 text-cyan-300 border border-cyan-500/30 text-xs font-bold flex items-center gap-1.5 transition-all">
+                        <span class="material-symbols-outlined text-sm">schedule</span>
+                        <span data-i18n="check_validity_flow">إدارة مدة الصلاحية والتجديد</span>
+                    </button>
+                </div>
+
+                <!-- Certificates List -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-5" id="certificatesContainer">
+                    <!-- Populated dynamically and statically -->
+                </div>
+
+            </section>
+
+
+            <!-- ========================================================================= -->
+            <!-- PARTITION 4: نظام مدة الصلاحية والتجديد الدوري الموثق (CLAUDE'S IDEA) -->
+            <!-- ========================================================================= -->
+            <section id="partition-validity" class="partition-content hidden flex-col gap-6">
+
+                <!-- Hero Idea Explainer Card -->
+                <div class="glass-panel rounded-2xl p-6 border border-cyan-500/30 bg-gradient-to-r from-[#00284d] to-[#001c37] relative overflow-hidden">
+                    <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 relative z-10">
+                        <div class="flex items-center gap-3.5">
+                            <div class="w-12 h-12 rounded-2xl bg-cyan-500/20 text-cyan-300 border border-cyan-500/40 flex items-center justify-center shrink-0">
+                                <span class="material-symbols-outlined text-3xl">hourglass_top</span>
+                            </div>
+                            <div>
+                                <h3 class="text-lg font-bold text-white flex items-center gap-2">
+                                    <span data-i18n="val_engine_title">نظام الصلاحية الزمنية والتجديد الموثق الدوري</span>
+                                    <span class="text-[10px] bg-cyan-500 text-slate-950 px-2 py-0.5 rounded font-extrabold uppercase">فكرة كلود الذكية</span>
+                                </h3>
+                                <p class="text-xs text-slate-300 mt-1 max-w-xl" data-i18n="val_engine_desc">
+                                    تمنح كل شهادة مدة صلاحية محددة. يراقب النظام الوقت المتبقي، ويطلق تنبيهاً عند الاقتراب من الانتهاء، ويتيح تجديد الصلاحية فوراً بشهادات معتمدة وأرقام توثيق رقمية جديدة.
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Demo Fast-Forward Simulation Controller -->
+                        <div class="p-3 rounded-xl bg-slate-900/90 border border-cyan-500/30 space-y-2 w-full sm:w-auto">
+                            <span class="text-[11px] font-bold text-cyan-300 block flex items-center gap-1">
+                                <span class="material-symbols-outlined text-xs">tune</span>
+                                <span data-i18n="simulator_controls">أدوات محاكاة الوقت والتجديد:</span>
+                            </span>
+                            <div class="flex flex-wrap gap-1.5">
+                                <button onclick="fastForwardDays(15)" class="px-2.5 py-1 rounded bg-slate-800 hover:bg-slate-700 text-[11px] font-bold text-slate-200 border border-white/10 active:scale-95 transition-all">
+                                    +15 يوم
+                                </button>
+                                <button onclick="simulateExpiringSoon()" class="px-2.5 py-1 rounded bg-amber-500/20 hover:bg-amber-500/30 text-[11px] font-bold text-amber-300 border border-amber-500/30 active:scale-95 transition-all" title="اجعلها تشارف على الانتهاء">
+                                    شارفت على الانتهاء
+                                </button>
+                                <button onclick="simulateExpired()" class="px-2.5 py-1 rounded bg-rose-500/20 hover:bg-rose-500/30 text-[11px] font-bold text-rose-300 border border-rose-500/30 active:scale-95 transition-all" title="اجعلها تنتهي لاختبار التجديد">
+                                    انتهت الصلاحية
+                                </button>
+                                <button onclick="resetAllValidity()" class="px-2.5 py-1 rounded bg-teal-500/20 hover:bg-teal-500/30 text-[11px] font-bold text-teal-300 border border-teal-500/30 active:scale-95 transition-all" title="إعادة ضبط">
+                                    <span class="material-symbols-outlined text-xs align-middle">restart_alt</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Live Validity Tracker for Featured Primary Certificate -->
+                <div class="glass-panel rounded-2xl p-6 sm:p-8 border border-white/10 space-y-6" id="primaryCertTrackerCard">
+                    <!-- Top Info -->
+                    <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+                        <div>
+                            <span class="text-xs text-cyan-400 font-bold block mb-1" data-i18n="featured_cert">الشهادة الأساسية قيد المراقبة</span>
+                            <h3 class="text-xl font-bold text-white" id="trackerCertTitle">ترخيص مزاولة المهنة الطبية الاستشاري</h3>
+                            <p class="text-xs text-slate-400 mt-0.5">وزارة الصحة والسكان المصرية • كود القيد: MOH-EGY-99420</p>
+                        </div>
+                        <div id="trackerStatusBadge">
+                            <!-- Injected dynamically -->
+                        </div>
+                    </div>
+
+                    <!-- Progress Bar & Countdown Display -->
+                    <div class="space-y-3">
+                        <div class="flex items-center justify-between text-xs font-semibold">
+                            <span class="text-slate-400" data-i18n="validity_remaining">نسبة الصلاحية المتبقية:</span>
+                            <span id="trackerPercentLabel" class="font-mono text-cyan-400 font-bold">78%</span>
+                        </div>
+                        <!-- Progress bar -->
+                        <div class="w-full h-3 rounded-full bg-slate-900 border border-white/10 overflow-hidden relative">
+                            <div id="trackerProgressBar" class="h-full bg-gradient-to-r from-emerald-500 to-cyan-400 rounded-full transition-all duration-700" style="width: 78%;"></div>
+                        </div>
+                        
+                        <!-- Breakdown of Days / Hours / Minutes -->
+                        <div class="grid grid-cols-4 gap-2 pt-2 text-center">
+                            <div class="p-3 rounded-xl bg-slate-900/70 border border-white/5">
+                                <span class="text-xl sm:text-2xl font-bold font-mono text-white block" id="countdownDays">285</span>
+                                <span class="text-[10px] text-slate-400" data-i18n="days">يوم</span>
+                            </div>
+                            <div class="p-3 rounded-xl bg-slate-900/70 border border-white/5">
+                                <span class="text-xl sm:text-2xl font-bold font-mono text-white block" id="countdownHours">14</span>
+                                <span class="text-[10px] text-slate-400" data-i18n="hours">ساعة</span>
+                            </div>
+                            <div class="p-3 rounded-xl bg-slate-900/70 border border-white/5">
+                                <span class="text-xl sm:text-2xl font-bold font-mono text-white block" id="countdownMinutes">42</span>
+                                <span class="text-[10px] text-slate-400" data-i18n="minutes">دقيقة</span>
+                            </div>
+                            <div class="p-3 rounded-xl bg-slate-900/70 border border-white/5">
+                                <span class="text-xl sm:text-2xl font-bold font-mono text-cyan-400 block" id="countdownSeconds">19</span>
+                                <span class="text-[10px] text-slate-400" data-i18n="seconds">ثانية</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- User Configuration of Duration (اليوزر يكون عامل مدة معينة للصلاحية) -->
+                    <div class="p-4 rounded-xl bg-slate-900/60 border border-white/10 space-y-3">
+                        <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2">
+                            <div>
+                                <h4 class="text-sm font-bold text-white flex items-center gap-1.5">
+                                    <span class="material-symbols-outlined text-base text-cyan-400">tune</span>
+                                    <span data-i18n="set_custom_duration">تخصيص مدة الصلاحية الدورية (خيارات المالك):</span>
+                                </h4>
+                                <p class="text-[11px] text-slate-400" data-i18n="set_custom_sub">حدد دورة إعادة التحقق التي تناسب نوع الاعتماد</p>
+                            </div>
+
+                            <!-- Duration Select Pills -->
+                            <div class="flex flex-wrap gap-2">
+                                <button onclick="setCertDuration(30)" class="duration-pill px-3 py-1 rounded-lg text-xs font-bold border border-white/10 bg-slate-800 text-slate-300 hover:bg-slate-700 transition-all">
+                                    30 يوم (تجريبي)
+                                </button>
+                                <button onclick="setCertDuration(180)" class="duration-pill px-3 py-1 rounded-lg text-xs font-bold border border-white/10 bg-slate-800 text-slate-300 hover:bg-slate-700 transition-all">
+                                    6 أشهر
+                                </button>
+                                <button onclick="setCertDuration(365)" class="duration-pill px-3 py-1 rounded-lg text-xs font-bold border border-cyan-500/50 bg-cyan-950 text-cyan-300 active-pill transition-all">
+                                    سنة كاملة (موصى به)
+                                </button>
+                                <button onclick="setCertDuration(730)" class="duration-pill px-3 py-1 rounded-lg text-xs font-bold border border-white/10 bg-slate-800 text-slate-300 hover:bg-slate-700 transition-all">
+                                    سنتين
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Action: Renew Certificate with New Certified Attestation -->
+                    <div class="flex flex-col sm:flex-row items-center justify-between gap-4 pt-4 border-t border-white/10">
+                        <div class="flex items-center gap-2 text-xs text-slate-300">
+                            <span class="material-symbols-outlined text-base text-emerald-400">history_edu</span>
+                            <span data-i18n="last_renewed_on">آخر توثيق دوري ناجح: </span>
+                            <span class="font-mono text-white font-bold" id="lastRenewedDate">15 يناير 2026</span>
+                        </div>
+
+                        <button onclick="openRenewalModal('ترخيص مزاولة المهنة الطبية الاستشاري')" class="w-full sm:w-auto px-6 py-3 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-400 hover:to-teal-400 text-slate-950 font-extrabold text-xs sm:text-sm flex items-center justify-center gap-2 shadow-lg shadow-emerald-500/20 transition-all active:scale-95">
+                            <span class="material-symbols-outlined text-lg font-bold">verified</span>
+                            <span data-i18n="btn_renew_cert">طلب تجديد وتوثيق الشهادة الآن</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Renewal Audit Log (سجل تاريخ التجديدات الموثقة) -->
+                <div class="glass-panel rounded-2xl p-6 border border-white/10 space-y-4">
+                    <div class="flex items-center justify-between border-b border-white/10 pb-3">
+                        <h3 class="text-base font-bold text-white flex items-center gap-2">
+                            <span class="material-symbols-outlined text-cyan-400">assignment_turned_in</span>
+                            <span data-i18n="audit_log_title">سجل التجديدات والتوثيقات الدورية السابقة</span>
+                        </h3>
+                        <span class="text-xs text-slate-400 font-mono" id="auditCount">3 عمليات موثقة</span>
+                    </div>
+
+                    <div class="space-y-2.5 text-xs" id="auditLogList">
+                        <!-- Audit entries dynamically populated -->
+                    </div>
+                </div>
+
+            </section>
+
+        </main>
+        
+        <!-- Bottom Minimal Footer -->
+        <footer class="mt-8 text-center text-xs text-slate-500 space-y-1">
+            <p>منظومة نبض للرعاية الصحية والتحقق عبر شريحة NFC الذكية • NABD Platform © 2026</p>
+            <p class="text-[11px] text-slate-600 font-mono">Secured with Cryptographic Credential Proofs & Hardware NFC Links</p>
+        </footer>
+
+    </div>
+
+
+    <!-- ========================================================================= -->
+    <!-- MODALS & POPUPS -->
+    <!-- ========================================================================= -->
+
+    <!-- 1. NFC TAP SIMULATOR MODAL -->
+    <div id="nfcTapModal" class="fixed inset-0 bg-slate-950/80 backdrop-blur-md z-50 flex items-center justify-center p-4 hidden">
+        <div class="glass-panel rounded-3xl max-w-md w-full p-6 sm:p-8 text-center relative border border-cyan-500/40 shadow-2xl shadow-cyan-500/20">
+            <!-- Close -->
+            <button onclick="closeNfcTapModal()" class="absolute top-4 right-4 text-slate-400 hover:text-white p-1 rounded-full">
+                <span class="material-symbols-outlined">close</span>
+            </button>
+
+            <!-- Pulsing NFC Animation -->
+            <div class="relative w-28 h-28 mx-auto my-4 flex items-center justify-center">
+                <div class="absolute inset-0 rounded-full border-2 border-cyan-400/40 animate-nfc-ripple"></div>
+                <div class="absolute inset-2 rounded-full border-2 border-teal-400/50 animate-nfc-ripple" style="animation-delay: 0.6s;"></div>
+                <div class="w-16 h-16 rounded-2xl bg-gradient-to-tr from-cyan-500 to-teal-400 flex items-center justify-center shadow-lg shadow-cyan-500/50 z-10 animate-float">
+                    <span class="material-symbols-outlined text-4xl text-slate-950">contactless</span>
+                </div>
+            </div>
+
+            <h3 class="text-xl font-bold text-white mb-2" data-i18n="nfc_sim_title">محاكاة قراءة بطاقة NFC</h3>
+            <p class="text-xs text-slate-300 leading-relaxed mb-5" data-i18n="nfc_sim_desc">
+                عند اقتراب الهاتف الذكي لمسافة 2 سم من بطاقة نبض الذكية، يتم قراءة الرابط الموثق فوراً وفتح هذا التطبيق.
+            </p>
+
+            <!-- Real-time Chip Data -->
+            <div class="p-3.5 rounded-xl bg-slate-900/90 border border-white/10 text-start space-y-1.5 font-mono text-xs text-slate-300 mb-6">
+                <div class="flex justify-between"><span class="text-slate-400">Protocol:</span> <span class="text-cyan-300 font-bold">ISO/IEC 14443-A</span></div>
+                <div class="flex justify-between"><span class="text-slate-400">UID:</span> <span class="text-emerald-400 font-bold">04:7F:A1:B2:99:42:01</span></div>
+                <div class="flex justify-between"><span class="text-slate-400">Target URL:</span> <span class="text-white truncate max-w-[200px]">nabd.app/card/9942</span></div>
+                <div class="flex justify-between"><span class="text-slate-400">Payload Hash:</span> <span class="text-amber-400">e82a9f...31bc</span></div>
+            </div>
+
+            <button onclick="executeSimulatedTap()" class="w-full py-3 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-extrabold text-sm flex items-center justify-center gap-2 shadow-lg shadow-cyan-500/25 active:scale-95 transition-all">
+                <span class="material-symbols-outlined text-base">sensors</span>
+                <span data-i18n="btn_tap_card">إتمام التلامس وقراءة الشريحة</span>
+            </button>
+        </div>
+    </div>
+
+
+    <!-- 2. RENEWAL & RE-VERIFICATION WIZARD MODAL (CLAUDE'S PERIODIC RENEWAL SYSTEM) -->
+    <div id="renewalWizardModal" class="fixed inset-0 bg-slate-950/85 backdrop-blur-md z-50 flex items-center justify-center p-4 hidden">
+        <div class="glass-panel rounded-3xl max-w-lg w-full p-6 sm:p-8 relative border border-emerald-500/40 shadow-2xl shadow-emerald-500/20 text-start">
+            <!-- Close -->
+            <button onclick="closeRenewalModal()" class="absolute top-4 right-4 text-slate-400 hover:text-white p-1 rounded-full">
+                <span class="material-symbols-outlined">close</span>
+            </button>
+
+            <!-- Header -->
+            <div class="flex items-center gap-3 mb-5">
+                <div class="w-12 h-12 rounded-2xl bg-emerald-500/20 text-emerald-400 border border-emerald-500/40 flex items-center justify-center shrink-0">
+                    <span class="material-symbols-outlined text-2xl">autorenew</span>
+                </div>
+                <div>
+                    <h3 class="text-lg font-bold text-white" data-i18n="wizard_title">طلب تجديد دوري وتوثيق الشهادة</h3>
+                    <p class="text-xs text-slate-300" id="wizardCertTargetTitle">ترخيص مزاولة المهنة الاستشاري</p>
+                </div>
+            </div>
+
+            <!-- Steps form -->
+            <div class="space-y-4 text-xs" id="renewalWizardForm">
+                
+                <!-- Authority Selection -->
+                <div>
+                    <label class="block text-slate-300 font-bold mb-1.5" data-i18n="auth_label">جهة التوثيق والاعتماد المصدرة:</label>
+                    <select id="certifyingAuthoritySelect" class="w-full p-3 rounded-xl bg-slate-900 border border-white/10 text-white focus:border-cyan-400 outline-none">
+                        <option value="moh">وزارة الصحة والسكان المصرية (المجلس الصحي المصري)</option>
+                        <option value="syndicate">نقابة أطباء مصر (السجل الطبي الوطني)</option>
+                        <option value="gahar">الهيئة العامة للاعتماد والرقابة الصحية (GAHAR)</option>
+                        <option value="rcs">الكلية الملكية للجراحين (Royal College of Surgeons)</option>
+                    </select>
+                </div>
+
+                <!-- Validity Extension Duration Selection -->
+                <div>
+                    <label class="block text-slate-300 font-bold mb-1.5" data-i18n="validity_extend_label">مدة الصلاحية الجديدة المطلوبة:</label>
+                    <div class="grid grid-cols-3 gap-2">
+                        <button type="button" onclick="selectRenewalPeriod(180, this)" class="renewal-period-btn p-2.5 rounded-xl border border-white/10 bg-slate-900 text-center font-bold text-slate-300 hover:border-emerald-500/50">
+                            6 أشهر
+                        </button>
+                        <button type="button" onclick="selectRenewalPeriod(365, this)" class="renewal-period-btn p-2.5 rounded-xl border border-emerald-500 bg-emerald-950/60 text-center font-bold text-emerald-300">
+                            سنة كاملة
+                        </button>
+                        <button type="button" onclick="selectRenewalPeriod(730, this)" class="renewal-period-btn p-2.5 rounded-xl border border-white/10 bg-slate-900 text-center font-bold text-slate-300 hover:border-emerald-500/50">
+                            سنتين
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Simulation Checkboxes (Medical Examination, CME Hours) -->
+                <div class="p-3.5 rounded-xl bg-slate-900/70 border border-white/10 space-y-2">
+                    <span class="font-bold text-white block mb-1" data-i18n="req_title">متطلبات الاعتماد المنجزة:</span>
+                    <label class="flex items-center gap-2 text-slate-300 cursor-pointer">
+                        <input type="checkbox" checked class="rounded border-slate-700 text-emerald-500 focus:ring-0">
+                        <span data-i18n="req_1">استيفاء 40 ساعة تعليم طبي مستمر (CME Credits)</span>
+                    </label>
+                    <label class="flex items-center gap-2 text-slate-300 cursor-pointer">
+                        <input type="checkbox" checked class="rounded border-slate-700 text-emerald-500 focus:ring-0">
+                        <span data-i18n="req_2">اجتياز الفحص الطبي السنوي والصلاحية الإكلينيكية</span>
+                    </label>
+                    <label class="flex items-center gap-2 text-slate-300 cursor-pointer">
+                        <input type="checkbox" checked class="rounded border-slate-700 text-emerald-500 focus:ring-0">
+                        <span data-i18n="req_3">الربط المباشر مع المنظومة الوطنية للرقم القومي الصحي</span>
+                    </label>
+                </div>
+
+                <!-- Verification Hash Preview -->
+                <div class="p-3 rounded-xl bg-black/40 border border-white/5 font-mono text-[11px] text-slate-400">
+                    <div class="text-slate-500">Auto-Generated Digital Seal Hash:</div>
+                    <div class="text-cyan-400 truncate">sha256: 7d1a92e104f4a382c9748b9f029...</div>
+                </div>
+
+                <!-- Action Button -->
+                <button type="button" onclick="confirmCertificateRenewal()" id="submitRenewalBtn" class="w-full py-3.5 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-400 hover:to-teal-400 text-slate-950 font-extrabold text-sm flex items-center justify-center gap-2 shadow-lg shadow-emerald-500/25 active:scale-95 transition-all">
+                    <span class="material-symbols-outlined text-lg">verified</span>
+                    <span data-i18n="btn_confirm_renew">اعتماد وتوثيق التجديد فورا</span>
+                </button>
+            </div>
+
+            <!-- Loading / Processing state (hidden by default) -->
+            <div id="renewalProcessingState" class="hidden py-8 flex flex-col items-center justify-center text-center space-y-4">
+                <div class="w-14 h-14 rounded-full border-4 border-emerald-500/20 border-t-emerald-400 animate-spin"></div>
+                <div>
+                    <h4 class="text-base font-bold text-white" data-i18n="verifying_now">جاري الاتصال بالسجل الوطني وتوثيق الختم الرقمي...</h4>
+                    <p class="text-xs text-slate-400 mt-1">توليد شفرة التوثيق وربطها برمز الاستجابة السريعة (QR)</p>
+                </div>
+            </div>
+
+            <!-- Success State -->
+            <div id="renewalSuccessState" class="hidden py-6 flex flex-col items-center justify-center text-center space-y-4">
+                <div class="w-16 h-16 rounded-full bg-emerald-500/20 text-emerald-400 border-2 border-emerald-400 flex items-center justify-center animate-bounce">
+                    <span class="material-symbols-outlined text-4xl">check_circle</span>
+                </div>
+                <div>
+                    <h4 class="text-lg font-bold text-white" data-i18n="renew_success_title">تم تجديد وتوثيق الشهادة بنجاح!</h4>
+                    <p class="text-xs text-emerald-300 mt-1" id="renewSuccessSub">تم تمديد الصلاحية لـ سنة كاملة برقم اعتماد جديد</p>
+                </div>
+                <button onclick="finishRenewalSuccess()" class="px-6 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs transition-all">
+                    <span data-i18n="btn_back_to_portal">العودة للشهادات المحدثة</span>
+                </button>
+            </div>
+
+        </div>
+    </div>
+
+
+    <!-- 3. VIEW OFFICIAL CERTIFICATE PREVIEW MODAL -->
+    <div id="certPreviewModal" class="fixed inset-0 bg-slate-950/90 backdrop-blur-md z-50 flex items-center justify-center p-3 sm:p-4 hidden">
+        <div class="glass-panel rounded-3xl max-w-2xl w-full p-6 sm:p-8 relative border border-cyan-500/30 shadow-2xl flex flex-col max-h-[92vh] overflow-y-auto">
+            <!-- Close -->
+            <button onclick="closeCertPreviewModal()" class="absolute top-4 right-4 text-slate-400 hover:text-white p-1 rounded-full z-10">
+                <span class="material-symbols-outlined">close</span>
+            </button>
+
+            <!-- Certificate Printable Sheet Design -->
+            <div class="bg-gradient-to-b from-[#fbfdff] to-[#f0f6fa] text-slate-900 rounded-2xl p-6 sm:p-10 border-4 border-[#00284d] relative overflow-hidden shadow-xl" id="printableCertSheet">
+                <!-- Border Ornament -->
+                <div class="absolute inset-2 border-2 border-amber-600/30 rounded-xl pointer-events-none"></div>
+                <!-- Watermark Logo -->
+                <div class="absolute inset-0 flex items-center justify-center opacity-5 pointer-events-none">
+                    <span class="material-symbols-outlined text-[260px] text-cyan-900">favorite</span>
+                </div>
+
+                <!-- Header of certificate -->
+                <div class="flex items-center justify-between border-b-2 border-slate-300 pb-4 mb-6 relative z-10">
+                    <div class="text-start">
+                        <h4 class="text-xs font-bold text-slate-600">جمهورية مصر العربية</h4>
+                        <h5 class="text-xs font-bold text-slate-800" id="certModalAuthority">وزارة الصحة والسكان • المجلس الصحي المصري</h5>
+                    </div>
+                    <div class="w-12 h-12 rounded-full bg-cyan-900 text-cyan-300 flex items-center justify-center font-bold text-lg shadow">
+                        <span class="material-symbols-outlined">health_and_safety</span>
+                    </div>
+                    <div class="text-end font-mono text-[11px] text-slate-600">
+                        <div>REF: <span id="certModalRef" class="font-bold text-slate-900">NABD-MOH-9942</span></div>
+                        <div class="text-emerald-700 font-bold">STATUS: VERIFIED</div>
+                    </div>
+                </div>
+
+                <!-- Title & Body -->
+                <div class="text-center space-y-3 mb-6 relative z-10">
+                    <span class="text-xs font-bold text-amber-700 uppercase tracking-widest block">شهادة اعتماد وتوثيق مهني رسمي</span>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold text-[#002040]" id="certModalTitle">ترخيص مزاولة المهنة - استشاري جراحة قلب</h2>
+                    <p class="text-xs sm:text-sm text-slate-700 leading-relaxed max-w-lg mx-auto">
+                        تشهد الجهة المختصة بأن الطبيب المذكور أدناه مسجل ومقيد رسمياً ومصرح له بمزاولة الممارسات الطبية والجراحية المقررة وفقاً للقوانين واللوائح المنظمة.
+                    </p>
+                    <div class="py-2 inline-block">
+                        <span class="text-lg sm:text-xl font-bold text-slate-900 border-b-2 border-amber-500 pb-1 px-4" id="certModalRecipient">د. مارك رامي الجيزاوي</span>
+                    </div>
+                </div>
+
+                <!-- Details Grid in Cert -->
+                <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 p-3.5 rounded-xl bg-slate-100/90 border border-slate-200 text-xs mb-6 relative z-10">
+                    <div>
+                        <span class="text-slate-500 block text-[10px]">تاريخ الإصدار الأصلي:</span>
+                        <span class="font-mono font-bold text-slate-800" id="certModalIssued">15 يناير 2021</span>
+                    </div>
+                    <div>
+                        <span class="text-slate-500 block text-[10px]">تاريخ التجديد المعتمد:</span>
+                        <span class="font-mono font-bold text-emerald-800" id="certModalRenewed">15 يناير 2026</span>
+                    </div>
+                    <div class="col-span-2 sm:col-span-1">
+                        <span class="text-slate-500 block text-[10px]">تاريخ انتهاء الصلاحية:</span>
+                        <span class="font-mono font-bold text-cyan-900" id="certModalExpires">15 يناير 2027</span>
+                    </div>
+                </div>
+
+                <!-- Footer of Certificate (Signatures, Seals, QR) -->
+                <div class="flex items-center justify-between pt-4 border-t border-slate-300 relative z-10">
+                    <!-- Stamp -->
+                    <div class="flex items-center gap-2">
+                        <div class="w-16 h-16 rounded-full border-2 border-dashed border-red-700 text-red-700 flex flex-col items-center justify-center text-[8px] font-bold p-1 rotate-[-12deg] shadow-sm">
+                            <span>ختم النسر المعتمد</span>
+                            <span class="text-[7px]">جمهورية مصر</span>
+                            <span class="material-symbols-outlined text-xs">verified</span>
+                        </div>
+                        <div class="text-start">
+                            <span class="text-[9px] text-slate-500 block">التوقيع الرقمي:</span>
+                            <span class="font-mono text-[10px] text-slate-800 font-bold">DIGITAL-SIGN-MOH-OK</span>
+                        </div>
+                    </div>
+
+                    <!-- QR Code verification badge -->
+                    <div class="text-center">
+                        <div class="w-16 h-16 bg-white p-1 rounded-lg border border-slate-300 shadow-sm flex items-center justify-center mx-auto">
+                            <span class="material-symbols-outlined text-4xl text-slate-900">qr_code_2</span>
+                        </div>
+                        <span class="text-[8px] text-slate-500 block mt-1">امسح للتحقق الرقمي</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Actions -->
+            <div class="mt-5 flex items-center justify-end gap-3">
+                <button onclick="window.print()" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-bold flex items-center gap-1.5 transition-all">
+                    <span class="material-symbols-outlined text-sm">print</span>
+                    <span>طباعة الوثيقة</span>
+                </button>
+                <button onclick="closeCertPreviewModal()" class="px-5 py-2 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 text-xs font-bold transition-all">
+                    <span>إغلاق المعاينة</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- 4. QR SHARE MODAL -->
+    <div id="shareModal" class="fixed inset-0 bg-slate-950/80 backdrop-blur-md z-50 flex items-center justify-center p-4 hidden">
+        <div class="glass-panel rounded-3xl max-w-sm w-full p-6 text-center relative border border-white/10 shadow-2xl">
+            <button onclick="closeShareModal()" class="absolute top-4 right-4 text-slate-400 hover:text-white p-1 rounded-full">
+                <span class="material-symbols-outlined">close</span>
+            </button>
+            <div class="w-12 h-12 rounded-2xl bg-cyan-500/20 text-cyan-400 flex items-center justify-center mx-auto mb-3">
+                <span class="material-symbols-outlined text-2xl">qr_code_2</span>
+            </div>
+            <h3 class="text-lg font-bold text-white mb-1">مشاركة بطاقة NFC الرقمية</h3>
+            <p class="text-xs text-slate-300 mb-4">امسح الكود لفتح البطاقة والتحقق من الشهادات مباشرة</p>
+            
+            <div class="w-48 h-48 bg-white p-3 rounded-2xl mx-auto shadow-xl flex items-center justify-center mb-4">
+                <span class="material-symbols-outlined text-[140px] text-slate-900 select-none">qr_code_2</span>
+            </div>
+
+            <div class="flex items-center gap-2">
+                <input type="text" readonly id="shareUrlInput" class="w-full text-xs font-mono p-2.5 rounded-xl bg-slate-900 border border-white/10 text-slate-300 outline-none">
+                <button onclick="copyShareUrl()" class="px-3 py-2.5 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-bold text-xs shrink-0 transition-all">
+                    نسخ
+                </button>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- 5. PRIVATE DOC PREVIEW MODAL -->
+    <div id="privateDocModal" class="fixed inset-0 bg-slate-950/80 backdrop-blur-md z-50 flex items-center justify-center p-4 hidden">
+        <div class="glass-panel rounded-3xl max-w-md w-full p-6 text-center relative border border-cyan-500/30 shadow-2xl">
+            <button onclick="closePrivateDocModal()" class="absolute top-4 right-4 text-slate-400 hover:text-white p-1 rounded-full">
+                <span class="material-symbols-outlined">close</span>
+            </button>
+            <div class="w-12 h-12 rounded-2xl bg-teal-500/20 text-teal-400 flex items-center justify-center mx-auto mb-3">
+                <span class="material-symbols-outlined text-2xl">lock_open</span>
+            </div>
+            <h3 class="text-base font-bold text-white mb-1" id="privateDocModalTitle">معاينة المستند المشفر</h3>
+            <p class="text-xs text-slate-300 mb-4">تم فك تشفير الملف بنجاح باستخدام جلسة الخزنة الآمنة</p>
+            
+            <div class="p-6 rounded-2xl bg-slate-900/80 border border-white/10 text-xs text-slate-300 space-y-3 text-start">
+                <div class="flex items-center gap-2 text-cyan-400 font-bold">
+                    <span class="material-symbols-outlined text-sm">verified</span>
+                    <span>وثيقة مؤمنة وموثقة إلكترونياً</span>
+                </div>
+                <p>محتوى المستند تم استخراجه من قاعدة البيانات المشفرة الخاصة ببطاقة نبض الذكية. يمكن تنزيل نسخة موقعة رقمياً.</p>
+                <div class="p-2.5 rounded-lg bg-black/40 font-mono text-[11px] text-slate-400">
+                    SHA-256: 4b29c0f99a8123de...88ba2
+                </div>
+            </div>
+
+            <button onclick="closePrivateDocModal()" class="w-full mt-4 py-2.5 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-bold text-xs transition-all">
+                إغلاق
+            </button>
+        </div>
+    </div>
+
+    <!-- Toast Notification Element -->
+    <div id="toastNotification" class="fixed bottom-6 left-1/2 -translate-x-1/2 px-4 py-2.5 rounded-xl bg-slate-900/95 text-white border border-cyan-500/40 shadow-xl shadow-cyan-500/20 text-xs font-bold flex items-center gap-2 z-50 transition-all opacity-0 pointer-events-none translate-y-4">
+        <span class="material-symbols-outlined text-cyan-400 text-base" id="toastIcon">check_circle</span>
+        <span id="toastMsg">تم بنجاح!</span>
+    </div>
+
+
+    <!-- ========================================================================= -->
+    <!-- JAVASCRIPT CORE LOGIC -->
+    <!-- ========================================================================= -->
+    <script>
+        /* Global State */
+        const APP_STATE = {
+            currentLang: 'ar',
+            isPhoneView: false,
+            activePartition: 'public',
+            vaultLocked: true,
+            enteredPin: '',
+            correctPin: '1234',
+            autoLockSeconds: 120,
+            autoLockTimerInterval: null,
+            
+            // Primary Certificate Validity Model (Claude's Dynamic Renewal System)
+            primaryCert: {
+                id: 'CERT-01',
+                title: 'ترخيص مزاولة المهنة الطبية الاستشاري',
+                authority: 'وزارة الصحة والسكان المصرية • المجلس الصحي',
+                recipient: 'د. مارك رامي الجيزاوي',
+                registrationNo: 'MOH-EGY-99420',
+                initialIssueDate: '2021-01-15',
+                lastRenewalDate: new Date('2026-01-15T00:00:00'),
+                validityDays: 365,
+                // Remaining seconds calculated relative to simulated clock
+                offsetSeconds: 0
+            },
+
+            // Certificates Database
+            certificates: [
+                {
+                    id: 'CERT-01',
+                    titleAr: 'ترخيص مزاولة المهنة الاستشاري',
+                    titleEn: 'Consultant Medical Practice License',
+                    authorityAr: 'وزارة الصحة والسكان المصرية',
+                    authorityEn: 'Egyptian Ministry of Health & Population',
+                    issued: '2021-01-15',
+                    lastRenewed: '2026-01-15',
+                    expires: '2027-01-15',
+                    ref: 'MOH-EGY-99420',
+                    isPrimary: true
+                },
+                {
+                    id: 'CERT-02',
+                    titleAr: 'شهادة البورد والزمالة المصرية لجراحة القلب',
+                    titleEn: 'Egyptian Fellowship in Cardiac Surgery',
+                    authorityAr: 'المجلس الأعلى للمستشفيات والزمالة',
+                    authorityEn: 'Supreme Council of Hospitals & Fellowship',
+                    issued: '2019-06-10',
+                    lastRenewed: '2025-06-10',
+                    expires: '2028-06-10',
+                    ref: 'EGY-FELL-CARD-7721',
+                    isPrimary: false
+                },
+                {
+                    id: 'CERT-03',
+                    titleAr: 'شهادة الإنعاش القلبي المتقدم (ACLS)',
+                    titleEn: 'Advanced Cardiovascular Life Support (ACLS)',
+                    authorityAr: 'جمعية القلب الأمريكية (AHA)',
+                    authorityEn: 'American Heart Association (AHA)',
+                    issued: '2024-03-20',
+                    lastRenewed: '2025-03-20',
+                    expires: '2027-03-20',
+                    ref: 'AHA-ACLS-99104',
+                    isPrimary: false
+                },
+                {
+                    id: 'CERT-04',
+                    titleAr: 'شهادة اعتماد جودة الرعاية الصحية (GAHAR)',
+                    titleEn: 'GAHAR Healthcare Quality Accreditation',
+                    authorityAr: 'الهيئة العامة للاعتماد والرقابة الصحية',
+                    authorityEn: 'General Authority for Healthcare Accreditation',
+                    issued: '2025-01-01',
+                    lastRenewed: '2026-01-01',
+                    expires: '2027-01-01',
+                    ref: 'GAHAR-SPEC-2026-09',
+                    isPrimary: false
+                }
+            ],
+
+            // Audit Trail Log
+            auditTrail: [
+                {
+                    date: '15 يناير 2026',
+                    certName: 'ترخيص مزاولة المهنة الاستشاري',
+                    authority: 'وزارة الصحة والسكان',
+                    duration: 'سنة كاملة',
+                    hash: 'SHA256: 7d1a92e104f4a382c9748b9f029a'
+                },
+                {
+                    date: '10 يونيو 2025',
+                    certName: 'شهادة البورد والزمالة لجراحة القلب',
+                    authority: 'المجلس الأعلى للزمالة',
+                    duration: '3 سنوات',
+                    hash: 'SHA256: 9b20e11c8a14b092fd781aa4401'
+                },
+                {
+                    date: '20 مارس 2025',
+                    certName: 'شهادة الإنعاش القلبي المتقدم (ACLS)',
+                    authority: 'AHA American Heart Association',
+                    duration: 'سنتين',
+                    hash: 'SHA256: 3c8812ff09a5b3211c4710dd910'
+                }
+            ]
+        };
+
+        /* Sound Synthesizer via Web Audio API (Zero external assets needed) */
+        const SoundFX = {
+            ctx: null,
+            init() {
+                if (!this.ctx) {
+                    const AudioContext = window.AudioContext || window.webkitAudioContext;
+                    this.ctx = new AudioContext();
+                }
+            },
+            playChime(freq = 600, duration = 0.15, type = 'sine') {
+                try {
+                    this.init();
+                    if (this.ctx.state === 'suspended') this.ctx.resume();
+                    const osc = this.ctx.createOscillator();
+                    const gain = this.ctx.createGain();
+                    osc.type = type;
+                    osc.frequency.setValueAtTime(freq, this.ctx.currentTime);
+                    gain.gain.setValueAtTime(0.12, this.ctx.currentTime);
+                    gain.gain.exponentialRampToValueAtTime(0.001, this.ctx.currentTime + duration);
+                    osc.connect(gain);
+                    gain.connect(this.ctx.destination);
+                    osc.start();
+                    osc.stop(this.ctx.currentTime + duration);
+                } catch(e) {}
+            },
+            nfcTap() {
+                this.playChime(520, 0.1, 'sine');
+                setTimeout(() => this.playChime(780, 0.2, 'sine'), 80);
+            },
+            unlockSuccess() {
+                this.playChime(440, 0.12);
+                setTimeout(() => this.playChime(554.37, 0.12), 90);
+                setTimeout(() => this.playChime(659.25, 0.25), 180);
+            },
+            errorBuzz() {
+                this.playChime(220, 0.25, 'sawtooth');
+            },
+            renewSuccess() {
+                this.playChime(523.25, 0.15);
+                setTimeout(() => this.playChime(659.25, 0.15), 100);
+                setTimeout(() => this.playChime(783.99, 0.3), 200);
+            }
+        };
+
+        /* Language Dictionaries */
+        const I18N = {
+            ar: {
+                nfc_connected: 'شريحة NFC الذكية متصلة وموثقة (UID: NABD-9942)',
+                simulate_tap: 'محاكاة لمس بطاقة NFC',
+                view_phone: 'وضع الهاتف',
+                badge_active: 'مفعل',
+                doctor_name: 'د. مارك رامي الجيزاوي',
+                doctor_title: 'استشاري أول جراحة القلب والقسطرة التداخلية',
+                doctor_org: 'مجمع مستشفيات نبض التخصصي',
+                credential_verified: 'اعتماد وطني موثق',
+                tag_type: 'NTAG216 • NFC Type 2',
+                btn_call: 'اتصال مباشر',
+                btn_whatsapp: 'محادثة واتساب',
+                btn_save_contact: 'حفظ في الهاتف',
+                btn_share_qr: 'رمز QR للمشاركة',
+                tab_public: '1. الواجهة العامة',
+                tab_private: '2. الخزنة الخاصة [🔒]',
+                tab_certificates: '3. الشهادات السارية',
+                tab_validity: '4. الصلاحية والتجديد',
+                vital_headline: 'ملخص الطوارئ السريع للإسعاف',
+                public_visible: 'عام ومتاح فوراً',
+                vital_desc: 'متاح للمسعفين والأطباء عند لمس بطاقة NFC في حالات الطوارئ دون قفل',
+                blood_type: 'فصيلة الدم: ',
+                allergy_badge: 'حساسية بنسلين حرجة',
+                organ_donor: 'متبرع أعضاء مسجل',
+                about_doctor: 'نبذة مهنية ومعلومات الاعتماد',
+                exp_years: '+15 سنة خبرة',
+                doctor_bio: 'استشاري أمراض وجراحة القلب بمستشفيات جامعة القاهرة وزميل الكلية الملكية للجراحين بالمملكة المتحدة. متخصص في عمليات القسطرة التداخلية، علاج انسداد الشرايين التاجية، وزراعة الصمامات عبر القسطرة (TAVI). حاصل على ترخيص مزاولة المهنة الموثق بدرجة استشاري أول من وزارة الصحة المصرية.',
+                spec_1: 'قسطرة الشرايين التاجية',
+                spec_2: 'استبدال الصمامات TAVI',
+                spec_3: 'إنعاش القلب ACLS معتمد',
+                clinic_location: 'مقر العمل والعيادة',
+                hospital_nabd: 'مستشفى نبض الدولي - التجمع الخامس',
+                hospital_address: 'شارع التسعين الشمالي، القطاع الطبي، عيادة رقم 402',
+                schedule_title: 'مواعيد الاستشارات المجدولة',
+                schedule_days: 'الأحد، الثلاثاء، الخميس (5:00 م - 10:00 م)',
+                open_maps: 'فتح الموقع على خرائط جوجل',
+                nfc_how_title: 'كيف تعمل بطاقة نبض الذكية عبر NFC؟',
+                nfc_how_desc: 'هذه البطاقة مزودة بشريحة لاسلكية ذكية مشفرة. بمجرد ملامستها لأي هاتف ذكي، يفتح هذا الرابط الموثق مباشرة دون الحاجة لتثبيت أي تطبيق، مع تقسيم تلقائي للبيانات العامة، والبيانات المشفرة المحمية بكلمة مرور، والشهادات السارية الموثقة دورياً.',
+                test_flow: 'تجربة محاكاة التفاعل',
+                vault_locked_title: 'الخزنة المشفرة للمعلومات الخاصة',
+                vault_locked_desc: 'هذا البارتيشن مخصص للمعلومات السرية، مثل الرقم القومي، بطاقة التأمين الصحي، الملف الطبي التفصيلي، والمستندات المشفرة. يرجى إدخال رمز الحماية (PIN) لفتح الخزنة.',
+                demo_pin_hint: 'رمز تجريبي للعرض:',
+                vault_unlocked: 'تم فتح الخزنة الخاصة بنجاح',
+                auto_lock_text: 'ستقفل الخزنة تلقائياً للحفاظ على الخصوصية بعد: ',
+                lock_now: 'قفل الخزنة الآن',
+                private_id_title: 'بيانات الهوية الشخصية والرسمية',
+                confidential: 'سري للغاية',
+                national_id: 'الرقم القومي (مصر):',
+                passport_num: 'رقم جواز السفر:',
+                dob: 'تاريخ الميلاد:',
+                home_address: 'العنوان السكني المسجل:',
+                insurance_title: 'وثيقة التأمين الطبي الشامل',
+                ins_active: 'ساري المفعول',
+                ins_company: 'شركة التأمين:',
+                ins_policy: 'رقم البوليصة / العضوية:',
+                ins_tier: 'فئة التغطية:',
+                ins_expiry: 'تاريخ انتهاء البوليصة:',
+                medical_history_title: 'السجل الطبي والجرعات الدوائية السرية',
+                updated_recent: 'محدث قبل أسبوع',
+                chronic_cond: 'الأمراض المزمنة والملاحظات:',
+                meds_daily: 'الأدوية الدورية والجرعات:',
+                doctor_in_charge: 'طبيب الأسرة المشرف:',
+                encrypted_docs_title: 'الملفات والمستندات المشفرة المرفقة',
+                doc_comprehensive: 'تقرير الفحص السنوي الشامل 2026.pdf',
+                doc_insurance_card: 'صورة بطاقة التأمين الطبي الرقمية.png',
+                doc_contract: 'عقد الاستشارات الطبية الحصري نبض.pdf',
+                btn_preview: 'معاينة',
+                certs_title: 'سجل الشهادات والاعتمادات السارية الرسمية',
+                certs_subtitle: 'جميع الشهادات مرتبطة بسجلات رقمية موثقة ومعتمدة من الهيئات الرسمية',
+                check_validity_flow: 'إدارة مدة الصلاحية والتجديد',
+                val_engine_title: 'نظام الصلاحية الزمنية والتجديد الموثق الدوري',
+                val_engine_desc: 'تمنح كل شهادة مدة صلاحية محددة. يراقب النظام الوقت المتبقي، ويطلق تنبيهاً عند الاقتراب من الانتهاء، ويتيح تجديد الصلاحية فوراً بشهادات معتمدة وأرقام توثيق رقمية جديدة.',
+                simulator_controls: 'أدوات محاكاة الوقت والتجديد:',
+                featured_cert: 'الشهادة الأساسية قيد المراقبة',
+                validity_remaining: 'نسبة الصلاحية المتبقية:',
+                days: 'يوم',
+                hours: 'ساعة',
+                minutes: 'دقيقة',
+                seconds: 'ثانية',
+                set_custom_duration: 'تخصيص مدة الصلاحية الدورية (خيارات المالك):',
+                set_custom_sub: 'حدد دورة إعادة التحقق التي تناسب نوع الاعتماد',
+                last_renewed_on: 'آخر توثيق دوري ناجح: ',
+                btn_renew_cert: 'طلب تجديد وتوثيق الشهادة الآن',
+                audit_log_title: 'سجل التجديدات والتوثيقات الدورية السابقة',
+                nfc_sim_title: 'محاكاة قراءة بطاقة NFC',
+                nfc_sim_desc: 'عند اقتراب الهاتف الذكي لمسافة 2 سم من بطاقة نبض الذكية، يتم قراءة الرابط الموثق فوراً وفتح هذا التطبيق.',
+                btn_tap_card: 'إتمام التلامس وقراءة الشريحة',
+                wizard_title: 'طلب تجديد دوري وتوثيق الشهادة',
+                auth_label: 'جهة التوثيق والاعتماد المصدرة:',
+                validity_extend_label: 'مدة الصلاحية الجديدة المطلوبة:',
+                req_title: 'متطلبات الاعتماد المنجزة:',
+                req_1: 'استيفاء 40 ساعة تعليم طبي مستمر (CME Credits)',
+                req_2: 'اجتياز الفحص الطبي السنوي والصلاحية الإكلينيكية',
+                req_3: 'الربط المباشر مع المنظومة الوطنية للرقم القومي الصحي',
+                btn_confirm_renew: 'اعتماد وتوثيق التجديد فوراً',
+                verifying_now: 'جاري الاتصال بالسجل الوطني وتوثيق الختم الرقمي...',
+                renew_success_title: 'تم تجديد وتوثيق الشهادة بنجاح!',
+                btn_back_to_portal: 'العودة للشهادات المحدثة'
+            },
+            en: {
+                nfc_connected: 'Smart NFC Tag Connected & Verified (UID: NABD-9942)',
+                simulate_tap: 'Simulate NFC Tap',
+                view_phone: 'Phone View',
+                badge_active: 'Active',
+                doctor_name: 'Dr. Mark Ramy El-Gizawy',
+                doctor_title: 'Senior Consultant of Interventional Cardiology',
+                doctor_org: 'NABD Specialized Hospital Complex',
+                credential_verified: 'National Verified Credential',
+                tag_type: 'NTAG216 • NFC Type 2',
+                btn_call: 'Direct Call',
+                btn_whatsapp: 'WhatsApp Chat',
+                btn_save_contact: 'Save to Phone',
+                btn_share_qr: 'Share QR Code',
+                tab_public: '1. Public Front',
+                tab_private: '2. Private Vault [🔒]',
+                tab_certificates: '3. Active Certificates',
+                tab_validity: '4. Validity & Renewal',
+                vital_headline: 'Emergency Vital Snapshot',
+                public_visible: 'Public & Instantly Available',
+                vital_desc: 'Instantly visible to paramedics upon NFC tap in emergency situations without password.',
+                blood_type: 'Blood Type: ',
+                allergy_badge: 'Severe Penicillin Allergy',
+                organ_donor: 'Registered Organ Donor',
+                about_doctor: 'Professional Bio & Accreditation',
+                exp_years: '+15 Yrs Experience',
+                doctor_bio: 'Senior Interventional Cardiologist at Cairo University Hospitals & Fellow of the Royal College of Surgeons (UK). Specialist in complex coronary stenting, TAVI valve replacement, and cardiac critical care. Holder of official consultant license from the Egyptian Ministry of Health.',
+                spec_1: 'Coronary Angioplasty',
+                spec_2: 'TAVI Valve Replacement',
+                spec_3: 'ACLS Certified',
+                clinic_location: 'Clinical Practice Location',
+                hospital_nabd: 'NABD International Hospital - New Cairo',
+                hospital_address: 'North 90th St., Medical District, Suite 402',
+                schedule_title: 'Scheduled Consultation Hours',
+                schedule_days: 'Sun, Tue, Thu (5:00 PM - 10:00 PM)',
+                open_maps: 'Open in Google Maps',
+                nfc_how_title: 'How does the NABD NFC Smart Card work?',
+                nfc_how_desc: 'This card features an embedded encrypted wireless NFC microchip. Tapping it against any modern smartphone launches this verified portal instantly without installing any app, partitioning public info, private password-protected data, and certified credentials.',
+                test_flow: 'Simulate NFC Tap',
+                vault_locked_title: 'Encrypted Private Data Vault',
+                vault_locked_desc: 'This partition contains confidential information including National ID, Medical Insurance Policy, complete health records, and encrypted files. Please enter PIN code to unlock.',
+                demo_pin_hint: 'Demo PIN for testing:',
+                vault_unlocked: 'Private Vault Unlocked Successfully',
+                auto_lock_text: 'Vault auto-locks for privacy in: ',
+                lock_now: 'Lock Vault Now',
+                private_id_title: 'Personal & Official Identification',
+                confidential: 'Strictly Confidential',
+                national_id: 'National ID (Egypt):',
+                passport_num: 'Passport Number:',
+                dob: 'Date of Birth:',
+                home_address: 'Registered Home Address:',
+                insurance_title: 'Comprehensive Health Insurance',
+                ins_active: 'Active Policy',
+                ins_company: 'Insurance Provider:',
+                ins_policy: 'Policy / Member ID:',
+                ins_tier: 'Coverage Tier:',
+                ins_expiry: 'Policy Expiry Date:',
+                medical_history_title: 'Confidential Medical Records & Rx',
+                updated_recent: 'Updated 1 week ago',
+                chronic_cond: 'Chronic Conditions & Notes:',
+                meds_daily: 'Daily Medications & Dosage:',
+                doctor_in_charge: 'Primary Care Physician:',
+                encrypted_docs_title: 'Encrypted Confidential Attachments',
+                doc_comprehensive: 'Annual_Comprehensive_Checkup_2026.pdf',
+                doc_insurance_card: 'Digital_Insurance_Card_HD.png',
+                doc_contract: 'Exclusive_Nabd_Consultancy_Contract.pdf',
+                btn_preview: 'Preview',
+                certs_title: 'Active Verifiable Accreditations & Licenses',
+                certs_subtitle: 'All certificates are cryptographically linked to national medical registry databases.',
+                check_validity_flow: 'Manage Validity & Renewals',
+                val_engine_title: 'Time-Based Validity & Periodic Renewal Engine',
+                val_engine_desc: 'Every certificate is granted an assigned validity period. The system monitors remaining duration, issues early expiration alerts, and executes re-verification with fresh tamper-proof attestations.',
+                simulator_controls: 'Simulation & Time Machine Controls:',
+                featured_cert: 'Monitored Primary Credential',
+                validity_remaining: 'Validity Remaining:',
+                days: 'Days',
+                hours: 'Hours',
+                minutes: 'Mins',
+                seconds: 'Secs',
+                set_custom_duration: 'Custom Periodic Validity (Owner Settings):',
+                set_custom_sub: 'Configure the periodic re-attestation cycle',
+                last_renewed_on: 'Last Verified Periodic Renewal: ',
+                btn_renew_cert: 'Request Verified Renewal Now',
+                audit_log_title: 'Historical Renewal & Audit Trail Log',
+                nfc_sim_title: 'NFC Card Read Simulation',
+                nfc_sim_desc: 'When an NFC-capable phone is brought within 2cm of the NABD Smart Card, this verified link launches natively.',
+                btn_tap_card: 'Perform NFC Tap',
+                wizard_title: 'Periodic Renewal & Verification Wizard',
+                auth_label: 'Accreditation & Issuing Authority:',
+                validity_extend_label: 'Requested New Validity Term:',
+                req_title: 'Completed Re-attestation Requirements:',
+                req_1: 'Fulfilled 40 CME Continuing Education credits',
+                req_2: 'Passed annual medical fitness & clinical review',
+                req_3: 'Direct handshake with National Health Registry API',
+                btn_confirm_renew: 'Authorize & Verify Renewal Now',
+                verifying_now: 'Connecting to National Registry & Minting Digital Seal...',
+                renew_success_title: 'Certificate Successfully Renewed & Verified!',
+                btn_back_to_portal: 'Return to Updated Credentials'
+            }
+        };
+
+        /* Initialization */
+        document.addEventListener('DOMContentLoaded', () => {
+            renderCertificates();
+            renderAuditLog();
+            updateCountdownEngine();
+            // Start clock interval
+            setInterval(updateCountdownEngine, 1000);
+            // Pre-fill share URL
+            document.getElementById('shareUrlInput').value = window.location.href;
+        });
+
+        /* Partition Switcher */
+        function switchPartition(partitionName) {
+            SoundFX.playChime(480, 0.08);
+            APP_STATE.activePartition = partitionName;
+
+            // Tab styles
+            document.querySelectorAll('.partition-tab').forEach(tab => {
+                tab.classList.remove('bg-gradient-to-r', 'from-cyan-600', 'to-teal-600', 'text-white', 'shadow-md', 'shadow-cyan-600/30');
+                tab.classList.add('text-slate-300');
+            });
+
+            const activeTab = document.getElementById(`tab-${partitionName}`);
+            if (activeTab) {
+                activeTab.classList.add('bg-gradient-to-r', 'from-cyan-600', 'to-teal-600', 'text-white', 'shadow-md', 'shadow-cyan-600/30');
+                activeTab.classList.remove('text-slate-300');
+            }
+
+            // Hide all partition containers
+            document.querySelectorAll('.partition-content').forEach(content => {
+                content.classList.add('hidden');
+                content.classList.remove('flex');
+            });
+
+            // Show selected partition
+            const activeContent = document.getElementById(`partition-${partitionName}`);
+            if (activeContent) {
+                activeContent.classList.remove('hidden');
+                activeContent.classList.add('flex');
+            }
+
+            // If entering private vault and it's unlocked, ensure timer runs
+            if (partitionName === 'private' && !APP_STATE.vaultLocked) {
+                startAutoLockTimer();
+            }
+        }
+
+        /* Private Vault PIN Mechanics */
+        function pressPinKey(digit) {
+            if (APP_STATE.enteredPin.length < 4) {
+                APP_STATE.enteredPin += digit;
+                SoundFX.playChime(600 + APP_STATE.enteredPin.length * 60, 0.06);
+                updatePinDots();
+                if (APP_STATE.enteredPin.length === 4) {
+                    setTimeout(checkEnteredPin, 150);
+                }
+            }
+        }
+
+        function deletePinKey() {
+            if (APP_STATE.enteredPin.length > 0) {
+                APP_STATE.enteredPin = APP_STATE.enteredPin.slice(0, -1);
+                SoundFX.playChime(350, 0.06);
+                updatePinDots();
+            }
+        }
+
+        function updatePinDots() {
+            for (let i = 0; i < 4; i++) {
+                const dot = document.getElementById(`dot-${i}`);
+                if (i < APP_STATE.enteredPin.length) {
+                    dot.classList.add('bg-amber-400', 'scale-110');
+                    dot.classList.remove('bg-transparent');
+                } else {
+                    dot.classList.remove('bg-amber-400', 'scale-110');
+                    dot.classList.add('bg-transparent');
+                }
+            }
+        }
+
+        function fillDemoPin() {
+            APP_STATE.enteredPin = '1234';
+            updatePinDots();
+            setTimeout(checkEnteredPin, 150);
+        }
+
+        function checkEnteredPin() {
+            if (APP_STATE.enteredPin === APP_STATE.correctPin) {
+                // Success
+                SoundFX.unlockSuccess();
+                APP_STATE.vaultLocked = false;
+                document.getElementById('vaultTabIcon').textContent = 'lock_open';
+                document.getElementById('vaultLockScreen').classList.add('hidden');
+                document.getElementById('vaultUnlockedContent').classList.remove('hidden');
+                document.getElementById('vaultUnlockedContent').classList.add('flex');
+                showToast('تم فك تشفير الخزنة الخاصة بنجاح!', 'lock_open');
+                startAutoLockTimer();
+            } else {
+                // Error
+                SoundFX.errorBuzz();
+                const err = document.getElementById('pinErrorMsg');
+                err.classList.remove('opacity-0');
+                // Shake dots container
+                const container = document.getElementById('pinDotsContainer');
+                container.classList.add('translate-x-2');
+                setTimeout(() => container.classList.remove('translate-x-2'), 80);
+                setTimeout(() => container.classList.add('-translate-x-2'), 160);
+                setTimeout(() => container.classList.remove('-translate-x-2'), 240);
+
+                setTimeout(() => {
+                    APP_STATE.enteredPin = '';
+                    updatePinDots();
+                    err.classList.add('opacity-0');
+                }, 1000);
+            }
+        }
+
+        function simulateBiometricUnlock() {
+            SoundFX.playChime(500, 0.1);
+            showToast('جاري التحقق من بصمة الوجه / الإصبع...', 'fingerprint');
+            setTimeout(() => {
+                fillDemoPin();
+            }, 500);
+        }
+
+        function lockVault() {
+            SoundFX.playChime(300, 0.15);
+            APP_STATE.vaultLocked = true;
+            APP_STATE.enteredPin = '';
+            clearInterval(APP_STATE.autoLockTimerInterval);
+            document.getElementById('vaultTabIcon').textContent = 'lock';
+            document.getElementById('vaultUnlockedContent').classList.add('hidden');
+            document.getElementById('vaultUnlockedContent').classList.remove('flex');
+            document.getElementById('vaultLockScreen').classList.remove('hidden');
+            updatePinDots();
+            showToast('تم قفل الخزنة الخاصة بنجاح', 'lock');
+        }
+
+        function startAutoLockTimer() {
+            clearInterval(APP_STATE.autoLockTimerInterval);
+            let remaining = APP_STATE.autoLockSeconds;
+            const timerEl = document.getElementById('autoLockTimer');
+
+            APP_STATE.autoLockTimerInterval = setInterval(() => {
+                remaining--;
+                if (remaining <= 0) {
+                    lockVault();
+                } else {
+                    const mins = String(Math.floor(remaining / 60)).padStart(2, '0');
+                    const secs = String(remaining % 60).padStart(2, '0');
+                    if (timerEl) timerEl.textContent = `${mins}:${secs}`;
+                }
+            }, 1000);
+        }
+
+
+        /* ========================================================================= */
+        /* CLAUDE'S DYNAMIC CERTIFICATE VALIDITY & RENEWAL SYSTEM                    */
+        /* ========================================================================= */
+        function updateCountdownEngine() {
+            const cert = APP_STATE.primaryCert;
+            const now = new Date();
+            // End time = lastRenewalDate + validityDays
+            const endTime = new Date(cert.lastRenewalDate.getTime() + (cert.validityDays * 24 * 60 * 60 * 1000) - (cert.offsetSeconds * 1000));
+            const totalDurationSecs = cert.validityDays * 24 * 60 * 60;
+            const remainingSecs = Math.max(0, Math.floor((endTime.getTime() - now.getTime()) / 1000));
+
+            const percentRemaining = Math.max(0, Math.min(100, Math.round((remainingSecs / totalDurationSecs) * 100)));
+
+            // Update DOM Elements
+            const days = Math.floor(remainingSecs / (24 * 3600));
+            const hours = Math.floor((remainingSecs % (24 * 3600)) / 3600);
+            const minutes = Math.floor((remainingSecs % 3600) / 60);
+            const seconds = remainingSecs % 60;
+
+            const daysEl = document.getElementById('countdownDays');
+            const hoursEl = document.getElementById('countdownHours');
+            const minutesEl = document.getElementById('countdownMinutes');
+            const secondsEl = document.getElementById('countdownSeconds');
+            const percentLabel = document.getElementById('trackerPercentLabel');
+            const progressBar = document.getElementById('trackerProgressBar');
+            const statusBadge = document.getElementById('trackerStatusBadge');
+
+            if (daysEl) daysEl.textContent = String(days);
+            if (hoursEl) hoursEl.textContent = String(hours).padStart(2, '0');
+            if (minutesEl) minutesEl.textContent = String(minutes).padStart(2, '0');
+            if (secondsEl) secondsEl.textContent = String(seconds).padStart(2, '0');
+            if (percentLabel) percentLabel.textContent = `${percentRemaining}%`;
+            if (progressBar) progressBar.style.width = `${percentRemaining}%`;
+
+            // Status Badge calculation
+            if (statusBadge) {
+                if (remainingSecs <= 0) {
+                    statusBadge.innerHTML = `
+                        <span class="px-3.5 py-1.5 rounded-xl bg-rose-500/20 border border-rose-500/40 text-rose-300 text-xs font-bold flex items-center gap-1.5 animate-pulse">
+                            <span class="material-symbols-outlined text-sm">error</span>
+                            <span>منتهية الصلاحية (بحاجة لتجديد)</span>
+                        </span>
+                    `;
+                    if (progressBar) progressBar.className = 'h-full bg-rose-500 rounded-full transition-all duration-700';
+                } else if (percentRemaining <= 20) {
+                    statusBadge.innerHTML = `
+                        <span class="px-3.5 py-1.5 rounded-xl bg-amber-500/20 border border-amber-500/40 text-amber-300 text-xs font-bold flex items-center gap-1.5 animate-pulse">
+                            <span class="material-symbols-outlined text-sm">warning</span>
+                            <span>أوشكت على الانتهاء</span>
+                        </span>
+                    `;
+                    if (progressBar) progressBar.className = 'h-full bg-gradient-to-r from-amber-500 to-rose-400 rounded-full transition-all duration-700';
+                } else {
+                    statusBadge.innerHTML = `
+                        <span class="px-3.5 py-1.5 rounded-xl bg-emerald-500/20 border border-emerald-500/40 text-emerald-300 text-xs font-bold flex items-center gap-1.5">
+                            <span class="material-symbols-outlined text-sm text-emerald-400">verified</span>
+                            <span>سارية وموثقة رسمياً</span>
+                        </span>
+                    `;
+                    if (progressBar) progressBar.className = 'h-full bg-gradient-to-r from-emerald-500 to-cyan-400 rounded-full transition-all duration-700';
+                }
+            }
+        }
+
+        function setCertDuration(days) {
+            SoundFX.playChime(500, 0.1);
+            APP_STATE.primaryCert.validityDays = days;
+            APP_STATE.primaryCert.offsetSeconds = 0; // reset simulation fast forward
+            updateCountdownEngine();
+
+            // Update UI Pill highlights
+            document.querySelectorAll('.duration-pill').forEach(pill => {
+                pill.classList.remove('border-cyan-500/50', 'bg-cyan-950', 'text-cyan-300');
+                pill.classList.add('border-white/10', 'bg-slate-800', 'text-slate-300');
+            });
+            event.target.classList.add('border-cyan-500/50', 'bg-cyan-950', 'text-cyan-300');
+            event.target.classList.remove('border-white/10', 'bg-slate-800', 'text-slate-300');
+
+            showToast(`تم تعيين مدة الصلاحية إلى ${days} يوم بنجاح!`, 'tune');
+        }
+
+        function fastForwardDays(days) {
+            SoundFX.playChime(620, 0.08);
+            APP_STATE.primaryCert.offsetSeconds += (days * 24 * 3600);
+            updateCountdownEngine();
+            showToast(`تم تقديم الوقت بمقدار ${days} يوم للمحاكاة`, 'fast_forward');
+        }
+
+        function simulateExpiringSoon() {
+            SoundFX.playChime(400, 0.1);
+            const totalSecs = APP_STATE.primaryCert.validityDays * 24 * 3600;
+            // Leave only 5% of time
+            APP_STATE.primaryCert.offsetSeconds = totalSecs * 0.90;
+            updateCountdownEngine();
+            showToast('تمت محاكاة اقتراب الشهادة من انتهاء الصلاحية', 'warning');
+        }
+
+        function simulateExpired() {
+            SoundFX.errorBuzz();
+            const totalSecs = APP_STATE.primaryCert.validityDays * 24 * 3600;
+            APP_STATE.primaryCert.offsetSeconds = totalSecs + 1000;
+            updateCountdownEngine();
+            showToast('الشهادة الآن منتهية الصلاحية! يمكنك اختبار التجديد.', 'error');
+        }
+
+        function resetAllValidity() {
+            SoundFX.playChime(600, 0.1);
+            APP_STATE.primaryCert.offsetSeconds = 0;
+            APP_STATE.primaryCert.validityDays = 365;
+            updateCountdownEngine();
+            showToast('تمت إعادة ضبط مدة الصلاحية إلى الحالة الأصلية', 'restart_alt');
+        }
+
+
+        /* ========================================================================= */
+        /* RENEWAL WIZARD FLOW                                                       */
+        /* ========================================================================= */
+        let selectedRenewalDays = 365;
+
+        function openRenewalModal(certTitle) {
+            SoundFX.playChime(500, 0.1);
+            document.getElementById('wizardCertTargetTitle').textContent = certTitle || APP_STATE.primaryCert.title;
+            document.getElementById('renewalWizardForm').classList.remove('hidden');
+            document.getElementById('renewalProcessingState').classList.add('hidden');
+            document.getElementById('renewalSuccessState').classList.add('hidden');
+            document.getElementById('renewalWizardModal').classList.remove('hidden');
+        }
+
+        function closeRenewalModal() {
+            document.getElementById('renewalWizardModal').classList.add('hidden');
+        }
+
+        function selectRenewalPeriod(days, btn) {
+            SoundFX.playChime(550, 0.08);
+            selectedRenewalDays = days;
+            document.querySelectorAll('.renewal-period-btn').forEach(b => {
+                b.className = 'renewal-period-btn p-2.5 rounded-xl border border-white/10 bg-slate-900 text-center font-bold text-slate-300 hover:border-emerald-500/50';
+            });
+            btn.className = 'renewal-period-btn p-2.5 rounded-xl border border-emerald-500 bg-emerald-950/60 text-center font-bold text-emerald-300';
+        }
+
+        function confirmCertificateRenewal() {
+            SoundFX.playChime(650, 0.1);
+            document.getElementById('renewalWizardForm').classList.add('hidden');
+            document.getElementById('renewalProcessingState').classList.remove('hidden');
+
+            setTimeout(() => {
+                // Success renewal executed
+                SoundFX.renewSuccess();
+                APP_STATE.primaryCert.lastRenewalDate = new Date();
+                APP_STATE.primaryCert.validityDays = selectedRenewalDays;
+                APP_STATE.primaryCert.offsetSeconds = 0;
+
+                const newExpiryDate = new Date(Date.now() + (selectedRenewalDays * 24 * 3600 * 1000));
+                const formattedDate = newExpiryDate.toLocaleDateString(APP_STATE.currentLang === 'ar' ? 'ar-EG' : 'en-US', {
+                    year: 'numeric', month: 'long', day: 'numeric'
+                });
+
+                // Update certificates array
+                APP_STATE.certificates[0].lastRenewed = new Date().toISOString().split('T')[0];
+                APP_STATE.certificates[0].expires = newExpiryDate.toISOString().split('T')[0];
+
+                // Append to Audit Trail
+                const newAuditEntry = {
+                    date: new Date().toLocaleDateString(APP_STATE.currentLang === 'ar' ? 'ar-EG' : 'en-US', { year: 'numeric', month: 'long', day: 'numeric' }),
+                    certName: APP_STATE.primaryCert.title,
+                    authority: document.getElementById('certifyingAuthoritySelect').selectedOptions[0].text.split('(')[0],
+                    duration: selectedRenewalDays === 365 ? 'سنة كاملة' : `${selectedRenewalDays} يوم`,
+                    hash: `SHA256: ${Math.random().toString(36).substring(2, 10)}${Math.random().toString(36).substring(2, 10)}`
+                };
+                APP_STATE.auditTrail.unshift(newAuditEntry);
+
+                // Update UI
+                renderCertificates();
+                renderAuditLog();
+                updateCountdownEngine();
+                document.getElementById('lastRenewedDate').textContent = newAuditEntry.date;
+
+                document.getElementById('renewalProcessingState').classList.add('hidden');
+                document.getElementById('renewalSuccessState').classList.remove('hidden');
+                document.getElementById('renewSuccessSub').textContent = `تم تمديد الصلاحية حتى ${formattedDate} بنجاح!`;
+            }, 1800);
+        }
+
+        function finishRenewalSuccess() {
+            closeRenewalModal();
+            switchPartition('certificates');
+            showToast('تم اعتماد الشهادة المحدثة بنجاح!', 'verified');
+        }
+
+
+        /* ========================================================================= */
+        /* CERTIFICATE CARDS & PREVIEWS                                              */
+        /* ========================================================================= */
+        function renderCertificates() {
+            const container = document.getElementById('certificatesContainer');
+            if (!container) return;
+
+            const isAr = APP_STATE.currentLang === 'ar';
+            container.innerHTML = APP_STATE.certificates.map(c => `
+                <div class="glass-panel rounded-2xl p-6 border border-white/10 hover:border-cyan-500/40 transition-all flex flex-col justify-between space-y-4 group">
+                    <div class="space-y-3">
+                        <div class="flex items-start justify-between gap-2">
+                            <span class="w-10 h-10 rounded-xl bg-cyan-500/10 text-cyan-400 border border-cyan-500/20 flex items-center justify-center shrink-0">
+                                <span class="material-symbols-outlined text-xl">workspace_premium</span>
+                            </span>
+                            <span class="px-2.5 py-1 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 text-[11px] font-bold flex items-center gap-1">
+                                <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                                <span>${isAr ? 'سارية وموثقة' : 'Active & Verified'}</span>
+                            </span>
+                        </div>
+
+                        <div>
+                            <h3 class="text-base font-bold text-white group-hover:text-cyan-300 transition-colors">
+                                ${isAr ? c.titleAr : c.titleEn}
+                            </h3>
+                            <p class="text-xs text-slate-400 mt-0.5">
+                                ${isAr ? c.authorityAr : c.authorityEn}
+                            </p>
+                        </div>
+
+                        <div class="p-3 rounded-xl bg-slate-900/60 border border-white/5 space-y-1.5 text-xs font-mono">
+                            <div class="flex justify-between text-slate-400">
+                                <span>${isAr ? 'رقم القيد:' : 'Reg No:'}</span>
+                                <span class="text-white font-bold">${c.ref}</span>
+                            </div>
+                            <div class="flex justify-between text-slate-400">
+                                <span>${isAr ? 'تاريخ التجديد:' : 'Last Renewal:'}</span>
+                                <span class="text-emerald-400">${c.lastRenewed}</span>
+                            </div>
+                            <div class="flex justify-between text-slate-400">
+                                <span>${isAr ? 'تاريخ الانتهاء:' : 'Expires:'}</span>
+                                <span class="text-cyan-300">${c.expires}</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="pt-2 border-t border-white/10 flex items-center gap-2">
+                        <button onclick="openCertPreviewModal('${c.id}')" class="flex-1 py-2 px-3 rounded-xl bg-cyan-600/20 hover:bg-cyan-600/30 border border-cyan-500/30 text-cyan-300 text-xs font-bold flex items-center justify-center gap-1.5 transition-all">
+                            <span class="material-symbols-outlined text-sm">visibility</span>
+                            <span>${isAr ? 'معاينة الشهادة المعتمدة' : 'View Verified Cert'}</span>
+                        </button>
+                        <button onclick="openRenewalModal('${isAr ? c.titleAr : c.titleEn}')" class="py-2 px-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-bold flex items-center justify-center gap-1 transition-all" title="تجديد الصلاحية">
+                            <span class="material-symbols-outlined text-sm">autorenew</span>
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function renderAuditLog() {
+            const list = document.getElementById('auditLogList');
+            const count = document.getElementById('auditCount');
+            if (!list) return;
+
+            if (count) count.textContent = `${APP_STATE.auditTrail.length} ${APP_STATE.currentLang === 'ar' ? 'عمليات موثقة' : 'Verified Audits'}`;
+
+            list.innerHTML = APP_STATE.auditTrail.map(entry => `
+                <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between p-3 rounded-xl bg-slate-900/60 border border-white/5 gap-2">
+                    <div class="flex items-center gap-2.5">
+                        <span class="w-8 h-8 rounded-lg bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 flex items-center justify-center shrink-0">
+                            <span class="material-symbols-outlined text-base">verified</span>
+                        </span>
+                        <div>
+                            <span class="text-white font-bold block">${entry.certName}</span>
+                            <span class="text-slate-400 text-[11px]">${entry.authority} • مدة الصلاحية: ${entry.duration}</span>
+                        </div>
+                    </div>
+                    <div class="text-start sm:text-end font-mono text-[11px]">
+                        <span class="text-cyan-400 block">${entry.date}</span>
+                        <span class="text-slate-500 text-[10px]">${entry.hash}</span>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function openCertPreviewModal(certId) {
+            SoundFX.playChime(500, 0.1);
+            const cert = APP_STATE.certificates.find(c => c.id === certId) || APP_STATE.certificates[0];
+            const isAr = APP_STATE.currentLang === 'ar';
+
+            document.getElementById('certModalAuthority').textContent = isAr ? cert.authorityAr : cert.authorityEn;
+            document.getElementById('certModalRef').textContent = cert.ref;
+            document.getElementById('certModalTitle').textContent = isAr ? cert.titleAr : cert.titleEn;
+            document.getElementById('certModalIssued').textContent = cert.issued;
+            document.getElementById('certModalRenewed').textContent = cert.lastRenewed;
+            document.getElementById('certModalExpires').textContent = cert.expires;
+
+            document.getElementById('certPreviewModal').classList.remove('hidden');
+        }
+
+        function closeCertPreviewModal() {
+            document.getElementById('certPreviewModal').classList.add('hidden');
+        }
+
+
+        /* ========================================================================= */
+        /* SIMULATED NFC TAP FLOW                                                    */
+        /* ========================================================================= */
+        function triggerNfcTapModal() {
+            SoundFX.playChime(600, 0.1);
+            document.getElementById('nfcTapModal').classList.remove('hidden');
+        }
+
+        function closeNfcTapModal() {
+            document.getElementById('nfcTapModal').classList.add('hidden');
+        }
+
+        function executeSimulatedTap() {
+            SoundFX.nfcTap();
+            closeNfcTapModal();
+            showToast('تم لمس شريحة الـ NFC وقراءة الرابط بنجاح! تم تحديث التوثيق.', 'contactless');
+            switchPartition('public');
+
+            // Quick glow effect on top banner
+            const text = document.getElementById('nfcStatusText');
+            if (text) {
+                text.classList.add('text-teal-300', 'scale-105');
+                setTimeout(() => text.classList.remove('text-teal-300', 'scale-105'), 800);
+            }
+        }
+
+
+        /* ========================================================================= */
+        /* UTILITIES: PHONE VIEW, LANGUAGE, COPY, VCARD                             */
+        /* ========================================================================= */
+        function toggleMobileFrame() {
+            SoundFX.playChime(450, 0.08);
+            APP_STATE.isPhoneView = !APP_STATE.isPhoneView;
+            const container = document.getElementById('appContainer');
+            const wrapper = document.getElementById('appViewportWrapper');
+            const btn = document.getElementById('frameToggleBtn');
+
+            if (APP_STATE.isPhoneView) {
+                container.classList.remove('max-w-4xl');
+                container.classList.add('max-w-sm', 'border-4', 'border-slate-800', 'rounded-[40px]', 'p-2', 'bg-[#00172e]', 'shadow-2xl');
+                btn.classList.add('bg-cyan-500/20', 'text-cyan-300', 'border-cyan-500/40');
+                showToast('تم تفعيل وضع إطار الهاتف الذكي', 'smartphone');
+            } else {
+                container.classList.add('max-w-4xl');
+                container.classList.remove('max-w-sm', 'border-4', 'border-slate-800', 'rounded-[40px]', 'p-2', 'bg-[#00172e]', 'shadow-2xl');
+                btn.classList.remove('bg-cyan-500/20', 'text-cyan-300', 'border-cyan-500/40');
+                showToast('تم العودة للوضع المكتبي الموسع', 'desktop_windows');
+            }
+        }
+
+        function toggleLanguage() {
+            SoundFX.playChime(500, 0.08);
+            APP_STATE.currentLang = APP_STATE.currentLang === 'ar' ? 'en' : 'ar';
+            const isAr = APP_STATE.currentLang === 'ar';
+
+            document.documentElement.lang = APP_STATE.currentLang;
+            document.documentElement.dir = isAr ? 'rtl' : 'ltr';
+            document.body.dir = isAr ? 'rtl' : 'ltr';
+            document.getElementById('langLabel').textContent = isAr ? 'English' : 'عربي';
+
+            // Replace all i18n tagged texts
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (I18N[APP_STATE.currentLang] && I18N[APP_STATE.currentLang][key]) {
+                    el.textContent = I18N[APP_STATE.currentLang][key];
+                }
+            });
+
+            renderCertificates();
+            renderAuditLog();
+            showToast(isAr ? 'تم التحويل إلى اللغة العربية' : 'Switched to English', 'translate');
+        }
+
+        function copyToClipboard(text) {
+            navigator.clipboard.writeText(text);
+            SoundFX.playChime(700, 0.08);
+            showToast('تم النسخ إلى الحافظة بنجاح: ' + text, 'content_copy');
+        }
+
+        function downloadVCard() {
+            SoundFX.playChime(600, 0.1);
+            const vCardData = `BEGIN:VCARD
+VERSION:3.0
+N:الـجيزاوي;د. مارك رامي;;;
+FN:د. مارك رامي الجيزاوي (NABD Card)
+ORG:مجمع مستشفيات نبض التخصصي للقلب
+TITLE:استشاري أول جراحة القلب والقسطرة التداخلية
+TEL;TYPE=CELL:+201000000000
+EMAIL:dr.mark@nabd.care
+URL:${window.location.href}
+NOTE:بطاقة ذكية موثقة رسمياً عبر NFC - منصة نبض
+END:VCARD`;
+
+            const blob = new Blob([vCardData], { type: 'text/vcard;charset=utf-8;' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'Dr_Mark_Ramy_NABD.vcf';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+            showToast('تم تحميل بطاقة الاتصال (vCard) للهاتف', 'contact_page');
+        }
+
+        function openShareModal() {
+            SoundFX.playChime(500, 0.08);
+            document.getElementById('shareModal').classList.remove('hidden');
+        }
+
+        function closeShareModal() {
+            document.getElementById('shareModal').classList.add('hidden');
+        }
+
+        function copyShareUrl() {
+            const input = document.getElementById('shareUrlInput');
+            input.select();
+            navigator.clipboard.writeText(input.value);
+            SoundFX.playChime(700, 0.08);
+            showToast('تم نسخ الرابط الموثق لمشاركته عبر NFC!', 'link');
+        }
+
+        function previewPrivateDoc(docName) {
+            SoundFX.playChime(550, 0.1);
+            document.getElementById('privateDocModalTitle').textContent = docName;
+            document.getElementById('privateDocModal').classList.remove('hidden');
+        }
+
+        function closePrivateDocModal() {
+            document.getElementById('privateDocModal').classList.add('hidden');
+        }
+
+        function showToast(msg, icon = 'check_circle') {
+            const toast = document.getElementById('toastNotification');
+            const toastMsg = document.getElementById('toastMsg');
+            const toastIcon = document.getElementById('toastIcon');
+
+            if (!toast) return;
+            toastMsg.textContent = msg;
+            toastIcon.textContent = icon;
+
+            toast.classList.remove('opacity-0', 'pointer-events-none', 'translate-y-4');
+            toast.classList.add('opacity-100', 'translate-y-0');
+
+            setTimeout(() => {
+                toast.classList.add('opacity-0', 'pointer-events-none', 'translate-y-4');
+                toast.classList.remove('opacity-100', 'translate-y-0');
+            }, 3000);
+        }
+    </script>
+</body>
+</html>

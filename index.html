@@ -34,20 +34,75 @@
                 <span class="material-symbols-outlined text-cyan-400 text-3xl">favorite</span>
                 <span class="font-headline text-2xl font-bold tracking-tight text-white">NABD UI Testing Hub</span>
             </div>
-            <a href="./welcome_nabd/code.html" class="bg-cyan-500 text-slate-950 font-bold px-6 py-2.5 rounded-xl hover:bg-cyan-400 transition-all flex items-center gap-2 shadow-lg shadow-cyan-500/20">
-                <span>Start Full Experience</span>
-                <span class="material-symbols-outlined text-xl">play_circle</span>
-            </a>
+            <div class="flex items-center gap-3">
+                <a href="./nfc_portal.html" class="bg-gradient-to-r from-emerald-500 to-teal-500 text-slate-950 font-extrabold px-5 py-2.5 rounded-xl hover:brightness-110 transition-all flex items-center gap-2 shadow-lg shadow-emerald-500/20 text-sm">
+                    <span class="material-symbols-outlined text-xl">contactless</span>
+                    <span>Launch NFC Portal (جديد)</span>
+                </a>
+                <a href="./welcome_nabd/code.html" class="bg-cyan-500 text-slate-950 font-bold px-5 py-2.5 rounded-xl hover:bg-cyan-400 transition-all flex items-center gap-2 shadow-lg shadow-cyan-500/20 text-sm">
+                    <span>Full Tour</span>
+                    <span class="material-symbols-outlined text-xl">play_circle</span>
+                </a>
+            </div>
         </div>
     </header>
 
     <!-- Main Content -->
     <main class="max-w-[1280px] mx-auto px-6 py-12 flex-1 w-full">
         <!-- Hero Title -->
-        <div class="text-center max-w-3xl mx-auto mb-12">
-            <span class="px-4 py-1.5 bg-cyan-500/10 text-cyan-400 border border-cyan-500/20 rounded-full text-xs font-bold uppercase tracking-widest inline-block mb-4">Complete Interlinked UI Suite</span>
+        <div class="text-center max-w-3xl mx-auto mb-10">
+            <span class="px-4 py-1.5 bg-cyan-500/10 text-cyan-400 border border-cyan-500/20 rounded-full text-xs font-bold uppercase tracking-widest inline-block mb-4">Complete Interlinked UI Suite + NFC Identity</span>
             <h1 class="font-headline text-4xl md:text-5xl font-bold mb-4 leading-tight">Explore the NABD Healthcare Platform</h1>
-            <p class="text-slate-300 text-lg">Click any screen below to jump directly into that view. All top navigation bars, buttons, CTAs, and sidebar links are now fully linked together!</p>
+            <p class="text-slate-300 text-lg">Click any screen below to jump directly into that view. Now including the full Smart NFC Identity Portal with multi-partition security & periodic certificate renewal!</p>
+        </div>
+
+        <!-- NEW FEATURED HERO: NFC SMART CARD & VERIFIABLE IDENTITY PORTAL -->
+        <div class="mb-10">
+            <a href="./nfc_portal.html" class="group block relative overflow-hidden rounded-3xl border-2 border-cyan-400/50 bg-gradient-to-r from-[#00284d] via-[#001f3f] to-[#013359] p-8 hover:border-cyan-300 hover:shadow-2xl hover:shadow-cyan-500/20 transition-all">
+                <div class="absolute -right-10 -bottom-10 opacity-10 pointer-events-none">
+                    <span class="material-symbols-outlined text-[240px] text-cyan-400">contactless</span>
+                </div>
+                <div class="relative z-10 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
+                    <div class="space-y-3 max-w-2xl">
+                        <div class="flex items-center gap-2.5">
+                            <span class="px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 text-xs font-bold uppercase tracking-wider flex items-center gap-1.5">
+                                <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                                <span>NEW FEATURE • ميزة تفاعلية جديدة</span>
+                            </span>
+                            <span class="px-3 py-1 rounded-full bg-cyan-500/20 text-cyan-300 border border-cyan-500/30 text-xs font-bold font-mono">
+                                NFC Link Enabled
+                            </span>
+                        </div>
+                        <h2 class="font-headline text-2xl sm:text-3xl font-bold text-white group-hover:text-cyan-300 transition-colors">
+                            NABD Smart NFC Identity & Verifiable Credentials Portal
+                        </h2>
+                        <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
+                            تجربة متكاملة لشريحة الـ NFC مقسمة لـ 4 بارتيشنات: الواجهة العامة، الخزنة الخاصة المحمية بكلمة سر وبصمة (PIN)، الشهادات السارية الموثقة، ونظام الصلاحية والتجديد الدوري المبتكر.
+                        </p>
+                        <div class="flex flex-wrap gap-2 pt-2 text-xs text-slate-300">
+                            <span class="px-2.5 py-1 rounded-lg bg-slate-900/80 border border-white/10 flex items-center gap-1">
+                                <span class="material-symbols-outlined text-xs text-cyan-400">public</span> 1. الواجهة العامة
+                            </span>
+                            <span class="px-2.5 py-1 rounded-lg bg-slate-900/80 border border-white/10 flex items-center gap-1">
+                                <span class="material-symbols-outlined text-xs text-amber-400">lock</span> 2. الخزنة الخاصة المشفرة
+                            </span>
+                            <span class="px-2.5 py-1 rounded-lg bg-slate-900/80 border border-white/10 flex items-center gap-1">
+                                <span class="material-symbols-outlined text-xs text-emerald-400">verified</span> 3. الشهادات السارية
+                            </span>
+                            <span class="px-2.5 py-1 rounded-lg bg-slate-900/80 border border-white/10 flex items-center gap-1">
+                                <span class="material-symbols-outlined text-xs text-teal-400">update</span> 4. محرك مدة الصلاحية والتجديد
+                            </span>
+                        </div>
+                    </div>
+
+                    <div class="shrink-0 flex flex-col sm:flex-row items-center gap-3 w-full lg:w-auto">
+                        <span class="w-full sm:w-auto px-6 py-3.5 rounded-2xl bg-cyan-500 group-hover:bg-cyan-400 text-slate-950 font-extrabold text-sm flex items-center justify-center gap-2 shadow-xl shadow-cyan-500/25 transition-all">
+                            <span>Open NFC Portal</span>
+                            <span class="material-symbols-outlined text-lg">arrow_forward</span>
+                        </span>
+                    </div>
+                </div>
+            </a>
         </div>
 
         <!-- Screens Grid -->
